@@ -1,0 +1,96 @@
+._inputWrapper_pon6z_1 {
+  position: relative;
+  width: 100%;
+}
+._fixedHeightInput_pon6z_6 > div:has(> textarea) {
+  height: var(--chat-input-height);
+}
+._fixedHeightInput_pon6z_6 > div:has(> textarea) > textarea {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+._fixedHeightInput_pon6z_6 > div:has(> textarea) > textarea + div {
+  flex-shrink: 0;
+}
+._attachmentRow_pon6z_18 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+  flex-shrink: 0;
+  min-height: var(--height--xs);
+  max-height: var(--height--3xl);
+  overflow-y: auto;
+}
+._attachmentRow_pon6z_18:empty {
+  display: none;
+}
+._dropOverlay_pon6z_31 {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in srgb, var(--color--background--light-2) 95%, transparent);
+  border: var(--border);
+  border-color: var(--color--secondary);
+  border-radius: var(--radius--lg);
+  pointer-events: none;
+}
+._fileInput_pon6z_45 {
+  display: none;
+}
+._recording_pon6z_49 {
+  color: var(--color--danger);
+}._itemEdit_19zjx_1 {
+  display: contents;
+}
+._menuContent_19zjx_5 {
+  width: var(--n8n--dropdown-menu-width);
+}
+._itemLabel_19zjx_9 {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._itemTrailing_19zjx_17 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+}
+._actionDropdown_19zjx_23 {
+  margin-block: calc(var(--spacing--2xs) * -1);
+}
+@media (hover: hover) {
+._actionDropdown_19zjx_23 {
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+}
+[role='menuitem']:hover ._actionDropdown_19zjx_23,
+  [role='menuitem'][aria-selected='true'] ._actionDropdown_19zjx_23,
+  [role='menuitem']:focus-within ._actionDropdown_19zjx_23,
+  ._actionDropdown_19zjx_23:has([aria-expanded=true]) {
+    width: auto;
+    opacity: 1;
+}
+}._button_1mpn1_1 {
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: calc((var(--height--sm) - var(--font-size--md)) / 2);
+}
+._button_1mpn1_1 > div {
+  min-width: 0;
+}
+._button_1mpn1_1 svg {
+  flex-shrink: 0;
+}
+._label_1mpn1_13 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

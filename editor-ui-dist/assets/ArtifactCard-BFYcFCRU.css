@@ -1,0 +1,26 @@
+._card_q5f0n_1 {
+  cursor: pointer;
+}
+._cardArchived_q5f0n_5 {
+  opacity: 0.55;
+}
+._archivedBadge_q5f0n_9 {
+  margin-left: var(--spacing--2xs);
+}
+._icon_q5f0n_13 {
+  color: var(--icon-color--strong);
+  flex-shrink: 0;
+}
+._name_q5f0n_18 {
+  font-size: var(--font-size--md);
+  font-weight: var(--font-weight--regular);
+  color: var(--color--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._metadata_q5f0n_27 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

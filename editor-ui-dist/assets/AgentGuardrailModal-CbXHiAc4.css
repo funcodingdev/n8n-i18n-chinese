@@ -1,0 +1,167 @@
+._wrap_mfym0_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--3xs);
+  width: 100%;
+}
+._tags_mfym0_8 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing--3xs);
+}
+
+/* Space the remove button from the tag text. */
+._tag_mfym0_8 {
+  --tag--min-width: 0;
+  --tag--max-width: 100%;
+  gap: var(--spacing--3xs);
+}
+._remove_mfym0_21 {
+  flex-shrink: 0;
+}
+
+/* Mirrors the line-height reset of N8nTag's own .text span. The tag root sets
+   line-height: 0, so without the reset the overflow: hidden clips the text. */
+._tagText_mfym0_27 {
+  min-width: 0;
+  line-height: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}._container_4jdyy_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}
+._controlRow_4jdyy_7 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+}
+._modeSelector_4jdyy_13 {
+  flex: 0 0 auto;
+  width: 120px;
+}
+._controlInput_4jdyy_18 {
+  flex: 1;
+  min-width: 0;
+}
+._popper_4jdyy_23 .el-select-dropdown__item {
+  height: auto;
+  line-height: var(--line-height--md);
+  padding-top: var(--spacing--2xs);
+  padding-bottom: var(--spacing--2xs);
+}
+._option_4jdyy_30 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+  min-width: 0;
+}
+._optionMeta_4jdyy_37 {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}._content_1felp_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._field_1felp_7 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}
+
+/* Element Plus natively selects a focused select's label, so the app-wide
+   brand-tinted ::selection reads as a pink highlight on the chosen value.
+   Keep the selection invisible on selects; the prompt textarea keeps its
+   normal selection tint. */
+._content_1felp_1 .el-select *::selection {
+  background-color: transparent;
+}
+
+/* An outlined group of related fields, per the modal wireframe: the guardrail
+   type groups with its kind options, the trigger stage groups with the tool
+   scope. */
+._group_1felp_24 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+  padding: var(--spacing--sm);
+  border: var(--border);
+  border-radius: var(--radius--md);
+}
+._divider_1felp_33 {
+  flex: initial;
+  height: 1px;
+  background-color: var(--border-color--subtle);
+  margin-inline: calc(var(--spacing--sm) * -1);
+}
+._kindOptions_1felp_40 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}
+
+/* Label left, control right: the type field is one row, per the wireframe. */
+._inlineRow_1felp_47 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--sm);
+}
+._typeTrigger_1felp_54 {
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 60%;
+}
+._typeTriggerLabel_1felp_59 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._switchRow_1felp_65 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--sm);
+}
+
+/* The switch row's label block: bold label with its helper text below. */
+._switchLabel_1felp_73 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}
+
+/* The "All entities" switch sits at the row's right end, label beside it. */
+._allToggle_1felp_80 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+}
+._thresholdInput_1felp_86 {
+  width: 10rem;
+}
+._toolSelect_1felp_90 {
+  width: 100%;
+}
+
+/* Element Plus sizes the pills of a large multiple select as tall boxes with
+   equal padding on every side. Slim them so the horizontal padding outweighs
+   the vertical, matching the N8nTag pill shape. */
+._tagSelect_1felp_97 .el-select__tags .el-tag {
+  height: var(--height--xs);
+  padding: 0 var(--spacing--2xs);
+  line-height: var(--line-height--xs);
+}
+._hint_1felp_103 {
+  color: var(--text-color--subtler);
+}
+
+/* Sits under the empty-state hint as the field's action row. */
+._addReview_1felp_108 {
+  margin-top: var(--spacing--3xs);
+  align-self: flex-start;
+}

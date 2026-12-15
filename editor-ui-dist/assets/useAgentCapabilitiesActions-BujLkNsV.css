@@ -1,0 +1,275 @@
+._disabled_wg27e_1 {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+._dataEntryLabel_wg27e_6 {
+  color: var(--text-color);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--medium);
+}
+
+._dataEntrySubLabel_wg27e_12 {
+  color: var(--text-color--subtler);
+  font-size: var(--font-size--2xs);
+  font-weight: var(--font-weight--regular);
+}
+
+._settingRow_wg27e_18 {
+  --agent-setting-control-wide: calc(var(--spacing--5xl) + var(--spacing--lg));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--sm);
+  min-height: var(--spacing--xl);
+  width: 100%;
+  container: agent-setting-row/inline-size;
+}
+
+._settingLabel_wg27e_30 {
+  opacity: var(--agent-row-label-opacity, 1);
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing--5xs);
+  min-width: min(100%, var(--spacing--5xl));
+}
+
+._settingControl_wg27e_39 {
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
+._settingControlShort_wg27e_45 {
+  flex: 0 1 auto;
+  width: calc(var(--spacing--4xl) + var(--spacing--xs));
+  max-width: 100%;
+  min-width: 0;
+}
+
+._settingControlWide_wg27e_52 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing--2xs);
+  flex: 0 1 var(--agent-setting-control-wide);
+  width: var(--agent-setting-control-wide);
+  max-width: 100%;
+  min-width: min(100%, var(--agent-setting-control-wide));
+}
+
+._settingControlWide_wg27e_52 > :first-child {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+._settingControlWide_wg27e_52 > :only-child {
+  width: 100%;
+}
+
+._settingControlWide_wg27e_52 > :first-child button {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+._settingControlWide_wg27e_52 > :not(:first-child) {
+  flex-shrink: 0;
+}
+
+@container agent-setting-row (max-width: 34.5rem) {
+  ._settingLabel_wg27e_30 {
+    flex-basis: 100%;
+  }
+  ._settingControlWide_wg27e_52 {
+    flex-basis: 100%;
+    width: 100%;
+    min-width: 0;
+  }
+}._root_17li2_1 {
+  display: contents;
+}
+._panels_21ks1_2 {
+	display: flex;
+	align-items: stretch;
+	flex-direction: column;
+	gap: var(--spacing--lg);
+	width: 100%;
+}
+._panels_21ks1_2 > * {
+	flex: 1;
+	min-width: 0;
+}
+._instructionsDocument_21ks1_15 {
+	display: block;
+	width: 100%;
+}
+._instructionsDocument_21ks1_15:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+._field_21ks1_25 {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing--3xs);
+}
+._label_21ks1_31 {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing--4xs);
+	-webkit-user-select: none;
+	        user-select: none;
+}
+._defaultHint_21ks1_38 {
+	margin-top: var(--spacing--3xs);
+}
+._defaultHintBody_21ks1_42 {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--spacing--2xs);
+}
+._defaultHintText_21ks1_49 {
+	flex: 1;
+	min-width: 0;
+}
+._divider_21ks1_54 {
+	flex: initial;
+	height: 1px;
+	background-color: var(--border-color--subtle);
+	margin-inline: calc(var(--spacing--sm) * -1);
+}
+
+._trigger_me8ub_2 {
+	-webkit-user-select: none;
+	        user-select: none;
+}
+._chipGroup_2zv1u_1 {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--spacing--3xs);
+  min-width: 0;
+  max-width: min(var(--spacing--5xl), 100%);
+}
+._chipGroup_2zv1u_1 > ._skillChip_2zv1u_9 {
+  width: 100%;
+}
+._content_1wwvx_2 {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing--sm);
+	width: 100%;
+}
+._settingGroup_1wwvx_9 {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing--sm);
+}
+._subSettings_1wwvx_15 {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing--xs);
+	padding: var(--spacing--xs);
+	border: var(--border);
+	border-radius: var(--radius);
+}
+._methodControl_1wwvx_24 {
+	flex: 0 0 auto;
+	width: -moz-fit-content;
+	width: fit-content;
+	max-width: 100%;
+	min-width: 0;
+}
+._methodMenu_1wwvx_31 {
+	width: -moz-fit-content;
+	width: fit-content;
+	max-width: 100%;
+}
+._methodTrigger_1wwvx_36 {
+	width: -moz-fit-content;
+	width: fit-content;
+	max-width: 100%;
+}
+._dropdownTriggerLabel_1wwvx_41 {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+._switchControl_1wwvx_47:not([data-disabled]) {
+	cursor: pointer;
+}
+._deactivatedTool_sg7t3_1 {
+  color: var(--text-color--subtle);
+}
+._section_sg7t3_5 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+  width: 100%;
+}
+._chipGroup_sg7t3_12 {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--spacing--3xs);
+  min-width: 0;
+  /** Truncates chip to stop overly-long labels **/
+  max-width: min(var(--spacing--5xl), 100%);
+}
+._chipGroup_sg7t3_12 > ._capabilityChip_sg7t3_21 {
+  width: 100%;
+}
+._skillWorkflowChipGroup_sg7t3_25 {
+  max-width: 100%;
+}
+._skillWorkflowLabel_sg7t3_29 {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+  column-gap: var(--spacing--4xs);
+}
+._skillWorkflowName_sg7t3_35,
+._skillNoteName_sg7t3_36 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+._skillNote_sg7t3_36 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--5xs);
+  min-width: 0;
+  padding: 0 var(--spacing--4xs);
+  border-radius: var(--radius--sm);
+  background: var(--background--subtle);
+  color: var(--text-color--subtle);
+  font-size: var(--font-size--2xs);
+}
+._skillNoteIcon_sg7t3_53 {
+  flex-shrink: 0;
+}
+._skillNoteName_sg7t3_36 {
+  white-space: nowrap;
+}
+._srOnly_sg7t3_61 {
+  position: absolute;
+  width: var(--spacing--5xs);
+  height: var(--spacing--5xs);
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+._groupChipLabel_sg7t3_71 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+}
+._divider_sg7t3_77 {
+  flex: initial;
+  height: 1px;
+  background-color: var(--border-color--subtle);
+  margin-inline: calc(var(--spacing--sm) * -1);
+}

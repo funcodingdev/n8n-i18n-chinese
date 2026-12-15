@@ -1,0 +1,936 @@
+@charset "UTF-8";/* BEM support Func
+ -------------------------- */
+/* Transition
+-------------------------- */
+/* Color
+-------------------------- */
+/* Link
+-------------------------- */
+/* Border
+-------------------------- */
+/* Outline
+-------------------------- */
+/* Box shadow
+-------------------------- */
+/* Fill
+-------------------------- */
+/* Typography
+-------------------------- */
+/* z-index
+-------------------------- */
+/* Disable base
+-------------------------- */
+/* Icon
+-------------------------- */
+/* Checkbox
+-------------------------- */
+/* Radio
+-------------------------- */
+/* Select
+-------------------------- */
+/* Alert
+-------------------------- */
+/* MessageBox
+-------------------------- */
+/* Message
+-------------------------- */
+/* Notification
+-------------------------- */
+/* Input
+-------------------------- */
+/* Cascader
+-------------------------- */
+/* Group
+-------------------------- */
+/* Tab
+-------------------------- */
+/* Button
+-------------------------- */
+/* cascader
+-------------------------- */
+/* Switch
+-------------------------- */
+/* Dialog
+-------------------------- */
+/* Table
+-------------------------- */
+/* Popup
+-------------------------- */
+/* Popover
+-------------------------- */
+/* Tooltip
+-------------------------- */
+/* Tag
+-------------------------- */
+/* Tree
+-------------------------- */
+/* Dropdown
+-------------------------- */
+/* Badge
+-------------------------- */
+/* Card
+--------------------------*/
+/* Slider
+--------------------------*/
+/* Steps
+--------------------------*/
+/* Menu
+--------------------------*/
+/* Rate
+--------------------------*/
+/* DatePicker
+--------------------------*/
+/* Loading
+--------------------------*/
+/* Scrollbar
+--------------------------*/
+/* Carousel
+--------------------------*/
+/* Collapse
+--------------------------*/
+/* Transfer
+--------------------------*/
+/* Header
+  --------------------------*/
+/* Footer
+--------------------------*/
+/* Main
+--------------------------*/
+/* Timeline
+--------------------------*/
+/* Backtop
+--------------------------*/
+/* Link
+--------------------------*/
+/* Calendar
+--------------------------*/
+/* Form
+-------------------------- */
+/* Avatar
+--------------------------*/
+/* Break-point
+--------------------------*/
+/* Break-points
+ -------------------------- */
+/* Scrollbar
+ -------------------------- */
+/** Set the grid size and dot colour. Set the dot diameter separately if needed. */
+/* Placeholder
+ -------------------------- */
+/* BEM
+ -------------------------- */
+._group_1h2ir_122 label {
+  display: inline-block;
+  margin: var(--spacing--sm) 0 var(--spacing--3xs);
+  color: var(--color--text--shade-1);
+  font-size: var(--font-size--2xs);
+}
+._dates_1h2ir_129 {
+  display: flex;
+  align-items: center;
+  border: var(--border);
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+._divider_1h2ir_137 {
+  padding: 0 var(--spacing--md);
+  line-height: 100%;
+}
+._resetContainer_1h2ir_142 {
+  padding: var(--spacing--xs) var(--spacing--md);
+  border-top: 1px solid var(--border-color--subtle);
+}
+._resetButton_1h2ir_147 {
+  width: 100%;
+}
+._filterButton_1h2ir_151 {
+  position: relative;
+}
+._filterDot_1h2ir_155 {
+  position: absolute;
+  inset-block-start: var(--spacing--5xs);
+  inset-inline-end: var(--spacing--5xs);
+  width: var(--spacing--3xs);
+  height: var(--spacing--3xs);
+  border-radius: 50%;
+  background-color: var(--background--brand);
+  outline: 1px solid var(--background--surface);
+  pointer-events: none;
+}
+._form_1h2ir_167 {
+  padding-inline: var(--spacing--sm);
+  padding-block-end: var(--spacing--sm);
+}
+._sessionIdFilter_1h2ir_172 {
+  max-height: var(--spacing--4xl);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color--text--tint-2) transparent;
+}
+._sessionIdFilter_1h2ir_172::-webkit-scrollbar {
+  z-index: 11;
+  width: 6px;
+}
+._sessionIdFilter_1h2ir_172::-webkit-scrollbar:horizontal {
+  height: 6px;
+}
+._sessionIdFilter_1h2ir_172::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  width: 6px;
+  background-color: var(--color--text--tint-2);
+}
+._sessionIdFilter_1h2ir_172::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color--text--tint-1);
+}
+._sessionIdFilter_1h2ir_172::-webkit-scrollbar-corner, ._sessionIdFilter_1h2ir_172::-webkit-scrollbar-track, ._sessionIdFilter_1h2ir_172::-webkit-scrollbar-track-piece {
+  background-color: transparent;
+}[data-v-e21baa70] .el-date-editor input {
+  height: var(--height--md);
+  padding-right: 0;
+  border: 0;
+}
+[data-v-e21baa70] .el-date-editor:last-of-type input {
+  padding-left: 0;
+}
+[data-v-e21baa70] .el-date-editor:last-of-type .el-input__prefix {
+  display: none;
+}
+/**
+ * Disables animations and transitions for users who prefer reduced motion.
+ * CSS variable overrides: none.
+ */
+/**
+ * Applies a moving gradient to text or loading content.
+ * Override `--animation--shimmer--background`, `--animation--shimmer--foreground`,
+ * `--animation--shimmer--duration`, and `--animation--shimmer-burst--easing`.
+ */
+/**
+ * Rotates an element continuously for loading indicators.
+ * Override `--animation--spin--duration`.
+ */
+/**
+ * Fades skeleton content between two opacity values.
+ * Override `--animation--skeleton-pulse--duration`,
+ * `--animation--skeleton-pulse--opacity-start`, and
+ * `--animation--skeleton-pulse--opacity-end`.
+ */
+/**
+ * Repeats an opacity pulse between two values.
+ * Override `--animation--opacity-pulse--duration`,
+ * `--animation--opacity-pulse--easing`, `--animation--opacity-pulse--opacity-start`,
+ * and `--animation--opacity-pulse--opacity-end`.
+ */
+/**
+ * Fades and scales a popover into view.
+ * Override `--animation--popover-in--duration`, `--animation--popover-in--easing`,
+ * `--animation--popover-in--translate-x`, `--animation--popover-in--translate-y`,
+ * and `--animation--popover-in--scale`.
+ */
+/**
+ * Expands collapsible content by animating its height.
+ * Override `--animation--collapsible-slide--duration` and
+ * `--animation--collapsible-slide--easing`.
+ */
+/**
+ * Collapses content by animating its height to zero.
+ * Override `--animation--collapsible-slide--duration` and
+ * `--animation--collapsible-slide--easing`.
+ */
+/**
+ * Expands collapsible content while fading and unblurring it.
+ * Override `--animation--collapsible-slide-blurred--duration`,
+ * `--animation--collapsible-slide-blurred--easing`, and
+ * `--animation--collapsible-slide-blurred--blur`.
+ */
+/**
+ * Collapses collapsible content while fading and blurring it.
+ * Override `--animation--collapsible-slide-blurred--duration`,
+ * `--animation--collapsible-slide-blurred--easing`, and
+ * `--animation--collapsible-slide-blurred--blur`.
+ */
+/**
+ * Fades and blurs an incoming element during an in-place swap.
+ * Pair it with an absolutely positioned `blur-swap-out` element.
+ * Override `--animation--blur-swap--duration`, `--animation--blur-swap--easing`,
+ * and `--animation--blur-swap--blur`.
+ */
+/**
+ * Fades and blurs an outgoing element during an in-place swap.
+ * Pair it with a `blur-swap-in` element in the same position.
+ * Override `--animation--blur-swap--duration`, `--animation--blur-swap--easing`,
+ * and `--animation--blur-swap--blur`.
+ */
+/**
+ * Fades an element in while it moves up slightly and clears its blur.
+ * Override `--animation--fade-in--duration`, `--animation--fade-in--translate`,
+ * and `--animation--fade-in--blur`.
+ */
+@keyframes _shimmer_ben5y_1 {
+0% {
+    background-position: 200% 0;
+    animation-timing-function: var(--animation--shimmer-burst--easing, var(--easing--ease-in-out));
+}
+100% {
+    background-position: -200% 0;
+    animation-timing-function: var(--animation--shimmer-burst--easing, var(--easing--ease-in-out));
+}
+}
+@keyframes _spin_ben5y_1 {
+from {
+    transform: rotate(0deg);
+}
+to {
+    transform: rotate(360deg);
+}
+}
+@keyframes _skeleton-pulse_ben5y_1 {
+0%, 100% {
+    opacity: var(--animation--skeleton-pulse--opacity-start, 1);
+}
+50% {
+    opacity: var(--animation--skeleton-pulse--opacity-end, 0.4);
+}
+}
+@keyframes _opacityPulse_ben5y_1 {
+0%, 100% {
+    opacity: var(--animation--opacity-pulse--opacity-start, 1);
+}
+50% {
+    opacity: var(--animation--opacity-pulse--opacity-end, 0.4);
+}
+}
+@keyframes _popoverIn_ben5y_1 {
+from {
+    opacity: 0;
+    transform: translate(var(--animation--popover-in--translate-x, 0), var(--animation--popover-in--translate-y, 0)) scale(var(--animation--popover-in--scale, 0.96));
+}
+to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+}
+@keyframes _fadeIn_ben5y_1 {
+from {
+    opacity: 0;
+    transform: translateY(var(--animation--fade-in--translate, 8px));
+    filter: blur(var(--animation--fade-in--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+}
+@keyframes _collapsibleSlideDown_ben5y_1 {
+from {
+    height: 0;
+}
+to {
+    height: var(--reka-collapsible-content-height);
+}
+}
+@keyframes _collapsibleSlideUp_ben5y_1 {
+from {
+    height: var(--reka-collapsible-content-height);
+}
+to {
+    height: 0;
+}
+}
+/* The filter only exists inside the keyframes: once the animation finishes the
+ * element returns to its unfiltered base styles, so no stacking context (or
+ * compositing surface) stays active on settled content. */
+@keyframes _collapsibleSlideDownBlurred_ben5y_1 {
+from {
+    height: 0;
+    opacity: 0;
+    filter: blur(var(--animation--collapsible-slide-blurred--blur, 4px));
+}
+to {
+    height: var(--reka-collapsible-content-height);
+    opacity: 1;
+    filter: blur(0);
+}
+}
+@keyframes _collapsibleSlideUpBlurred_ben5y_1 {
+from {
+    height: var(--reka-collapsible-content-height);
+    opacity: 1;
+    filter: blur(0);
+}
+to {
+    height: 0;
+    opacity: 0;
+    filter: blur(var(--animation--collapsible-slide-blurred--blur, 4px));
+}
+}
+@keyframes _blurSwapIn_ben5y_1 {
+from {
+    opacity: 0;
+    filter: blur(var(--animation--blur-swap--blur, 4px));
+}
+to {
+    opacity: 1;
+    filter: blur(0);
+}
+}
+@keyframes _blurSwapOut_ben5y_1 {
+from {
+    opacity: 1;
+    filter: blur(0);
+}
+to {
+    opacity: 0;
+    filter: blur(var(--animation--blur-swap--blur, 4px));
+}
+}
+/** Expand a small glow around a status indicator. */
+@keyframes _pulse_ben5y_1 {
+0% {
+    box-shadow: 0 0 0 0 var(--animation--pulse--color, var(--color--purple-alpha-400));
+}
+58.33% {
+    box-shadow: 0 0 0 var(--spacing--2xs) transparent;
+}
+66.6% {
+    box-shadow: 0 0 0 var(--spacing--xs) transparent;
+}
+66.7% {
+    box-shadow: 0 0 0 0 transparent;
+}
+}
+/**
+ * Repeats an expanding glow for loading or emphasis states.
+ * Override `--animation--pulse-glow--duration` and `--animation--pulse-glow--easing`.
+ */
+/**
+ * Repeats an expanding glow with a delayed start for a secondary pulse.
+ * Use with `pulse-glow` for a staggered effect.
+ * Override `--animation--pulse-glow--duration` and `--animation--pulse-glow--easing`.
+ */
+@keyframes _pulseGlow_ben5y_1 {
+0% {
+    box-shadow: 0 0 0 0 hsla(var(--color--primary--h), var(--color--primary--s), var(--color--primary--l), 0.4);
+}
+58.33% {
+    box-shadow: 0 0 0 60px hsla(var(--color--primary--h), var(--color--primary--s), var(--color--primary--l), 0);
+}
+66.6% {
+    box-shadow: 0 0 0 66px transparent;
+}
+66.7% {
+    box-shadow: 0 0 0 0 transparent;
+}
+}
+@keyframes _pulseGlowDelayed_ben5y_1 {
+0%, 16.66% {
+    box-shadow: 0 0 0 0 hsla(var(--color--primary--h), var(--color--primary--s), var(--color--primary--l), 0.4);
+}
+50% {
+    box-shadow: 0 0 0 60px hsla(var(--color--primary--h), var(--color--primary--s), var(--color--primary--l), 0);
+}
+83.3% {
+    box-shadow: 0 0 0 66px transparent;
+}
+83.4% {
+    box-shadow: 0 0 0 0 transparent;
+}
+}
+/**
+ * Fades an element from fully visible to transparent.
+ * Override `--animation--fade--duration`.
+ */
+@keyframes _fade_ben5y_1 {
+from {
+    opacity: 1;
+}
+to {
+    opacity: 0;
+}
+}
+/**
+ * Fades an element in as it moves up and clears its blur.
+ * Override `--animation--fade-in-up--duration`, `--animation--fade-in-up--easing`,
+ * `--animation--fade-in-up--translate`, `--animation--fade-in-up--blur`, and
+ * `--animation--fade-in-up--end`.
+ */
+@keyframes _fadeInUp_ben5y_1 {
+from {
+    opacity: 0;
+    transform: translateY(var(--animation--fade-in-up--translate, var(--spacing--4xs)));
+    filter: blur(var(--animation--fade-in-up--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateY(var(--animation--fade-in-up--end, 0));
+    filter: blur(0);
+}
+}
+/**
+ * Fades an element in as it moves down and clears its blur.
+ * Override `--animation--fade-in-down--duration`, `--animation--fade-in-down--easing`,
+ * `--animation--fade-in-down--translate`, and `--animation--fade-in-down--blur`.
+ */
+@keyframes _fadeInDown_ben5y_1 {
+from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--animation--fade-in-down--translate, var(--spacing--4xs))));
+    filter: blur(var(--animation--fade-in-down--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+}
+/**
+ * Fades an element in as it moves from the left and clears its blur.
+ * Override `--animation--fade-in-left--duration`, `--animation--fade-in-left--easing`,
+ * `--animation--fade-in-left--translate`, and `--animation--fade-in-left--blur`.
+ */
+@keyframes _fadeInLeft_ben5y_1 {
+from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--animation--fade-in-left--translate, var(--spacing--4xs))));
+    filter: blur(var(--animation--fade-in-left--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+}
+}
+/**
+ * Fades an element in as it moves from the right and clears its blur.
+ * Override `--animation--fade-in-right--duration`, `--animation--fade-in-right--easing`,
+ * `--animation--fade-in-right--translate`, and `--animation--fade-in-right--blur`.
+ */
+@keyframes _fadeInRight_ben5y_1 {
+from {
+    opacity: 0;
+    transform: translateX(var(--animation--fade-in-right--translate, var(--spacing--4xs)));
+    filter: blur(var(--animation--fade-in-right--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+}
+}
+/**
+ * Fades an element from fully visible to transparent.
+ * Override `--animation--fade-out--duration` and `--animation--fade-out--easing`.
+ */
+@keyframes _fadeOut_ben5y_1 {
+from {
+    opacity: 1;
+}
+to {
+    opacity: 0;
+}
+}
+/**
+ * Fades an element out as it moves down.
+ * Override `--animation--fade-out-down--duration`, `--animation--fade-out-down--easing`,
+ * and `--animation--fade-out-down--translate`.
+ */
+@keyframes _fadeOutDown_ben5y_1 {
+from {
+    opacity: 1;
+    transform: translateY(0);
+}
+to {
+    opacity: 0;
+    transform: translateY(var(--animation--fade-out-down--translate, var(--spacing--4xs)));
+}
+}
+/**
+ * Fades an element out as it moves up.
+ * Override `--animation--fade-out-up--duration`, `--animation--fade-out-up--easing`,
+ * and `--animation--fade-out-up--translate`.
+ */
+@keyframes _fadeOutUp_ben5y_1 {
+from {
+    opacity: 1;
+    transform: translateY(0);
+}
+to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--animation--fade-out-up--translate, var(--spacing--4xs))));
+}
+}
+/**
+ * Fades an element out as it moves to the left.
+ * Override `--animation--fade-out-left--duration`, `--animation--fade-out-left--easing`,
+ * and `--animation--fade-out-left--translate`.
+ */
+@keyframes _fadeOutLeft_ben5y_1 {
+from {
+    opacity: 1;
+    transform: translateX(0);
+}
+to {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--animation--fade-out-left--translate, var(--spacing--4xs))));
+}
+}
+/**
+ * Fades an element out as it moves to the right.
+ * Override `--animation--fade-out-right--duration`, `--animation--fade-out-right--easing`,
+ * and `--animation--fade-out-right--translate`.
+ */
+@keyframes _fadeOutRight_ben5y_1 {
+from {
+    opacity: 1;
+    transform: translateX(0);
+}
+to {
+    opacity: 0;
+    transform: translateX(var(--animation--fade-out-right--translate, var(--spacing--4xs)));
+}
+}
+/**
+ * Alternates an element's background between two colors.
+ * Override `--animation--blink-background--duration`,
+ * `--animation--blink-background--color-start`, and
+ * `--animation--blink-background--color-end`.
+ */
+/**
+ * Expands and fades an element to create a ping effect.
+ * Override `--animation--ping--duration` and `--animation--ping--scale`.
+ */
+@keyframes _ping_ben5y_1 {
+75%, 100% {
+    transform: scale(var(--animation--ping--scale, 2));
+    opacity: 0;
+}
+}
+@keyframes _blinkBackground_ben5y_1 {
+from, to {
+    background-color: var(--animation--blink-background--color-start, transparent);
+}
+50% {
+    background-color: var(--animation--blink-background--color-end, var(--color--foreground--shade-2));
+}
+}
+/**
+ * Repeats a small vertical movement and opacity change for typing indicators.
+ * Override `--animation--typing-blink--duration`,
+ * `--animation--typing-blink--opacity-start`, `--animation--typing-blink--opacity-end`,
+ * and `--animation--typing-blink--translate`.
+ */
+@keyframes _typingBlink_ben5y_1 {
+0%, 80%, 100% {
+    opacity: var(--animation--typing-blink--opacity-start, 0.35);
+    transform: translateY(0);
+}
+40% {
+    opacity: var(--animation--typing-blink--opacity-end, 1);
+    transform: translateY(var(--animation--typing-blink--translate, -2px));
+}
+}
+/**
+ * Applies a width transition and sets `will-change` for width updates.
+ * Override `--animation--width-transition--duration` and
+ * `--animation--width-transition--easing`.
+ */
+/**
+ * Applies a height transition and sets `will-change` for height updates.
+ * Override `--animation--height-transition--duration` and
+ * `--animation--height-transition--easing`.
+ */
+/**
+ * Applies a max-height transition and sets `will-change` for max-height updates.
+ * Override `--animation--height-transition--duration` and
+ * `--animation--height-transition--easing`.
+ */
+._card_ben5y_451 {
+  flex-shrink: 0;
+  /** Asymmetric padding so ••• button and leading icon line up vertically and height is controlled **/
+  --card--padding: var(--spacing--xs) var(--spacing--2xs) var(--spacing--xs) var(--spacing--sm);
+}
+._inner_ben5y_457 {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-flow: row;
+  gap: var(--spacing--sm);
+}
+._actions_ben5y_465 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}
+._entering_ben5y_471,
+._leaving_ben5y_472 {
+  transition: opacity var(--duration--snappy) var(--easing--ease-out), transform var(--duration--snappy) var(--easing--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+._entering_ben5y_471,
+  ._leaving_ben5y_472 {
+    animation: none;
+    transition: none;
+}
+}
+._hidden_ben5y_483 {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--spacing--4xs)));
+}/* Focus State
+ -------------------------- */
+._wrapper_7e6x7_3 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+  padding: var(--spacing--lg);
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+._embedded_7e6x7_16 {
+  height: auto;
+  padding: 0;
+  overflow-y: visible;
+}
+._tableContainer_7e6x7_22 {
+  width: 100%;
+  min-width: 0;
+  container: sessions/inline-size;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+._sessionsTable_7e6x7_31 {
+  width: 100%;
+  height: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-size--sm);
+  white-space: nowrap;
+}
+._sessionsTable_7e6x7_31 td {
+  height: var(--height--3xl);
+  padding: 0 var(--spacing--xs);
+  border-bottom: 0;
+  vertical-align: middle;
+}
+._sessionsTable_7e6x7_31 td:first-child {
+  padding-left: var(--spacing--sm);
+}
+._sessionsTable_7e6x7_31 td:last-child {
+  padding-right: var(--spacing--sm);
+}
+._filters_7e6x7_52 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+._titleCell_7e6x7_58 {
+  width: 46%;
+  min-width: var(--spacing--3xl);
+  max-width: 0;
+}
+._sessionTitle_7e6x7_64 {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-color);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._sessionTitleRow_7e6x7_75 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing--4xs);
+  min-width: 0;
+}
+._statusRow_7e6x7_83 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  flex: 0 0 auto;
+}
+._sessionOpen_7e6x7_90:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--border-color);
+  outline-offset: var(--spacing--5xs);
+}
+._sessionOpen_7e6x7_90 {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  appearance: none;
+  cursor: pointer;
+}
+._originCell_7e6x7_107,
+._dateCell_7e6x7_108,
+._tokenCell_7e6x7_109 {
+  width: 1%;
+  white-space: nowrap;
+}
+._originPill_7e6x7_114 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  padding: var(--spacing--5xs) var(--spacing--xs);
+  border: var(--border);
+  border-radius: var(--radius--xl);
+  color: var(--text-color);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--medium);
+  line-height: var(--line-height--sm);
+  white-space: nowrap;
+}
+._dateCell_7e6x7_108,
+._tokenCell_7e6x7_109 {
+  color: var(--text-color--subtler);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--medium);
+}
+._actionCell_7e6x7_135 {
+  width: 1%;
+  min-width: var(--spacing--2xl);
+  color: var(--text-color--subtler);
+  white-space: nowrap;
+}
+._actionGroup_7e6x7_142 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing--4xs);
+}
+._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149 {
+  background-color: var(--execution-card--color--background);
+  cursor: pointer;
+}
+._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149 td {
+  color: var(--text-color--subtler);
+}
+._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149 ._titleCell_7e6x7_58 {
+  border-left: var(--spacing--4xs) var(--border-style) var(--execution-card--border-color--unknown);
+}
+._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149 ._actionCell_7e6x7_135 {
+  text-align: right;
+}
+._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149[data-status=succeeded] ._titleCell_7e6x7_58 {
+  border-left-color: var(--execution-card--border-color--success);
+}
+._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149[data-status=error] ._titleCell_7e6x7_58 {
+  border-left-color: var(--execution-card--border-color--error);
+}
+._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149[data-status=cancelled] ._titleCell_7e6x7_58, ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149[data-status=interrupted] ._titleCell_7e6x7_58 {
+  border-left-color: var(--border-color--warning);
+}
+._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149[data-status=awaiting] ._titleCell_7e6x7_58 {
+  border-left-color: var(--color--secondary);
+}
+._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149:hover {
+  background-color: var(--execution-card--color--background--hover);
+}
+._sessionsTable_7e6x7_31 ._skeletonRow_7e6x7_178 {
+  background-color: var(--execution-card--color--background);
+}
+._sessionsTable_7e6x7_31 ._lastRow_7e6x7_182 {
+  background-color: transparent;
+}
+._sessionsTable_7e6x7_31 ._lastRow_7e6x7_182 td {
+  height: var(--height--2xl);
+  text-align: center;
+}
+._sessionsTable_7e6x7_31 ._lastRow_7e6x7_182 td button {
+  margin: 0 auto;
+}
+._sessionsTable_7e6x7_31 ._lastRow_7e6x7_182:hover {
+  background-color: transparent;
+}
+._emptyState_7e6x7_196 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  text-align: center;
+}
+._emptyStateDescription_7e6x7_204 {
+  max-width: 100%;
+  color: var(--text-color--subtler);
+  white-space: normal;
+}
+@container sessions (max-width: 44rem) {
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 table,
+  ._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 tbody {
+    display: block;
+    width: 100%;
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149 {
+    display: grid;
+    grid-template-areas: "title action" "origin origin" "date token";
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--spacing--3xs) var(--spacing--xs);
+    padding: var(--spacing--xs);
+    border-left: var(--spacing--4xs) var(--border-style) var(--execution-card--border-color--unknown);
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149[data-status=succeeded] {
+    border-left-color: var(--execution-card--border-color--success);
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149[data-status=error] {
+    border-left-color: var(--execution-card--border-color--error);
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149[data-status=cancelled], ._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149[data-status=interrupted] {
+    border-left-color: var(--border-color--warning);
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149[data-status=awaiting] {
+    border-left-color: var(--color--secondary);
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149 td {
+    display: block;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149 ._titleCell_7e6x7_58 {
+    grid-area: title;
+    max-width: none;
+    border-left: 0;
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149 ._originCell_7e6x7_107 {
+    grid-area: origin;
+    overflow: hidden;
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149 ._dateCell_7e6x7_108 {
+    grid-area: date;
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149 ._tokenCell_7e6x7_109 {
+    grid-area: token;
+    text-align: right;
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._clickableRow_7e6x7_149 ._actionCell_7e6x7_135 {
+    grid-area: action;
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._skeletonRow_7e6x7_178,
+  ._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._lastRow_7e6x7_182 {
+    display: block;
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._skeletonRow_7e6x7_178 td,
+  ._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._lastRow_7e6x7_182 td {
+    display: block;
+    width: 100%;
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._lastRow_7e6x7_182 td {
+    height: auto;
+    min-height: var(--height--2xl);
+}
+._wrapper_7e6x7_3 ._sessionsTable_7e6x7_31 ._skeletonRow_7e6x7_178 td:not(:first-child) {
+    display: none;
+}
+}

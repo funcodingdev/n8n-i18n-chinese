@@ -1,0 +1,203 @@
+._trailing_45nof_1 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  flex-shrink: 0;
+}._form_yc9ju_1 {
+  --n8n-dialog-body--padding-block-end: var(--spacing--md);
+  display: flex;
+  flex-direction: column;
+}
+._field_yc9ju_7 {
+  margin-top: var(--spacing--sm);
+}
+._helper_yc9ju_11 {
+  margin-top: var(--spacing--4xs);
+}
+._url_yc9ju_15 {
+  margin-top: var(--spacing--4xs);
+  font-family: var(--font-family--monospace);
+  font-size: var(--font-size--2xs);
+  color: var(--text-color--subtle);
+  word-break: break-all;
+}/* Mirrors N8nBadge's leading icon, which only renders at 14px or larger. */
+._icon_g8giz_2 {
+  flex-shrink: 0;
+  opacity: 0.9;
+}._link_l5lsy_1 {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+._card_l5lsy_8 {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing--xs);
+  height: 100%;
+}
+._name_l5lsy_15 {
+  min-width: 0;
+  font-size: var(--font-size--sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._actions_l5lsy_23,
+._pill_l5lsy_24 {
+  cursor: default;
+}
+._description_l5lsy_28 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: var(--spacing--2xs);
+}
+._footer_l5lsy_36 {
+  width: 100%;
+  margin-top: var(--spacing--2xs);
+  padding-top: var(--spacing--xs);
+  border-top: var(--border);
+}
+
+/* As tall as the pill with or without it, so the dividers of one grid row line up. */
+._footerRow_l5lsy_44 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--xs);
+  min-height: var(--height--sm);
+}/* BEM support Func
+ -------------------------- */
+/* Transition
+-------------------------- */
+/* Color
+-------------------------- */
+/* Link
+-------------------------- */
+/* Border
+-------------------------- */
+/* Outline
+-------------------------- */
+/* Box shadow
+-------------------------- */
+/* Fill
+-------------------------- */
+/* Typography
+-------------------------- */
+/* z-index
+-------------------------- */
+/* Disable base
+-------------------------- */
+/* Icon
+-------------------------- */
+/* Checkbox
+-------------------------- */
+/* Radio
+-------------------------- */
+/* Select
+-------------------------- */
+/* Alert
+-------------------------- */
+/* MessageBox
+-------------------------- */
+/* Message
+-------------------------- */
+/* Notification
+-------------------------- */
+/* Input
+-------------------------- */
+/* Cascader
+-------------------------- */
+/* Group
+-------------------------- */
+/* Tab
+-------------------------- */
+/* Button
+-------------------------- */
+/* cascader
+-------------------------- */
+/* Switch
+-------------------------- */
+/* Dialog
+-------------------------- */
+/* Table
+-------------------------- */
+/* Popup
+-------------------------- */
+/* Popover
+-------------------------- */
+/* Tooltip
+-------------------------- */
+/* Tag
+-------------------------- */
+/* Tree
+-------------------------- */
+/* Dropdown
+-------------------------- */
+/* Badge
+-------------------------- */
+/* Card
+--------------------------*/
+/* Slider
+--------------------------*/
+/* Steps
+--------------------------*/
+/* Menu
+--------------------------*/
+/* Rate
+--------------------------*/
+/* DatePicker
+--------------------------*/
+/* Loading
+--------------------------*/
+/* Scrollbar
+--------------------------*/
+/* Carousel
+--------------------------*/
+/* Collapse
+--------------------------*/
+/* Transfer
+--------------------------*/
+/* Header
+  --------------------------*/
+/* Footer
+--------------------------*/
+/* Main
+--------------------------*/
+/* Timeline
+--------------------------*/
+/* Backtop
+--------------------------*/
+/* Link
+--------------------------*/
+/* Calendar
+--------------------------*/
+/* Form
+-------------------------- */
+/* Avatar
+--------------------------*/
+/* Break-point
+--------------------------*/
+._banner_1238g_113 {
+  margin-bottom: var(--spacing--sm);
+}
+._page_1238g_117 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._search_1238g_123 {
+  max-width: calc(var(--spacing--5xl) + var(--spacing--xl));
+}
+@media screen and (max-width: 991px) {
+._search_1238g_123 {
+    max-width: 100%;
+}
+}
+._grid_1238g_132 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--spacing--5xl) + var(--spacing--2xl)), 1fr));
+  gap: var(--spacing--sm);
+}

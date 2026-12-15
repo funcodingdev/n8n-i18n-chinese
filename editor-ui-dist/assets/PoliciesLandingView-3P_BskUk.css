@@ -1,0 +1,45 @@
+._icon_g63my_1 {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+._small_g63my_8 {
+  width: var(--height--sm);
+  height: var(--height--sm);
+}
+._small_g63my_8 ._emoji_g63my_12 {
+  font-size: var(--font-size--2xs);
+}
+._medium_g63my_16 {
+  width: var(--height--xl);
+  height: var(--height--xl);
+}
+._medium_g63my_16 ._emoji_g63my_12 {
+  font-size: var(--font-size--lg);
+}._body_137fl_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--xs);
+}
+._option_137fl_7 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}._header_1ggbp_1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--xs);
+}._layout_12pr6_1 {
+  /* The settings shell already pads the page top, so collapse the layout's own inset. */
+  padding-top: 0;
+  /* Pin the back link to the top-left of the settings area (the shell's content container is
+     position: relative), apart from the centered column. */
+}
+._layout_12pr6_1 > div:first-child {
+  position: absolute;
+  top: var(--spacing--lg);
+  left: var(--spacing--lg);
+  width: auto;
+}

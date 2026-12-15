@@ -1,0 +1,30 @@
+._toolData_10s1m_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+  min-width: 0;
+}
+._code_10s1m_8 {
+  font-size: var(--font-size--2xs);
+  background-color: var(--background--surface);
+}
+
+/* Matches the frame of the code blocks, so every part of the result reads as one kind of block. */
+._binaryPart_10s1m_14 {
+  padding: var(--spacing--xs);
+  border: 0.5px solid var(--border-color);
+  border-radius: var(--radius);
+  background-color: var(--background--surface);
+}
+._image_10s1m_21 {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+._file_10s1m_28,
+._truncatedNotice_10s1m_29 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}

@@ -1,0 +1,44 @@
+._body_1mkbz_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._name_1mkbz_7 {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Rows sit flush in the dialog body, with full-width dividers and one above the first row. */
+._body_1mkbz_1 ._rows_1mkbz_15 {
+  border: none;
+  border-top: var(--border-width) solid var(--border-color--subtle);
+  border-radius: 0;
+  background: transparent;
+  /* The group clips for its rounded corners. Without them, clipping only cuts the focus ring
+     of the buttons at the right edge. */
+  overflow: visible;
+}
+._rows_1mkbz_15 > ._row_1mkbz_15 {
+  padding-inline: 0;
+}
+._row_1mkbz_15 > [data-test-id=settings-row-divider] {
+  left: 0;
+  right: 0;
+}
+
+/* Unpublished workflows stay neutral. Green would read as already published. The margin
+   widens the row gap to 12px, as in the design. */
+._row_1mkbz_15 [data-test-id=settings-row-visual] {
+  margin-inline-end: var(--spacing--4xs);
+  border-color: var(--border-color);
+  border-radius: var(--radius--xs);
+  background: var(--background--subtle);
+  color: var(--text-color--subtle);
+}
+._failed_1mkbz_44 [data-test-id=settings-row-visual] {
+  border-color: var(--border-color--danger);
+  background: var(--background--danger);
+  color: var(--icon-color--danger);
+}

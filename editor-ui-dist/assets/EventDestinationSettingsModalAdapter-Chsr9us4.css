@@ -1,0 +1,113 @@
+._eventListCard_o3525_1 {
+  margin-left: 1em;
+}
+._eventList_o3525_1 {
+  height: auto;
+  overflow-y: auto;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+._eventList_o3525_1 ._eventListItem_o3525_13 {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  margin: 10px;
+  color: var(--color--primary);
+}
+._eventListItemDisabled_o3525_21 > label > span > span {
+  background-color: transparent !important;
+}
+._eventListItemDisabled_o3525_21 > label > span > span:after {
+  border-color: rgb(54, 54, 54) !important;
+}
+._eventList_o3525_1 ._eventListItem_o3525_13 + ._listItem_o3525_28 {
+  margin-top: 10px;
+}._continueRow_xl8ik_1 {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--spacing--md);
+}
+._settingsDialog_xl8ik_7 {
+  height: min(650px, 100dvh - var(--spacing--lg));
+  max-height: min(650px, 100dvh - var(--spacing--lg));
+  --log-stream-dialog-header--height: calc(
+  	var(--n8n-dialog-region--padding) * 2 + var(--n8n-dialog-title--line) + var(--spacing--4xs) +
+  		var(--font-size--2xs) * var(--line-height--lg)
+  );
+  /* Center the close button on the save button. */
+  --n8n-dialog-close--inset-block-start: calc(
+  	(var(--log-stream-dialog-header--height) - var(--n8n-dialog-close--size)) / 2
+  );
+}
+._typeSelector_xl8ik_20 {
+  width: 100%;
+}
+._sidebarSwitches_xl8ik_24 {
+  margin-left: 1.5em;
+  margin-bottom: 0.5em;
+}
+._sidebarSwitches_xl8ik_24 span {
+  color: var(--color--text--shade-1) !important;
+}
+._tabbar_xl8ik_32 {
+  margin-bottom: 1em;
+}
+._dialogHeader_xl8ik_36 {
+  align-items: center;
+  min-height: var(--log-stream-dialog-header--height);
+  padding-block: var(--n8n-dialog-region--padding);
+}
+._body_xl8ik_42 {
+  --n8n-dialog-body--padding-block-start: 0;
+  --n8n-dialog-body--padding-block-end: 0;
+  --n8n-dialog-body--padding-inline: 0;
+  border-block: var(--border);
+}
+._modalLayout_xl8ik_49 {
+  display: flex;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+._sidebar_xl8ik_24 {
+  display: flex;
+  flex: 0 0 calc(var(--spacing--4xl) + var(--spacing--3xl));
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--spacing--xs);
+  border-inline-end: var(--border);
+}
+._sidebar_xl8ik_24 ul {
+  padding: 0 !important;
+}
+._contentArea_xl8ik_68 {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: var(--n8n-dialog-region--padding, var(--spacing--md));
+}
+._cardTitle_xl8ik_74 {
+  font-size: 14px;
+  font-weight: var(--font-weight--medium);
+}
+._destinationInfo_xl8ik_79 {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+  min-width: 0;
+  overflow: hidden;
+}
+._typeName_xl8ik_88 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._destinationActions_xl8ik_95 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing--2xs);
+}

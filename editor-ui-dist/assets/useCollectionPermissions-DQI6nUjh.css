@@ -1,0 +1,54 @@
+._form_1pnis_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--md);
+}
+._hint_1pnis_7 {
+  margin: var(--spacing--2xs) 0 0;
+}
+._descriptionHint_1pnis_11 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing--xs);
+}
+._counter_1pnis_17 {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+._option_1pnis_22 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}/* Focus State
+ -------------------------- */
+._body_16wgr_3 {
+  gap: var(--spacing--sm);
+}
+._agentsWarning_16wgr_7 {
+  overflow-wrap: anywhere;
+}
+._agentsTrigger_16wgr_11 {
+  text-decoration: underline;
+}
+._agentsTrigger_16wgr_11:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+}
+._srOnly_16wgr_18 {
+  position: absolute;
+  width: var(--spacing--5xs);
+  height: var(--spacing--5xs);
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+._agentsList_16wgr_28 {
+  max-height: 12rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style-type: none;
+}
+._agentsList_16wgr_28 li + li {
+  padding-top: var(--spacing--3xs);
+}
