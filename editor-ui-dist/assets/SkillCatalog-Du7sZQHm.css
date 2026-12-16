@@ -1,0 +1,216 @@
+/* BEM support Func
+ -------------------------- */
+/* Transition
+-------------------------- */
+/* Color
+-------------------------- */
+/* Link
+-------------------------- */
+/* Border
+-------------------------- */
+/* Outline
+-------------------------- */
+/* Box shadow
+-------------------------- */
+/* Fill
+-------------------------- */
+/* Typography
+-------------------------- */
+/* z-index
+-------------------------- */
+/* Disable base
+-------------------------- */
+/* Icon
+-------------------------- */
+/* Checkbox
+-------------------------- */
+/* Radio
+-------------------------- */
+/* Select
+-------------------------- */
+/* Alert
+-------------------------- */
+/* MessageBox
+-------------------------- */
+/* Message
+-------------------------- */
+/* Notification
+-------------------------- */
+/* Input
+-------------------------- */
+/* Cascader
+-------------------------- */
+/* Group
+-------------------------- */
+/* Tab
+-------------------------- */
+/* Button
+-------------------------- */
+/* cascader
+-------------------------- */
+/* Switch
+-------------------------- */
+/* Dialog
+-------------------------- */
+/* Table
+-------------------------- */
+/* Popup
+-------------------------- */
+/* Popover
+-------------------------- */
+/* Tooltip
+-------------------------- */
+/* Tag
+-------------------------- */
+/* Tree
+-------------------------- */
+/* Dropdown
+-------------------------- */
+/* Badge
+-------------------------- */
+/* Card
+--------------------------*/
+/* Slider
+--------------------------*/
+/* Steps
+--------------------------*/
+/* Menu
+--------------------------*/
+/* Rate
+--------------------------*/
+/* DatePicker
+--------------------------*/
+/* Loading
+--------------------------*/
+/* Scrollbar
+--------------------------*/
+/* Carousel
+--------------------------*/
+/* Collapse
+--------------------------*/
+/* Transfer
+--------------------------*/
+/* Header
+  --------------------------*/
+/* Footer
+--------------------------*/
+/* Main
+--------------------------*/
+/* Timeline
+--------------------------*/
+/* Backtop
+--------------------------*/
+/* Link
+--------------------------*/
+/* Calendar
+--------------------------*/
+/* Form
+-------------------------- */
+/* Avatar
+--------------------------*/
+/* Break-point
+--------------------------*/
+/* Focus State
+ -------------------------- */
+._back_1d5ao_115 {
+  align-self: start;
+  margin-inline-start: calc(-1 * var(--spacing--xs));
+}
+._catalog_1d5ao_120,
+._group_1d5ao_121 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._catalog_1d5ao_120 {
+  gap: var(--spacing--lg);
+  padding-block-end: var(--spacing--lg);
+}
+._filters_1d5ao_132 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--spacing--sm);
+}
+._filters_1d5ao_132 > * {
+  min-width: 0;
+}
+
+/* Wrap when the controls no longer fit side by side. */
+._searchFilter_1d5ao_144 {
+  flex: 2 1 30ch;
+}
+._categoryFilter_1d5ao_148 {
+  flex: 1 1 22ch;
+}
+
+/* There is no card-width token. Leave room for metadata and the footer action. */
+._grid_1d5ao_153 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--spacing--sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+._card_1d5ao_162 {
+  --card--padding: var(--spacing--md);
+  --n8n--card-body--gap: var(--spacing--sm);
+  height: 100%;
+  align-items: stretch;
+  position: relative;
+  isolation: isolate;
+}
+._card_1d5ao_162:has(._detailsLink_1d5ao_170:focus-visible) {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  border-color: var(--focus--border-color);
+}
+._detailsLink_1d5ao_170, ._detailsLink_1d5ao_170:active {
+  color: inherit;
+}
+._detailsLink_1d5ao_170:focus-visible {
+  outline: none;
+}
+._identity_1d5ao_182 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+._description_1d5ao_190 {
+  flex: 1;
+  margin: 0;
+}
+._cardFooter_1d5ao_195 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  margin-top: auto;
+  padding-top: var(--spacing--xs);
+  border-top: var(--border);
+  border-color: var(--border-color--subtle);
+}
+._installs_1d5ao_206,
+._detailsHint_1d5ao_207 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+}
+._installs_1d5ao_206 {
+  font-variant-numeric: tabular-nums;
+}
+._detailsHint_1d5ao_207 {
+  margin-inline-start: auto;
+}
+
+/* Keep the repository link above the card's details link. */
+._repository_1d5ao_222 {
+  position: relative;
+  z-index: 2;
+}
+._repository_1d5ao_222:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--border-color);
+  outline-offset: var(--spacing--5xs);
+}

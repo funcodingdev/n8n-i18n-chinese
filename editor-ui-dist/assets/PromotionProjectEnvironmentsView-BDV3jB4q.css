@@ -1,0 +1,86 @@
+._direction_b36o8_1 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}
+._repository_b36o8_7 {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+._ellipsis_b36o8_13 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The cells truncate by default. All linked project names must show. */
+._wrap_b36o8_20 {
+  display: block;
+  padding-block: var(--spacing--2xs);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The cover cell has no padding or height. Match the height and inset of a row. */
+._empty_b36o8_28 {
+  display: flex;
+  align-items: center;
+  min-height: var(--spacing--2xl);
+  padding: 0 var(--spacing--sm);
+}._layout_w9s40_1._layout_w9s40_1 {
+  /* Align the header with the table. Only the description keeps the reading width. */
+}
+._layout_w9s40_1._layout_w9s40_1 header {
+  max-width: none;
+  margin-inline: 0;
+}
+._layout_w9s40_1._layout_w9s40_1 header > p {
+  max-width: var(--settings-content--max-width);
+}
+._layout_w9s40_1 {
+  /* The settings shell already pads the page top, so collapse the layout's own inset. */
+  padding-top: 0;
+  /* Pin the back link to the top-left of the settings area, so the heading lines up with the
+     overview. */
+}
+._layout_w9s40_1 > div:first-child {
+  position: absolute;
+  top: var(--spacing--lg);
+  inset-inline-start: var(--spacing--lg);
+  width: auto;
+}
+._toolbar_w9s40_25 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+  width: 100%;
+  min-width: 0;
+}
+
+/* Same width as the other settings search fields. No width token exists for it. */
+._search_w9s40_34 {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 20rem;
+}
+._spacer_w9s40_40 {
+  flex: 1;
+}
+._filters_w9s40_44 {
+  padding: var(--spacing--sm);
+}
+._trigger_w9s40_48[data-state=open] {
+  background-color: var(--button--color--background-active);
+}
+
+/* flex: 1 fills the table's cover row, so the block centers. */
+._empty_w9s40_53 {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing--xs);
+  padding: var(--spacing--2xl) var(--spacing--md);
+  text-align: center;
+}

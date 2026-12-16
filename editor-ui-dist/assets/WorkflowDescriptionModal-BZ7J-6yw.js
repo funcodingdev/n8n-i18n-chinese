@@ -1,0 +1,207 @@
+import { $d as createElementBlock, $f as ref, Cf as openBlock, Gf as init_reactivity_esm_bundler, Pp as toDisplayString, Qd as createCommentVNode, Xd as createBaseVNode, Yd as computed, Zd as createBlock, af as defineComponent, cp as unref, gp as init_shared_esm_bundler, kp as normalizeClass, nf as createTextVNode, rf as createVNode, uf as init_runtime_core_esm_bundler, zf as withCtx } from "./vendor-CJkLxfgM.js";
+import { $p as useWorkflowsStore, BE as useTelemetry, Bw as WORKFLOW_DESCRIPTION_MODAL_KEY, Dm as useWorkflowDocumentStore, PE as useToast, SF as Dialog_default, Ug as useWorkflowsListStore, WE as useSettingsStore, bF as DialogBody_default, eb as useUIStore, gR as useI18n, iR as N8nButton_default, nR as N8nText_default, qL as Input_default, sR as _plugin_vue_export_helper_default, xm as createWorkflowDocumentId, yF as DialogFooter_default } from "./app-CZfoQdN6.js";
+import { t as WorkflowTagsDropdown_default } from "./WorkflowTagsDropdown-BGWX2moJ.js";
+// src/features/workflows/components/WorkflowDescriptionModal.vue?vue&type=script&setup=true&lang.ts
+init_runtime_core_esm_bundler(), init_reactivity_esm_bundler(), init_shared_esm_bundler();
+var _hoisted_1 = { "data-test-id": "workflowDescription-modal" };
+var WorkflowDescriptionModal_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
+	inheritAttrs: false,
+	__name: "WorkflowDescriptionModal",
+	props: {
+		modalName: {},
+		data: {}
+	},
+	setup(__props) {
+		const props = __props;
+		const i18n = useI18n();
+		const toast = useToast();
+		const telemetry = useTelemetry();
+		const settingsStore = useSettingsStore();
+		const uiStore = useUIStore();
+		const modalOpen = computed(() => uiStore.modalsById[WORKFLOW_DESCRIPTION_MODAL_KEY]?.open === true);
+		function closeDialog() {
+			if (uiStore.modalsById["workflowDescription"]?.open !== true) return;
+			uiStore.closeModal(WORKFLOW_DESCRIPTION_MODAL_KEY);
+		}
+		function onDialogOpenUpdate(open) {
+			if (!open) closeDialog();
+		}
+		const workflowsStore = useWorkflowsStore();
+		const workflowsListStore = useWorkflowsListStore();
+		const descriptionValue = ref(props.data.workflowDescription ?? "");
+		const isSaving = ref(false);
+		const tagIds = ref([...props.data.workflowTags ?? []]);
+		const showTags = computed(() => props.data.workflowTags !== void 0);
+		const modalTitle = computed(() => props.data.workflowName || i18n.baseText("generic.description"));
+		const normalizedCurrentValue = computed(() => (descriptionValue.value ?? "").trim());
+		const normalizedLastSaved = computed(() => (props.data.workflowDescription ?? "").trim());
+		const tagsChanged = computed(() => {
+			if (!showTags.value) return false;
+			const initial = props.data.workflowTags ?? [];
+			return tagIds.value.length !== initial.length || tagIds.value.some((id) => !initial.includes(id));
+		});
+		const canSave = computed(() => normalizedCurrentValue.value !== normalizedLastSaved.value || tagsChanged.value);
+		const isMcpEnabled = computed(() => settingsStore.isModuleActive("mcp") && settingsStore.moduleSettings.mcp?.mcpAccessEnabled);
+		const textareaTip = computed(() => isMcpEnabled.value ? i18n.baseText("workflow.description.mcp") : i18n.baseText("workflow.description.nomcp"));
+		async function saveWorkflowDescription(id, description) {
+			if (props.data.isNewWorkflow && !workflowsStore.isWorkflowSaved[id]) {
+				const workflowDocumentStore = useWorkflowDocumentStore(createWorkflowDocumentId(id));
+				workflowDocumentStore.setDescription(description ?? "");
+				if (showTags.value) workflowDocumentStore.setTags(tagIds.value);
+				uiStore.markStateDirty("metadata");
+				return;
+			}
+			let currentVersionId = "";
+			let currentChecksum = "";
+			const isCurrentWorkflow = id === workflowsStore.workflowId;
+			if (isCurrentWorkflow) {
+				const workflowDocumentStore = useWorkflowDocumentStore(createWorkflowDocumentId(id));
+				currentVersionId = workflowDocumentStore.versionId;
+				currentChecksum = workflowDocumentStore.checksum;
+			} else {
+				const cached = workflowsListStore.getWorkflowById(id);
+				if (cached?.versionId) currentVersionId = cached.versionId;
+				else currentVersionId = (await workflowsListStore.fetchWorkflow(id)).versionId;
+			}
+			const updated = await workflowsStore.updateWorkflow(id, {
+				versionId: currentVersionId,
+				description,
+				...showTags.value ? { tags: tagIds.value } : {},
+				...currentChecksum ? { expectedChecksum: currentChecksum } : {}
+			});
+			if (workflowsListStore.getWorkflowById(id)) workflowsListStore.updateWorkflowInCache(id, {
+				description: updated.description,
+				versionId: updated.versionId,
+				...showTags.value ? { tags: updated.tags } : {}
+			});
+			if (isCurrentWorkflow) {
+				const workflowDocStore = useWorkflowDocumentStore(createWorkflowDocumentId(id));
+				workflowDocStore.setDescription(updated.description ?? "");
+				if (showTags.value) workflowDocStore.setTags(tagIds.value);
+			}
+		}
+		const saveDescription = async () => {
+			isSaving.value = true;
+			try {
+				const id = props.data.workflowId;
+				const description = normalizedCurrentValue.value ?? null;
+				const tagsWereChanged = tagsChanged.value;
+				await saveWorkflowDescription(id, description);
+				props.data.onSave?.(description);
+				telemetry.track("User set workflow description", {
+					workflow_id: id,
+					description
+				});
+				if (tagsWereChanged) telemetry.track("User edited workflow tags", {
+					workflow_id: id,
+					new_tag_count: tagIds.value.length
+				});
+			} catch (error) {
+				toast.showError(error, i18n.baseText("workflow.description.error.title"));
+			} finally {
+				isSaving.value = false;
+			}
+		};
+		const cancel = () => {
+			closeDialog();
+		};
+		const save = async () => {
+			await saveDescription();
+			closeDialog();
+		};
+		const handleKeyDown = async (event) => {
+			if (event.key === "Escape") {
+				event.preventDefault();
+				event.stopPropagation();
+				cancel();
+			}
+			if (event.key === "Enter" && !event.shiftKey) {
+				if (!canSave.value) return;
+				event.preventDefault();
+				event.stopPropagation();
+				await save();
+			}
+		};
+		return (_ctx, _cache) => {
+			return openBlock(), createBlock(unref(Dialog_default), {
+				open: modalOpen.value,
+				size: "medium",
+				header: modalTitle.value,
+				"close-on-overlay-click": false,
+				"onUpdate:open": onDialogOpenUpdate
+			}, {
+				default: withCtx(() => [createVNode(unref(DialogBody_default), null, {
+					default: withCtx(() => [createBaseVNode("div", _hoisted_1, [createBaseVNode("div", {
+						class: normalizeClass(_ctx.$style["description-edit-content"]),
+						"data-test-id": "workflow-description-edit-content"
+					}, [createBaseVNode("div", { class: normalizeClass(_ctx.$style.field) }, [
+						createVNode(unref(N8nText_default), {
+							tag: "label",
+							bold: true
+						}, {
+							default: withCtx(() => [createTextVNode(toDisplayString(unref(i18n).baseText("generic.description")), 1)]),
+							_: 1
+						}),
+						createVNode(unref(Input_default), {
+							modelValue: descriptionValue.value,
+							"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => descriptionValue.value = $event),
+							rows: 6,
+							"data-test-id": "workflow-description-input",
+							type: "textarea",
+							onKeydown: handleKeyDown
+						}, null, 8, ["modelValue"]),
+						createVNode(unref(N8nText_default), {
+							size: "small",
+							color: "text-base",
+							"data-test-id": "descriptionTooltip"
+						}, {
+							default: withCtx(() => [createTextVNode(toDisplayString(textareaTip.value), 1)]),
+							_: 1
+						})
+					], 2), showTags.value ? (openBlock(), createElementBlock("div", {
+						key: 0,
+						class: normalizeClass(_ctx.$style.field)
+					}, [createVNode(unref(N8nText_default), {
+						tag: "label",
+						bold: true
+					}, {
+						default: withCtx(() => [createTextVNode(toDisplayString(unref(i18n).baseText("generic.tag_plural")), 1)]),
+						_: 1
+					}), createVNode(WorkflowTagsDropdown_default, {
+						modelValue: tagIds.value,
+						"onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => tagIds.value = $event),
+						placeholder: unref(i18n).baseText("workflowDetails.chooseOrCreateATag"),
+						"data-test-id": "workflow-tags-dropdown"
+					}, null, 8, ["modelValue", "placeholder"])], 2)) : createCommentVNode("", true)], 2)])]),
+					_: 1
+				}), createVNode(unref(DialogFooter_default), null, {
+					default: withCtx(() => [createBaseVNode("div", { class: normalizeClass(_ctx.$style["popover-footer"]) }, [createVNode(unref(N8nButton_default), {
+						variant: "outline",
+						label: unref(i18n).baseText("generic.cancel"),
+						disabled: isSaving.value,
+						"data-test-id": "workflow-description-cancel-button",
+						onClick: cancel
+					}, null, 8, ["label", "disabled"]), createVNode(unref(N8nButton_default), {
+						variant: "solid",
+						label: unref(i18n).baseText("generic.unsavedWork.confirmMessage.confirmButtonText"),
+						loading: isSaving.value,
+						disabled: !canSave.value || isSaving.value,
+						"data-test-id": "workflow-description-save-button",
+						onClick: save
+					}, null, 8, [
+						"label",
+						"loading",
+						"disabled"
+					])], 2)]),
+					_: 1
+				})]),
+				_: 1
+			}, 8, ["open", "header"]);
+		};
+	}
+}), [["__cssModules", { "$style": {
+	"description-edit-content": "_description-edit-content_q5mpa_1",
+	field: "_field_q5mpa_8",
+	"popover-footer": "_popover-footer_q5mpa_14"
+} }]]);
+export { WorkflowDescriptionModal_default as default };

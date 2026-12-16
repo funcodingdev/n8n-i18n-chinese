@@ -1,0 +1,79 @@
+._picker_xqvg4_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--xs);
+}
+._popper_xqvg4_7.el-zoom-in-top-enter-active, ._popper_xqvg4_7.el-zoom-in-top-leave-active {
+  transition: none;
+}
+._loading_xqvg4_11 {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--spacing--xs);
+}
+._refreshing_xqvg4_17 .el-select-dropdown__item {
+  opacity: 0.5;
+}
+._srOnly_xqvg4_21 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}._form_paa8d_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--md);
+}
+._hint_paa8d_7 {
+  display: block;
+  margin-top: var(--spacing--2xs);
+}._layout_jtjtn_1 {
+  /* The settings shell already pads the page top, so collapse the layout's own inset. */
+  padding-top: 0;
+  /* Pin the back link to the top-left of the settings area, so the heading lines up with the
+     overview. */
+}
+._layout_jtjtn_1 > div:first-child {
+  position: absolute;
+  top: var(--spacing--lg);
+  inset-inline-start: var(--spacing--lg);
+  width: auto;
+}
+._settings_jtjtn_14 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._fields_jtjtn_20 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--md);
+}
+._provider_jtjtn_26 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+}
+._providerValue_jtjtn_32 {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  min-height: var(--height--lg);
+  padding-inline: var(--spacing--xs);
+  border: var(--border);
+  border-radius: var(--radius--xs);
+  background-color: var(--background--disabled);
+}
+._hint_jtjtn_44 {
+  display: block;
+  margin-top: var(--spacing--2xs);
+  line-height: var(--line-height--md);
+}
+._footer_jtjtn_50 {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing--xs);
+}

@@ -1,0 +1,32 @@
+._layout_1c0g5_1._layout_1c0g5_1 {
+  /* The design aligns the header with the table, so the page menu sits at its right edge. Only
+     the description keeps the reading width. */
+}
+._layout_1c0g5_1._layout_1c0g5_1 header {
+  max-width: none;
+  margin-inline: 0;
+}
+._layout_1c0g5_1._layout_1c0g5_1 header > p {
+  max-width: var(--settings-content--max-width);
+}
+._layout_1c0g5_1._layout_1c0g5_1 {
+  /* The design keeps the tabs close to the header. */
+}
+._layout_1c0g5_1._layout_1c0g5_1 header + * {
+  margin-block-start: var(--spacing--lg);
+}
+._layout_1c0g5_1 {
+  /* The settings shell already pads the page top, so collapse the layout's own inset. */
+  padding-top: 0;
+  /* Pin the back link to the top-left of the settings area (the shell's content container is
+     position: relative), apart from the centered column. */
+}
+._layout_1c0g5_1 > div:first-child {
+  position: absolute;
+  top: var(--spacing--lg);
+  left: var(--spacing--lg);
+  width: auto;
+}
+._pageMenu_1c0g5_32 {
+  margin-left: auto;
+}

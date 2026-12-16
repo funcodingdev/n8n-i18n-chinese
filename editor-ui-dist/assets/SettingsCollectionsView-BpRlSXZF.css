@@ -1,0 +1,70 @@
+._collection_pxrz8_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--5xs);
+  padding-block: var(--spacing--2xs);
+  min-width: 0;
+}
+._open_pxrz8_9 {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+._description_pxrz8_19 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+._badge_pxrz8_29 {
+  max-width: 100%;
+}
+._badge_pxrz8_29 > .n8n-text {
+  line-height: 1;
+  padding-block: var(--spacing--5xs);
+}
+._icon_pxrz8_37 {
+  flex-shrink: 0;
+}
+._number_pxrz8_41 {
+  font-variant-numeric: tabular-nums;
+}
+._actions_pxrz8_45 {
+  display: flex;
+  justify-content: flex-end;
+}
+._row_pxrz8_50 {
+  cursor: pointer;
+}/* The same frame as the Preferences and Skills pages: the settings shell insets the page, and
+   the header is pulled to the left edge of the content. */
+._layout_waqot_3 {
+  padding: 0;
+}
+._layout_waqot_3 header {
+  margin-inline: 0 auto;
+  max-width: none;
+}
+._layout_waqot_3 header > p {
+  display: block;
+  max-width: 45rem;
+}
+._toolbar_waqot_15 {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+._empty_waqot_21 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing--xs);
+  padding: var(--spacing--2xl) var(--spacing--md);
+  text-align: center;
+}

@@ -1,0 +1,62 @@
+._sources_14ydi_1,
+._destination_14ydi_2 {
+  width: min(var(--spacing--5xl), (100vw - var(--spacing--md)) / 2);
+}
+._sources_14ydi_1,
+._results_14ydi_7 {
+  max-height: min(45vh, 20rem);
+  overflow: auto;
+}
+._destination_14ydi_2 {
+  max-height: min(45vh, 20rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+._results_14ydi_7 {
+  min-height: 0;
+}
+._separator_14ydi_23 {
+  border: 0;
+  border-top: var(--border);
+  margin: var(--spacing--5xs) 0;
+}
+._search_14ydi_29,
+._group_14ydi_30 {
+  border-bottom: var(--border);
+}
+._search_14ydi_29,
+._caption_14ydi_35 {
+  padding: var(--spacing--2xs) var(--spacing--xs);
+}
+._caption_14ydi_35 {
+  font-size: var(--font-size--2xs);
+  color: var(--text-color--subtler);
+}
+
+/* Raw buttons, not N8nDropdownMenu: each source opens a nested popover with
+   its own search, loading and failure states, which dropdown items cannot
+   express yet (migration tracked as follow-up). */
+._item_14ydi_47 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  width: 100%;
+  padding: var(--spacing--2xs) var(--spacing--xs);
+  border: 0;
+  text-align: start;
+  background: transparent;
+  color: var(--text-color);
+  font-size: var(--font-size--sm);
+  cursor: pointer;
+}
+._item_14ydi_47:hover, ._item_14ydi_47[aria-expanded=true], ._item_14ydi_47:focus-visible {
+  background: var(--background--hover);
+}
+._item_14ydi_47:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+._chevron_14ydi_68 {
+  margin-inline-start: auto;
+}

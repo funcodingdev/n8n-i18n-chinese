@@ -1,0 +1,121 @@
+._counts_1vqc1_1 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+}
+._dot_1vqc1_7 {
+  margin-inline: var(--spacing--4xs);
+  color: var(--color--text--tint-1);
+}._cell_wf280_1 {
+  display: flex;
+  flex-direction: column;
+}
+._access_wf280_6 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+}/* Focus State
+ -------------------------- */
+._table_1d9la_3 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._controls_1d9la_9 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+}
+._search_1d9la_15 {
+  /* No width token fits; this matches the search box of the instance policy table. */
+  width: 292px;
+  flex-shrink: 0;
+}
+._end_1d9la_21 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+  margin-inline-start: auto;
+}
+._picker_1d9la_28 {
+  /* No width token fits; this matches the picker of the design. */
+  width: 320px;
+}
+._filter_1d9la_33 {
+  /* No width token fits; this matches the filter of the instance policy table. */
+  width: 232px;
+}
+._row_1d9la_38 {
+  cursor: pointer;
+}
+._select_1d9la_42 {
+  display: flex;
+  align-items: center;
+  cursor: default;
+}
+._name_1d9la_48 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  /* The cell clips a wider button, and the focus ring with it, so a long name truncates instead. */
+  max-width: 100%;
+  padding: var(--spacing--5xs);
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+._name_1d9la_48:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  /* The table cell clips what lies outside the button, so the ring sits inside the padding. */
+  outline-offset: calc(-1 * var(--focus--border-width));
+}
+._nameStack_1d9la_68 {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+._nameText_1d9la_74 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+._instanceIcon_1d9la_80 {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--height--xl);
+  height: var(--height--xl);
+  border-radius: var(--radius);
+  background: var(--color--background--light-1);
+}._layout_gha68_1 {
+  /* The settings shell already pads the page top, so collapse the layout's own inset. */
+  padding-top: 0;
+  /* Pin the back link to the top-left of the settings area (the shell's content container is
+     position: relative), apart from the centered column. */
+}
+._layout_gha68_1 > div:first-child {
+  position: absolute;
+  top: var(--spacing--lg);
+  left: var(--spacing--lg);
+  width: auto;
+}
+._header_gha68_14 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing--lg);
+}
+._headerText_gha68_21 {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The wrapper hides the <header> from the layout's `> header + *` rule, so the gap is set here. The
+   doubled class wins over the layout rule on specificity. */
+._layout_gha68_1 ._header_gha68_14 + * {
+  margin-block-start: var(--spacing--2xl);
+}

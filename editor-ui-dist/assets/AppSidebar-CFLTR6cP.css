@@ -1,0 +1,1806 @@
+@charset "UTF-8";
+/**
+ * Disables animations and transitions for users who prefer reduced motion.
+ * CSS variable overrides: none.
+ */
+/**
+ * Applies a moving gradient to text or loading content.
+ * Override `--animation--shimmer--background`, `--animation--shimmer--foreground`,
+ * `--animation--shimmer--duration`, and `--animation--shimmer-burst--easing`.
+ */
+/**
+ * Rotates an element continuously for loading indicators.
+ * Override `--animation--spin--duration`.
+ */
+/**
+ * Fades skeleton content between two opacity values.
+ * Override `--animation--skeleton-pulse--duration`,
+ * `--animation--skeleton-pulse--opacity-start`, and
+ * `--animation--skeleton-pulse--opacity-end`.
+ */
+/**
+ * Repeats an opacity pulse between two values.
+ * Override `--animation--opacity-pulse--duration`,
+ * `--animation--opacity-pulse--easing`, `--animation--opacity-pulse--opacity-start`,
+ * and `--animation--opacity-pulse--opacity-end`.
+ */
+/**
+ * Fades and scales a popover into view.
+ * Override `--animation--popover-in--duration`, `--animation--popover-in--easing`,
+ * `--animation--popover-in--translate-x`, `--animation--popover-in--translate-y`,
+ * and `--animation--popover-in--scale`.
+ */
+/**
+ * Expands collapsible content by animating its height.
+ * Override `--animation--collapsible-slide--duration` and
+ * `--animation--collapsible-slide--easing`.
+ */
+/**
+ * Collapses content by animating its height to zero.
+ * Override `--animation--collapsible-slide--duration` and
+ * `--animation--collapsible-slide--easing`.
+ */
+/**
+ * Expands collapsible content while fading and unblurring it.
+ * Override `--animation--collapsible-slide-blurred--duration`,
+ * `--animation--collapsible-slide-blurred--easing`, and
+ * `--animation--collapsible-slide-blurred--blur`.
+ */
+/**
+ * Collapses collapsible content while fading and blurring it.
+ * Override `--animation--collapsible-slide-blurred--duration`,
+ * `--animation--collapsible-slide-blurred--easing`, and
+ * `--animation--collapsible-slide-blurred--blur`.
+ */
+/**
+ * Fades and blurs an incoming element during an in-place swap.
+ * Pair it with an absolutely positioned `blur-swap-out` element.
+ * Override `--animation--blur-swap--duration`, `--animation--blur-swap--easing`,
+ * and `--animation--blur-swap--blur`.
+ */
+/**
+ * Fades and blurs an outgoing element during an in-place swap.
+ * Pair it with a `blur-swap-in` element in the same position.
+ * Override `--animation--blur-swap--duration`, `--animation--blur-swap--easing`,
+ * and `--animation--blur-swap--blur`.
+ */
+/**
+ * Fades an element in while it moves up slightly and clears its blur.
+ * Override `--animation--fade-in--duration`, `--animation--fade-in--translate`,
+ * and `--animation--fade-in--blur`.
+ */
+@keyframes _shimmer_v6p8s_1 {
+0% {
+    background-position: 200% 0;
+    animation-timing-function: var(--animation--shimmer-burst--easing, var(--easing--ease-in-out));
+}
+100% {
+    background-position: -200% 0;
+    animation-timing-function: var(--animation--shimmer-burst--easing, var(--easing--ease-in-out));
+}
+}
+@keyframes _spin_v6p8s_1 {
+from {
+    transform: rotate(0deg);
+}
+to {
+    transform: rotate(360deg);
+}
+}
+@keyframes _skeleton-pulse_v6p8s_1 {
+0%, 100% {
+    opacity: var(--animation--skeleton-pulse--opacity-start, 1);
+}
+50% {
+    opacity: var(--animation--skeleton-pulse--opacity-end, 0.4);
+}
+}
+@keyframes _opacityPulse_v6p8s_1 {
+0%, 100% {
+    opacity: var(--animation--opacity-pulse--opacity-start, 1);
+}
+50% {
+    opacity: var(--animation--opacity-pulse--opacity-end, 0.4);
+}
+}
+@keyframes _popoverIn_v6p8s_1 {
+from {
+    opacity: 0;
+    transform: translate(var(--animation--popover-in--translate-x, 0), var(--animation--popover-in--translate-y, 0)) scale(var(--animation--popover-in--scale, 0.96));
+}
+to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+}
+@keyframes _fadeIn_v6p8s_1 {
+from {
+    opacity: 0;
+    transform: translateY(var(--animation--fade-in--translate, 8px));
+    filter: blur(var(--animation--fade-in--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+}
+@keyframes _collapsibleSlideDown_v6p8s_1 {
+from {
+    height: 0;
+}
+to {
+    height: var(--reka-collapsible-content-height);
+}
+}
+@keyframes _collapsibleSlideUp_v6p8s_1 {
+from {
+    height: var(--reka-collapsible-content-height);
+}
+to {
+    height: 0;
+}
+}
+/* The filter only exists inside the keyframes: once the animation finishes the
+ * element returns to its unfiltered base styles, so no stacking context (or
+ * compositing surface) stays active on settled content. */
+@keyframes _collapsibleSlideDownBlurred_v6p8s_1 {
+from {
+    height: 0;
+    opacity: 0;
+    filter: blur(var(--animation--collapsible-slide-blurred--blur, 4px));
+}
+to {
+    height: var(--reka-collapsible-content-height);
+    opacity: 1;
+    filter: blur(0);
+}
+}
+@keyframes _collapsibleSlideUpBlurred_v6p8s_1 {
+from {
+    height: var(--reka-collapsible-content-height);
+    opacity: 1;
+    filter: blur(0);
+}
+to {
+    height: 0;
+    opacity: 0;
+    filter: blur(var(--animation--collapsible-slide-blurred--blur, 4px));
+}
+}
+@keyframes _blurSwapIn_v6p8s_1 {
+from {
+    opacity: 0;
+    filter: blur(var(--animation--blur-swap--blur, 4px));
+}
+to {
+    opacity: 1;
+    filter: blur(0);
+}
+}
+@keyframes _blurSwapOut_v6p8s_1 {
+from {
+    opacity: 1;
+    filter: blur(0);
+}
+to {
+    opacity: 0;
+    filter: blur(var(--animation--blur-swap--blur, 4px));
+}
+}
+/** Expand a small glow around a status indicator. */
+@keyframes _pulse_v6p8s_1 {
+0% {
+    box-shadow: 0 0 0 0 var(--animation--pulse--color, var(--color--purple-alpha-400));
+}
+58.33% {
+    box-shadow: 0 0 0 var(--spacing--2xs) transparent;
+}
+66.6% {
+    box-shadow: 0 0 0 var(--spacing--xs) transparent;
+}
+66.7% {
+    box-shadow: 0 0 0 0 transparent;
+}
+}
+/**
+ * Repeats an expanding glow for loading or emphasis states.
+ * Override `--animation--pulse-glow--duration` and `--animation--pulse-glow--easing`.
+ */
+/**
+ * Repeats an expanding glow with a delayed start for a secondary pulse.
+ * Use with `pulse-glow` for a staggered effect.
+ * Override `--animation--pulse-glow--duration` and `--animation--pulse-glow--easing`.
+ */
+@keyframes _pulseGlow_v6p8s_1 {
+0% {
+    box-shadow: 0 0 0 0 hsla(var(--color--primary--h), var(--color--primary--s), var(--color--primary--l), 0.4);
+}
+58.33% {
+    box-shadow: 0 0 0 60px hsla(var(--color--primary--h), var(--color--primary--s), var(--color--primary--l), 0);
+}
+66.6% {
+    box-shadow: 0 0 0 66px transparent;
+}
+66.7% {
+    box-shadow: 0 0 0 0 transparent;
+}
+}
+@keyframes _pulseGlowDelayed_v6p8s_1 {
+0%, 16.66% {
+    box-shadow: 0 0 0 0 hsla(var(--color--primary--h), var(--color--primary--s), var(--color--primary--l), 0.4);
+}
+50% {
+    box-shadow: 0 0 0 60px hsla(var(--color--primary--h), var(--color--primary--s), var(--color--primary--l), 0);
+}
+83.3% {
+    box-shadow: 0 0 0 66px transparent;
+}
+83.4% {
+    box-shadow: 0 0 0 0 transparent;
+}
+}
+/**
+ * Fades an element from fully visible to transparent.
+ * Override `--animation--fade--duration`.
+ */
+@keyframes _fade_v6p8s_1 {
+from {
+    opacity: 1;
+}
+to {
+    opacity: 0;
+}
+}
+/**
+ * Fades an element in as it moves up and clears its blur.
+ * Override `--animation--fade-in-up--duration`, `--animation--fade-in-up--easing`,
+ * `--animation--fade-in-up--translate`, `--animation--fade-in-up--blur`, and
+ * `--animation--fade-in-up--end`.
+ */
+@keyframes _fadeInUp_v6p8s_1 {
+from {
+    opacity: 0;
+    transform: translateY(var(--animation--fade-in-up--translate, var(--spacing--4xs)));
+    filter: blur(var(--animation--fade-in-up--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateY(var(--animation--fade-in-up--end, 0));
+    filter: blur(0);
+}
+}
+/**
+ * Fades an element in as it moves down and clears its blur.
+ * Override `--animation--fade-in-down--duration`, `--animation--fade-in-down--easing`,
+ * `--animation--fade-in-down--translate`, and `--animation--fade-in-down--blur`.
+ */
+@keyframes _fadeInDown_v6p8s_1 {
+from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--animation--fade-in-down--translate, var(--spacing--4xs))));
+    filter: blur(var(--animation--fade-in-down--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+}
+/**
+ * Fades an element in as it moves from the left and clears its blur.
+ * Override `--animation--fade-in-left--duration`, `--animation--fade-in-left--easing`,
+ * `--animation--fade-in-left--translate`, and `--animation--fade-in-left--blur`.
+ */
+@keyframes _fadeInLeft_v6p8s_1 {
+from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--animation--fade-in-left--translate, var(--spacing--4xs))));
+    filter: blur(var(--animation--fade-in-left--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+}
+}
+/**
+ * Fades an element in as it moves from the right and clears its blur.
+ * Override `--animation--fade-in-right--duration`, `--animation--fade-in-right--easing`,
+ * `--animation--fade-in-right--translate`, and `--animation--fade-in-right--blur`.
+ */
+@keyframes _fadeInRight_v6p8s_1 {
+from {
+    opacity: 0;
+    transform: translateX(var(--animation--fade-in-right--translate, var(--spacing--4xs)));
+    filter: blur(var(--animation--fade-in-right--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+}
+}
+/**
+ * Fades an element from fully visible to transparent.
+ * Override `--animation--fade-out--duration` and `--animation--fade-out--easing`.
+ */
+@keyframes _fadeOut_v6p8s_1 {
+from {
+    opacity: 1;
+}
+to {
+    opacity: 0;
+}
+}
+/**
+ * Fades an element out as it moves down.
+ * Override `--animation--fade-out-down--duration`, `--animation--fade-out-down--easing`,
+ * and `--animation--fade-out-down--translate`.
+ */
+@keyframes _fadeOutDown_v6p8s_1 {
+from {
+    opacity: 1;
+    transform: translateY(0);
+}
+to {
+    opacity: 0;
+    transform: translateY(var(--animation--fade-out-down--translate, var(--spacing--4xs)));
+}
+}
+/**
+ * Fades an element out as it moves up.
+ * Override `--animation--fade-out-up--duration`, `--animation--fade-out-up--easing`,
+ * and `--animation--fade-out-up--translate`.
+ */
+@keyframes _fadeOutUp_v6p8s_1 {
+from {
+    opacity: 1;
+    transform: translateY(0);
+}
+to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--animation--fade-out-up--translate, var(--spacing--4xs))));
+}
+}
+/**
+ * Fades an element out as it moves to the left.
+ * Override `--animation--fade-out-left--duration`, `--animation--fade-out-left--easing`,
+ * and `--animation--fade-out-left--translate`.
+ */
+@keyframes _fadeOutLeft_v6p8s_1 {
+from {
+    opacity: 1;
+    transform: translateX(0);
+}
+to {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--animation--fade-out-left--translate, var(--spacing--4xs))));
+}
+}
+/**
+ * Fades an element out as it moves to the right.
+ * Override `--animation--fade-out-right--duration`, `--animation--fade-out-right--easing`,
+ * and `--animation--fade-out-right--translate`.
+ */
+@keyframes _fadeOutRight_v6p8s_1 {
+from {
+    opacity: 1;
+    transform: translateX(0);
+}
+to {
+    opacity: 0;
+    transform: translateX(var(--animation--fade-out-right--translate, var(--spacing--4xs)));
+}
+}
+/**
+ * Alternates an element's background between two colors.
+ * Override `--animation--blink-background--duration`,
+ * `--animation--blink-background--color-start`, and
+ * `--animation--blink-background--color-end`.
+ */
+/**
+ * Expands and fades an element to create a ping effect.
+ * Override `--animation--ping--duration` and `--animation--ping--scale`.
+ */
+@keyframes _ping_v6p8s_1 {
+75%, 100% {
+    transform: scale(var(--animation--ping--scale, 2));
+    opacity: 0;
+}
+}
+@keyframes _blinkBackground_v6p8s_1 {
+from, to {
+    background-color: var(--animation--blink-background--color-start, transparent);
+}
+50% {
+    background-color: var(--animation--blink-background--color-end, var(--color--foreground--shade-2));
+}
+}
+/**
+ * Repeats a small vertical movement and opacity change for typing indicators.
+ * Override `--animation--typing-blink--duration`,
+ * `--animation--typing-blink--opacity-start`, `--animation--typing-blink--opacity-end`,
+ * and `--animation--typing-blink--translate`.
+ */
+@keyframes _typingBlink_v6p8s_1 {
+0%, 80%, 100% {
+    opacity: var(--animation--typing-blink--opacity-start, 0.35);
+    transform: translateY(0);
+}
+40% {
+    opacity: var(--animation--typing-blink--opacity-end, 1);
+    transform: translateY(var(--animation--typing-blink--translate, -2px));
+}
+}
+/**
+ * Applies a width transition and sets `will-change` for width updates.
+ * Override `--animation--width-transition--duration` and
+ * `--animation--width-transition--easing`.
+ */
+/**
+ * Applies a height transition and sets `will-change` for height updates.
+ * Override `--animation--height-transition--duration` and
+ * `--animation--height-transition--easing`.
+ */
+/**
+ * Applies a max-height transition and sets `will-change` for max-height updates.
+ * Override `--animation--height-transition--duration` and
+ * `--animation--height-transition--easing`.
+ */
+/*
+ * The sketch is drawn to a fixed 272 × 184 box, the coachmark's inner width. The offsets in
+ * the keyframes below are measured on that grid: the user row sits one row (22px) and one gap
+ * (4px) under the old Cloud console row, and Cloud console in the open menu sits 109px above
+ * the cursor's resting point on the user row.
+ */
+._preview_v6p8s_457 {
+  --cloud-console-preview--duration: 7200ms;
+  --cloud-console-preview--cursor-rise: -108px;
+  position: relative;
+  width: 100%;
+  height: 184px;
+  overflow: hidden;
+  border-radius: calc(var(--radius) / 2);
+  background: var(--background--subtle);
+  box-shadow: var(--shadow--outline);
+  isolation: isolate;
+}
+._withoutWhatsNew_v6p8s_470 {
+  --cloud-console-preview--cursor-rise: -90px;
+}
+._sidebar_v6p8s_474 {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 120px;
+  padding: var(--spacing--2xs) var(--spacing--3xs);
+  background: var(--menu--color--background);
+  border-right: var(--border);
+}
+._navRows_v6p8s_483 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}
+._navRow_v6p8s_483 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+  height: 18px;
+  padding: 0 var(--spacing--4xs);
+}
+._navIcon_v6p8s_497 {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--border-color--strong);
+}
+._navText_v6p8s_504 {
+  height: 6px;
+  border-radius: var(--radius--full);
+  background: var(--border-color--strong);
+}
+._bottom_v6p8s_510 {
+  position: absolute;
+  inset: auto var(--spacing--3xs) var(--spacing--3xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}
+._row_v6p8s_518 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+  height: 22px;
+  padding: 0 var(--spacing--4xs);
+  border-radius: 5px;
+  color: var(--text-color);
+  font-size: var(--font-size--3xs);
+  line-height: 1;
+}
+._label_v6p8s_530 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+._trailing_v6p8s_538 {
+  flex: none;
+  color: var(--text-color--subtler);
+}
+._avatar_v6p8s_543 {
+  position: relative;
+  display: flex;
+}
+._dot_v6p8s_548 {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius--full);
+  background-color: var(--color--danger);
+}
+._avatarDot_v6p8s_555 {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  box-shadow: 0 0 0 1px var(--menu--color--background);
+}
+
+/* At rest the old row is gone, as it is in the app now. */
+._oldRow_v6p8s_563 {
+  opacity: 0;
+  transform-origin: center bottom;
+  animation: _oldRow_v6p8s_563 var(--cloud-console-preview--duration) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+._oldRow_v6p8s_563 {
+    animation: none;
+    transition: none;
+}
+}
+._userRow_v6p8s_575 {
+  position: relative;
+  background: var(--background--active);
+  animation: _userRow_v6p8s_575 var(--cloud-console-preview--duration) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+._userRow_v6p8s_575 {
+    animation: none;
+    transition: none;
+}
+}
+._userRow_v6p8s_575::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--spacing--4xs) / -2) 0 auto;
+  border-top: var(--border-width) var(--border-style) var(--border-color--subtle);
+}
+._stage_v6p8s_593 {
+  position: absolute;
+  inset: 0 0 0 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+._step_v6p8s_601 {
+  position: absolute;
+  top: var(--spacing--2xs);
+  right: var(--spacing--2xs);
+  padding: 2px var(--spacing--4xs);
+  border-radius: var(--radius--full);
+  background: var(--background--surface);
+  box-shadow: var(--shadow--outline);
+  color: var(--text-color--subtle);
+  font-size: var(--font-size--3xs);
+  line-height: 1.4;
+}
+._stepBefore_v6p8s_614 {
+  opacity: 0;
+  animation: _stepBefore_v6p8s_614 var(--cloud-console-preview--duration) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+._stepBefore_v6p8s_614 {
+    animation: none;
+    transition: none;
+}
+}
+._stepNow_v6p8s_625 {
+  animation: _stepNow_v6p8s_625 var(--cloud-console-preview--duration) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+._stepNow_v6p8s_625 {
+    animation: none;
+    transition: none;
+}
+}
+
+/* Two nodes and a connection: enough canvas to read as the editor, not enough to draw the eye. */
+._node_v6p8s_636 {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: var(--border-width) var(--border-style) var(--border-color--strong);
+  background: var(--background--surface);
+}
+._connection_v6p8s_644 {
+  width: 20px;
+  border-top: var(--border-width) var(--border-style) var(--border-color--strong);
+}
+._menu_v6p8s_649 {
+  position: absolute;
+  left: var(--spacing--2xs);
+  bottom: 32px;
+  width: 144px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--background--surface);
+  box-shadow: var(--shadow--outline), var(--shadow--md);
+  transform-origin: left bottom;
+  animation: _menu_v6p8s_649 var(--cloud-console-preview--duration) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+._menu_v6p8s_649 {
+    animation: none;
+    transition: none;
+}
+}
+._menuHeader_v6p8s_668 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px var(--spacing--3xs);
+  border-bottom: var(--border);
+}
+._identity_v6p8s_676 {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+._menuName_v6p8s_682 {
+  color: var(--text-color);
+  font-size: var(--font-size--3xs);
+  font-weight: var(--font-weight--bold);
+  line-height: 1.2;
+}
+._menuEmail_v6p8s_689 {
+  color: var(--text-color--subtler);
+  font-size: var(--font-size--4xs);
+  line-height: 1.25;
+}
+._menuItems_v6p8s_695 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px;
+}
+._menuRow_v6p8s_702 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+  height: 16px;
+  padding: 0 var(--spacing--4xs);
+  border-radius: 3px;
+  color: var(--text-color);
+  font-size: var(--font-size--3xs);
+  line-height: 1;
+}
+._separator_v6p8s_714 {
+  margin: 1px -3px;
+  border-top: var(--border);
+}
+._menuCloudConsole_v6p8s_719 {
+  background: var(--background--active);
+  animation: _menuCloudConsole_v6p8s_719 var(--cloud-console-preview--duration) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+._menuCloudConsole_v6p8s_719 {
+    animation: none;
+    transition: none;
+}
+}
+
+/*
+ * The cursor's tip rests on the user row. The keyframes move it in from the canvas, press
+ * the row, then travel up to Cloud console in the open menu.
+ */
+._cursor_v6p8s_734 {
+  position: absolute;
+  left: 56px;
+  top: 164px;
+  z-index: 1;
+  color: var(--text-color);
+  opacity: 0;
+  filter: drop-shadow(0 1px 1px var(--shadow-color));
+  transform-origin: left top;
+  animation: _cursor_v6p8s_734 var(--cloud-console-preview--duration) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+._cursor_v6p8s_734 {
+    animation: none;
+    transition: none;
+}
+}
+._cursor_v6p8s_734 svg {
+  fill: var(--background--surface);
+}
+
+/*
+ * One 7.2s loop, read as a story:
+ *   0–14%   before: Cloud console is its own row
+ *   14–28%  the row folds down into the user row
+ *   30–45%  the cursor comes in and presses the user row
+ *   45–51%  the account menu opens
+ *   52–60%  the cursor moves to Cloud console, which stays highlighted
+ *   88–100% everything resets for the next pass
+ */
+@keyframes _oldRow_v6p8s_563 {
+0% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+    background: transparent;
+}
+4% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    background: transparent;
+}
+8%, 14% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    background: var(--background--hover);
+    animation-timing-function: var(--easing--ease-in-out);
+}
+28% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.6);
+    background: var(--background--hover);
+}
+100% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.6);
+}
+}
+@keyframes _userRow_v6p8s_575 {
+0%, 24% {
+    background: transparent;
+    transform: scale(1);
+}
+28% {
+    background: var(--background--hover);
+    transform: scale(1.03);
+    animation-timing-function: var(--easing--ease-out);
+}
+34%, 41% {
+    background: transparent;
+    transform: scale(1);
+}
+43% {
+    background: var(--background--active);
+    transform: scale(0.97);
+}
+46%, 88% {
+    background: var(--background--active);
+    transform: scale(1);
+}
+96%, 100% {
+    background: transparent;
+}
+}
+@keyframes _stepBefore_v6p8s_614 {
+0%, 18% {
+    opacity: 1;
+}
+24%, 94% {
+    opacity: 0;
+}
+100% {
+    opacity: 1;
+}
+}
+@keyframes _stepNow_v6p8s_625 {
+0%, 24% {
+    opacity: 0;
+}
+30%, 94% {
+    opacity: 1;
+}
+100% {
+    opacity: 0;
+}
+}
+@keyframes _menu_v6p8s_649 {
+0%, 45% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+    animation-timing-function: var(--easing--ease-out);
+}
+51%, 88% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation-timing-function: var(--easing--ease-in);
+}
+94%, 100% {
+    opacity: 0;
+    transform: translateY(2px) scale(0.98);
+}
+}
+@keyframes _menuCloudConsole_v6p8s_719 {
+0%, 56% {
+    background: transparent;
+}
+60%, 88% {
+    background: var(--background--active);
+}
+94%, 100% {
+    background: transparent;
+}
+}
+@keyframes _cursor_v6p8s_734 {
+0%, 30% {
+    opacity: 0;
+    transform: translate(118px, -64px) scale(1);
+}
+33% {
+    opacity: 1;
+    transform: translate(118px, -64px) scale(1);
+    animation-timing-function: var(--easing--ease-in-out);
+}
+41% {
+    transform: translate(0, 0) scale(1);
+}
+43% {
+    transform: translate(0, 0) scale(0.85);
+}
+46% {
+    transform: translate(0, 0) scale(1);
+}
+52% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+    animation-timing-function: var(--easing--ease-in-out);
+}
+60%, 86% {
+    opacity: 1;
+    transform: translate(18px, var(--cloud-console-preview--cursor-rise)) scale(1);
+}
+92%, 100% {
+    opacity: 0;
+    transform: translate(18px, var(--cloud-console-preview--cursor-rise)) scale(1);
+}
+}
+@media (prefers-reduced-motion: reduce) {
+._cursor_v6p8s_734 {
+    opacity: 1;
+    transform: translate(18px, var(--cloud-console-preview--cursor-rise));
+}
+}._coachmark_1t6x5_1._coachmark_1t6x5_1 {
+  padding: var(--spacing--xs);
+}
+._content_1t6x5_5 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--xs);
+}
+._text_1t6x5_11 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}
+._text_1t6x5_11 p {
+  margin: 0;
+}
+._actions_1t6x5_20 {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing--3xs);
+}/* Focus State
+ -------------------------- */
+/**
+ * Disables animations and transitions for users who prefer reduced motion.
+ * CSS variable overrides: none.
+ */
+/**
+ * Applies a moving gradient to text or loading content.
+ * Override `--animation--shimmer--background`, `--animation--shimmer--foreground`,
+ * `--animation--shimmer--duration`, and `--animation--shimmer-burst--easing`.
+ */
+/**
+ * Rotates an element continuously for loading indicators.
+ * Override `--animation--spin--duration`.
+ */
+/**
+ * Fades skeleton content between two opacity values.
+ * Override `--animation--skeleton-pulse--duration`,
+ * `--animation--skeleton-pulse--opacity-start`, and
+ * `--animation--skeleton-pulse--opacity-end`.
+ */
+/**
+ * Repeats an opacity pulse between two values.
+ * Override `--animation--opacity-pulse--duration`,
+ * `--animation--opacity-pulse--easing`, `--animation--opacity-pulse--opacity-start`,
+ * and `--animation--opacity-pulse--opacity-end`.
+ */
+/**
+ * Fades and scales a popover into view.
+ * Override `--animation--popover-in--duration`, `--animation--popover-in--easing`,
+ * `--animation--popover-in--translate-x`, `--animation--popover-in--translate-y`,
+ * and `--animation--popover-in--scale`.
+ */
+/**
+ * Expands collapsible content by animating its height.
+ * Override `--animation--collapsible-slide--duration` and
+ * `--animation--collapsible-slide--easing`.
+ */
+/**
+ * Collapses content by animating its height to zero.
+ * Override `--animation--collapsible-slide--duration` and
+ * `--animation--collapsible-slide--easing`.
+ */
+/**
+ * Expands collapsible content while fading and unblurring it.
+ * Override `--animation--collapsible-slide-blurred--duration`,
+ * `--animation--collapsible-slide-blurred--easing`, and
+ * `--animation--collapsible-slide-blurred--blur`.
+ */
+/**
+ * Collapses collapsible content while fading and blurring it.
+ * Override `--animation--collapsible-slide-blurred--duration`,
+ * `--animation--collapsible-slide-blurred--easing`, and
+ * `--animation--collapsible-slide-blurred--blur`.
+ */
+/**
+ * Fades and blurs an incoming element during an in-place swap.
+ * Pair it with an absolutely positioned `blur-swap-out` element.
+ * Override `--animation--blur-swap--duration`, `--animation--blur-swap--easing`,
+ * and `--animation--blur-swap--blur`.
+ */
+/**
+ * Fades and blurs an outgoing element during an in-place swap.
+ * Pair it with a `blur-swap-in` element in the same position.
+ * Override `--animation--blur-swap--duration`, `--animation--blur-swap--easing`,
+ * and `--animation--blur-swap--blur`.
+ */
+/**
+ * Fades an element in while it moves up slightly and clears its blur.
+ * Override `--animation--fade-in--duration`, `--animation--fade-in--translate`,
+ * and `--animation--fade-in--blur`.
+ */
+@keyframes _shimmer_avp14_1 {
+0% {
+    background-position: 200% 0;
+    animation-timing-function: var(--animation--shimmer-burst--easing, var(--easing--ease-in-out));
+}
+100% {
+    background-position: -200% 0;
+    animation-timing-function: var(--animation--shimmer-burst--easing, var(--easing--ease-in-out));
+}
+}
+@keyframes _spin_avp14_1 {
+from {
+    transform: rotate(0deg);
+}
+to {
+    transform: rotate(360deg);
+}
+}
+@keyframes _skeleton-pulse_avp14_1 {
+0%, 100% {
+    opacity: var(--animation--skeleton-pulse--opacity-start, 1);
+}
+50% {
+    opacity: var(--animation--skeleton-pulse--opacity-end, 0.4);
+}
+}
+@keyframes _opacityPulse_avp14_1 {
+0%, 100% {
+    opacity: var(--animation--opacity-pulse--opacity-start, 1);
+}
+50% {
+    opacity: var(--animation--opacity-pulse--opacity-end, 0.4);
+}
+}
+@keyframes _popoverIn_avp14_1 {
+from {
+    opacity: 0;
+    transform: translate(var(--animation--popover-in--translate-x, 0), var(--animation--popover-in--translate-y, 0)) scale(var(--animation--popover-in--scale, 0.96));
+}
+to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+}
+@keyframes _fadeIn_avp14_1 {
+from {
+    opacity: 0;
+    transform: translateY(var(--animation--fade-in--translate, 8px));
+    filter: blur(var(--animation--fade-in--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+}
+@keyframes _collapsibleSlideDown_avp14_1 {
+from {
+    height: 0;
+}
+to {
+    height: var(--reka-collapsible-content-height);
+}
+}
+@keyframes _collapsibleSlideUp_avp14_1 {
+from {
+    height: var(--reka-collapsible-content-height);
+}
+to {
+    height: 0;
+}
+}
+/* The filter only exists inside the keyframes: once the animation finishes the
+ * element returns to its unfiltered base styles, so no stacking context (or
+ * compositing surface) stays active on settled content. */
+@keyframes _collapsibleSlideDownBlurred_avp14_1 {
+from {
+    height: 0;
+    opacity: 0;
+    filter: blur(var(--animation--collapsible-slide-blurred--blur, 4px));
+}
+to {
+    height: var(--reka-collapsible-content-height);
+    opacity: 1;
+    filter: blur(0);
+}
+}
+@keyframes _collapsibleSlideUpBlurred_avp14_1 {
+from {
+    height: var(--reka-collapsible-content-height);
+    opacity: 1;
+    filter: blur(0);
+}
+to {
+    height: 0;
+    opacity: 0;
+    filter: blur(var(--animation--collapsible-slide-blurred--blur, 4px));
+}
+}
+@keyframes _blurSwapIn_avp14_1 {
+from {
+    opacity: 0;
+    filter: blur(var(--animation--blur-swap--blur, 4px));
+}
+to {
+    opacity: 1;
+    filter: blur(0);
+}
+}
+@keyframes _blurSwapOut_avp14_1 {
+from {
+    opacity: 1;
+    filter: blur(0);
+}
+to {
+    opacity: 0;
+    filter: blur(var(--animation--blur-swap--blur, 4px));
+}
+}
+/** Expand a small glow around a status indicator. */
+@keyframes _pulse_avp14_1 {
+0% {
+    box-shadow: 0 0 0 0 var(--animation--pulse--color, var(--color--purple-alpha-400));
+}
+58.33% {
+    box-shadow: 0 0 0 var(--spacing--2xs) transparent;
+}
+66.6% {
+    box-shadow: 0 0 0 var(--spacing--xs) transparent;
+}
+66.7% {
+    box-shadow: 0 0 0 0 transparent;
+}
+}
+/**
+ * Repeats an expanding glow for loading or emphasis states.
+ * Override `--animation--pulse-glow--duration` and `--animation--pulse-glow--easing`.
+ */
+/**
+ * Repeats an expanding glow with a delayed start for a secondary pulse.
+ * Use with `pulse-glow` for a staggered effect.
+ * Override `--animation--pulse-glow--duration` and `--animation--pulse-glow--easing`.
+ */
+@keyframes _pulseGlow_avp14_1 {
+0% {
+    box-shadow: 0 0 0 0 hsla(var(--color--primary--h), var(--color--primary--s), var(--color--primary--l), 0.4);
+}
+58.33% {
+    box-shadow: 0 0 0 60px hsla(var(--color--primary--h), var(--color--primary--s), var(--color--primary--l), 0);
+}
+66.6% {
+    box-shadow: 0 0 0 66px transparent;
+}
+66.7% {
+    box-shadow: 0 0 0 0 transparent;
+}
+}
+@keyframes _pulseGlowDelayed_avp14_1 {
+0%, 16.66% {
+    box-shadow: 0 0 0 0 hsla(var(--color--primary--h), var(--color--primary--s), var(--color--primary--l), 0.4);
+}
+50% {
+    box-shadow: 0 0 0 60px hsla(var(--color--primary--h), var(--color--primary--s), var(--color--primary--l), 0);
+}
+83.3% {
+    box-shadow: 0 0 0 66px transparent;
+}
+83.4% {
+    box-shadow: 0 0 0 0 transparent;
+}
+}
+/**
+ * Fades an element from fully visible to transparent.
+ * Override `--animation--fade--duration`.
+ */
+@keyframes _fade_avp14_1 {
+from {
+    opacity: 1;
+}
+to {
+    opacity: 0;
+}
+}
+/**
+ * Fades an element in as it moves up and clears its blur.
+ * Override `--animation--fade-in-up--duration`, `--animation--fade-in-up--easing`,
+ * `--animation--fade-in-up--translate`, `--animation--fade-in-up--blur`, and
+ * `--animation--fade-in-up--end`.
+ */
+@keyframes _fadeInUp_avp14_1 {
+from {
+    opacity: 0;
+    transform: translateY(var(--animation--fade-in-up--translate, var(--spacing--4xs)));
+    filter: blur(var(--animation--fade-in-up--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateY(var(--animation--fade-in-up--end, 0));
+    filter: blur(0);
+}
+}
+/**
+ * Fades an element in as it moves down and clears its blur.
+ * Override `--animation--fade-in-down--duration`, `--animation--fade-in-down--easing`,
+ * `--animation--fade-in-down--translate`, and `--animation--fade-in-down--blur`.
+ */
+@keyframes _fadeInDown_avp14_1 {
+from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--animation--fade-in-down--translate, var(--spacing--4xs))));
+    filter: blur(var(--animation--fade-in-down--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+}
+/**
+ * Fades an element in as it moves from the left and clears its blur.
+ * Override `--animation--fade-in-left--duration`, `--animation--fade-in-left--easing`,
+ * `--animation--fade-in-left--translate`, and `--animation--fade-in-left--blur`.
+ */
+@keyframes _fadeInLeft_avp14_1 {
+from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--animation--fade-in-left--translate, var(--spacing--4xs))));
+    filter: blur(var(--animation--fade-in-left--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+}
+}
+/**
+ * Fades an element in as it moves from the right and clears its blur.
+ * Override `--animation--fade-in-right--duration`, `--animation--fade-in-right--easing`,
+ * `--animation--fade-in-right--translate`, and `--animation--fade-in-right--blur`.
+ */
+@keyframes _fadeInRight_avp14_1 {
+from {
+    opacity: 0;
+    transform: translateX(var(--animation--fade-in-right--translate, var(--spacing--4xs)));
+    filter: blur(var(--animation--fade-in-right--blur, var(--spacing--5xs)));
+}
+to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+}
+}
+/**
+ * Fades an element from fully visible to transparent.
+ * Override `--animation--fade-out--duration` and `--animation--fade-out--easing`.
+ */
+@keyframes _fadeOut_avp14_1 {
+from {
+    opacity: 1;
+}
+to {
+    opacity: 0;
+}
+}
+/**
+ * Fades an element out as it moves down.
+ * Override `--animation--fade-out-down--duration`, `--animation--fade-out-down--easing`,
+ * and `--animation--fade-out-down--translate`.
+ */
+@keyframes _fadeOutDown_avp14_1 {
+from {
+    opacity: 1;
+    transform: translateY(0);
+}
+to {
+    opacity: 0;
+    transform: translateY(var(--animation--fade-out-down--translate, var(--spacing--4xs)));
+}
+}
+/**
+ * Fades an element out as it moves up.
+ * Override `--animation--fade-out-up--duration`, `--animation--fade-out-up--easing`,
+ * and `--animation--fade-out-up--translate`.
+ */
+@keyframes _fadeOutUp_avp14_1 {
+from {
+    opacity: 1;
+    transform: translateY(0);
+}
+to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--animation--fade-out-up--translate, var(--spacing--4xs))));
+}
+}
+/**
+ * Fades an element out as it moves to the left.
+ * Override `--animation--fade-out-left--duration`, `--animation--fade-out-left--easing`,
+ * and `--animation--fade-out-left--translate`.
+ */
+@keyframes _fadeOutLeft_avp14_1 {
+from {
+    opacity: 1;
+    transform: translateX(0);
+}
+to {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--animation--fade-out-left--translate, var(--spacing--4xs))));
+}
+}
+/**
+ * Fades an element out as it moves to the right.
+ * Override `--animation--fade-out-right--duration`, `--animation--fade-out-right--easing`,
+ * and `--animation--fade-out-right--translate`.
+ */
+@keyframes _fadeOutRight_avp14_1 {
+from {
+    opacity: 1;
+    transform: translateX(0);
+}
+to {
+    opacity: 0;
+    transform: translateX(var(--animation--fade-out-right--translate, var(--spacing--4xs)));
+}
+}
+/**
+ * Alternates an element's background between two colors.
+ * Override `--animation--blink-background--duration`,
+ * `--animation--blink-background--color-start`, and
+ * `--animation--blink-background--color-end`.
+ */
+/**
+ * Expands and fades an element to create a ping effect.
+ * Override `--animation--ping--duration` and `--animation--ping--scale`.
+ */
+@keyframes _ping_avp14_1 {
+75%, 100% {
+    transform: scale(var(--animation--ping--scale, 2));
+    opacity: 0;
+}
+}
+@keyframes _blinkBackground_avp14_1 {
+from, to {
+    background-color: var(--animation--blink-background--color-start, transparent);
+}
+50% {
+    background-color: var(--animation--blink-background--color-end, var(--color--foreground--shade-2));
+}
+}
+/**
+ * Repeats a small vertical movement and opacity change for typing indicators.
+ * Override `--animation--typing-blink--duration`,
+ * `--animation--typing-blink--opacity-start`, `--animation--typing-blink--opacity-end`,
+ * and `--animation--typing-blink--translate`.
+ */
+@keyframes _typingBlink_avp14_1 {
+0%, 80%, 100% {
+    opacity: var(--animation--typing-blink--opacity-start, 0.35);
+    transform: translateY(0);
+}
+40% {
+    opacity: var(--animation--typing-blink--opacity-end, 1);
+    transform: translateY(var(--animation--typing-blink--translate, -2px));
+}
+}
+/**
+ * Applies a width transition and sets `will-change` for width updates.
+ * Override `--animation--width-transition--duration` and
+ * `--animation--width-transition--easing`.
+ */
+/**
+ * Applies a height transition and sets `will-change` for height updates.
+ * Override `--animation--height-transition--duration` and
+ * `--animation--height-transition--easing`.
+ */
+/**
+ * Applies a max-height transition and sets `will-change` for max-height updates.
+ * Override `--animation--height-transition--duration` and
+ * `--animation--height-transition--easing`.
+ */
+._account_avp14_452 {
+  padding: var(--spacing--3xs);
+  border-top: var(--border-width) var(--border-style) color-mix(in srgb, var(--border-color) 50%, transparent);
+}
+._account_avp14_452 > span {
+  display: block;
+}
+._account_avp14_452._collapsed_avp14_459 {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing--3xs) 0 var(--spacing--2xs);
+  border-top: var(--border);
+}
+._trigger_avp14_466 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  width: 100%;
+  height: var(--spacing--xl);
+  padding: var(--spacing--4xs);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color--text--shade-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration--snappy) var(--easing--ease-out), transform var(--duration--snappy) var(--easing--ease-out);
+}
+._trigger_avp14_466:hover, ._trigger_avp14_466[data-state=open] {
+  background-color: var(--color--background--light-1);
+}
+._trigger_avp14_466:hover ._chevron_avp14_485, ._trigger_avp14_466[data-state=open] ._chevron_avp14_485 {
+  color: var(--color--text--shade-1);
+}
+._trigger_avp14_466:active {
+  transform: scale(0.98);
+}
+._trigger_avp14_466:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  border-color: var(--focus--border-color);
+  outline-offset: -1px;
+}
+._collapsed_avp14_459 ._trigger_avp14_466 {
+  width: var(--height--sm);
+  height: var(--height--sm);
+  padding: 0;
+  gap: 0;
+  border-radius: var(--radius--full);
+  justify-content: center;
+}
+._collapsed_avp14_459 ._trigger_avp14_466:hover {
+  background: none;
+  box-shadow: 0 0 0 2px var(--menu--color--background), 0 0 0 3px var(--border-color);
+}
+._collapsed_avp14_459 ._trigger_avp14_466[data-state=open] {
+  background: none;
+  box-shadow: 0 0 0 2px var(--menu--color--background), 0 0 0 3px var(--focus--border-color);
+}
+._avatar_avp14_513 {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing--lg);
+  height: var(--spacing--lg);
+}
+._collapsed_avp14_459 ._avatar_avp14_513 {
+  width: var(--height--sm);
+  height: var(--height--sm);
+}
+._dot_avp14_527 {
+  width: var(--spacing--3xs);
+  height: var(--spacing--3xs);
+  border-radius: var(--radius--full);
+  background-color: var(--color--danger);
+}
+._unreadDot_avp14_534 {
+  position: absolute;
+  top: var(--spacing--5xs);
+  right: var(--spacing--5xs);
+  box-shadow: 0 0 0 2px var(--menu--color--background);
+}
+._collapsed_avp14_459 ._unreadDot_avp14_534 {
+  top: 0;
+  right: 0;
+}
+._name_avp14_545 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--regular);
+  line-height: var(--font-size--lg);
+}
+._chevron_avp14_485 {
+  flex: none;
+  color: var(--color--text--tint-1);
+  transition: color var(--duration--snappy) var(--easing--ease-out);
+}
+
+/*
+ * One fixed width, so the panel does not grow or shrink with the user's name; the header
+ * cuts the name instead. Doubled to outrank the menu's own fit-content rule. The `width`
+ * prop on the menu is the same value: it caps the Help submenu too.
+ */
+._menu_avp14_567._menu_avp14_567 {
+  width: var(--spacing--5xl);
+}
+._header_avp14_571 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  padding: var(--spacing--2xs) var(--spacing--xs) var(--spacing--2xs) var(--spacing--2xs);
+  border-bottom: var(--border);
+}
+
+/* The text sizes bring their own line height, so the two lines need no gap. */
+._identity_avp14_580 {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+._identity_avp14_580 > span {
+  display: block;
+  min-width: 0;
+}
+._line_avp14_591 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+/* Same inset and rhythm as the menu's own item list. */
+._items_avp14_599 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--5xs);
+  padding: var(--spacing--4xs);
+}
+._external_avp14_606 {
+  color: var(--color--text--tint-1);
+}
+._spotlight_avp14_610 {
+  --spotlight--fill: color-mix(in oklch, var(--background--brand) 24%, transparent);
+  animation: _spotlight_avp14_610 var(--duration--slow) var(--easing--ease-in-out) var(--duration--snappy) 2;
+}
+@media (prefers-reduced-motion: reduce) {
+._spotlight_avp14_610 {
+    animation: none;
+    background-color: var(--spotlight--fill);
+}
+}
+@keyframes _spotlight_avp14_610 {
+0%, 100% {
+    background-color: transparent;
+}
+35%, 65% {
+    background-color: var(--spotlight--fill);
+}
+}
+._caption_avp14_629 {
+  padding-left: var(--spacing--lg);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+._trigger_avp14_466,
+  ._chevron_avp14_485 {
+    transition: none;
+}
+._trigger_avp14_466:active {
+    transform: none;
+}
+}._sync_zvc60_1 {
+  display: flex;
+}
+._sync_zvc60_1 button {
+  font-size: var(--font-size--2xs);
+  border-radius: 0;
+}
+._sync_zvc60_1._collapsed_zvc60_8 {
+  padding: var(--spacing--2xs) 0 0;
+}
+._icon_zvc60_12 {
+  padding: var(--spacing--4xs) var(--spacing--xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing--3xs);
+  width: 100%;
+  height: 100%;
+}
+._buttonContainer_zvc60_22 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+._connected_zvc60_28 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: var(--border);
+  width: 100%;
+}
+._branchName_zvc60_36 {
+  white-space: normal;
+  line-break: anywhere;
+  margin-top: -1px;
+}
+._collapsed_zvc60_8 {
+  text-align: center;
+  flex-direction: column-reverse;
+  padding-top: var(--spacing--4xs);
+}
+._collapsed_zvc60_8 ._connected_zvc60_28 {
+  flex-direction: column-reverse;
+  padding-right: 0;
+}
+._collapsed_zvc60_8 ._connected_zvc60_28 span[data-grace-area-trigger] {
+  width: 100%;
+}
+._collapsed_zvc60_8 ._connected_zvc60_28 button {
+  width: 100% !important;
+}
+._collapsed_zvc60_8 ._connected_zvc60_28 ._icon_zvc60_12 {
+  width: 100%;
+  padding: var(--spacing--3xs) 0;
+  justify-content: center;
+}
+._collapsed_zvc60_8 ._buttonContainer_zvc60_22 {
+  width: 100%;
+  justify-content: stretch;
+  align-items: center;
+  flex-flow: column;
+}/* Focus State
+ -------------------------- */
+._projects_1gsv8_3 {
+  width: 100%;
+  align-items: start;
+  gap: var(--spacing--3xs);
+}
+._projects_1gsv8_3:hover ._plusBtn_1gsv8_8 {
+  display: block;
+}
+._projectItems_1gsv8_12 {
+  padding: var(--spacing--2xs) var(--spacing--3xs);
+}
+._instanceAiSidebar_1gsv8_16 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+  padding: var(--spacing--3xs) var(--spacing--3xs) var(--spacing--xs);
+}
+._instanceAiParentInactive_1gsv8_23 .router-link-active {
+  background-color: transparent;
+}
+._instanceAiParentInactive_1gsv8_23 .router-link-active:hover {
+  background-color: var(--color--background--light-1);
+  color: var(--color--text--shade-1);
+}
+._instanceAiChatsHeader_1gsv8_31 {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: var(--spacing--4xs);
+  border-radius: var(--spacing--4xs);
+  color: inherit;
+}
+._instanceAiChatsHeader_1gsv8_31:hover {
+  background-color: var(--color--background--light-1);
+  color: var(--color--text--shade-1);
+}
+._instanceAiChatsHeader_1gsv8_31:hover ._chevron_1gsv8_44 {
+  color: var(--color--text--shade-1);
+}
+._instanceAiChatsToggle_1gsv8_48 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing--4xs) var(--spacing--3xs);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+._instanceAiChatsToggle_1gsv8_48:focus-visible {
+  outline: 1px solid var(--color--secondary);
+  outline-offset: -1px;
+}
+._instanceAiChatsViewAll_1gsv8_65 {
+  flex-shrink: 0;
+  padding: var(--spacing--4xs) var(--spacing--3xs);
+  color: var(--text-color--subtler);
+  font-size: var(--font-size--2xs);
+  font-weight: var(--font-weight--regular);
+  text-decoration: none;
+}
+._instanceAiChatsViewAll_1gsv8_65:hover, ._instanceAiChatsViewAll_1gsv8_65:focus-visible {
+  color: var(--text-color--subtle);
+  text-decoration: none;
+}
+@media (hover: hover) {
+._instanceAiChatsViewAll_1gsv8_65 {
+    opacity: 0;
+    pointer-events: none;
+}
+._instanceAiChatsHeader_1gsv8_31:hover ._instanceAiChatsViewAll_1gsv8_65,
+  ._instanceAiChatsHeader_1gsv8_31:has(._instanceAiChatsToggle_1gsv8_48:focus-visible) ._instanceAiChatsViewAll_1gsv8_65,
+  ._instanceAiChatsViewAll_1gsv8_65:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+}
+._upgradeLink_1gsv8_90 {
+  color: var(--color--primary);
+  cursor: pointer;
+}
+._sectionHeader_1gsv8_95 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  width: calc(100% - var(--spacing--3xs) * 2);
+  box-sizing: border-box;
+  padding: var(--spacing--4xs) var(--spacing--3xs);
+  margin: var(--spacing--4xs) var(--spacing--3xs) 0;
+  background: none;
+  border: none;
+  border-radius: var(--spacing--4xs);
+  cursor: pointer;
+  color: inherit;
+}
+._sectionHeader_1gsv8_95:hover {
+  background-color: var(--color--background--light-1);
+  color: var(--color--text--shade-1);
+}
+._sectionHeader_1gsv8_95:hover ._chevron_1gsv8_44 {
+  color: var(--color--text--shade-1);
+}
+._sectionHeader_1gsv8_95:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+}
+._chevron_1gsv8_44 {
+  color: var(--color--text--tint-1);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+._chevronCollapsed_1gsv8_126 {
+  transform: rotate(-90deg);
+}
+
+/* Keep old .projectsLabel for any remaining usages */
+._projectsLabel_1gsv8_130 {
+  display: flex;
+  justify-content: space-between;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 0 var(--spacing--xs);
+  margin-top: var(--spacing--2xs);
+}
+._projectsLabel_1gsv8_130._collapsed_1gsv8_140 {
+  padding: 0;
+  margin-left: 0;
+  justify-content: center;
+}
+._plusBtn_1gsv8_8 {
+  margin: 0;
+  padding: 0;
+  color: var(--color--text--tint-1);
+  display: none;
+}
+._addFirstProjectBtn_1gsv8_153 {
+  font-size: var(--font-size--xs);
+  margin: 0 var(--spacing--xs);
+  width: calc(100% - var(--spacing--xs) * 2);
+}
+._addFirstProjectBtn_1gsv8_153._collapsed_1gsv8_140 {
+  display: none;
+}
+._home_1gsv8_162 {
+  padding: var(--spacing--3xs) var(--spacing--2xs);
+}
+._home_1gsv8_162._collapsed_1gsv8_140 {
+  border-bottom: var(--border);
+  padding-inline: var(--spacing--3xs);
+}
+._groupSpacer_1gsv8_170 {
+  height: var(--spacing--5xs);
+}
+._favoriteItem_1gsv8_174 {
+  position: relative;
+}
+._favoriteItem_1gsv8_174:hover ._unpinButton_1gsv8_177,
+._favoriteItem_1gsv8_174 ._unpinButton_1gsv8_177:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+._favoriteItem_1gsv8_174:not(._collapsed_1gsv8_140):hover a[role=menuitem] {
+  background-color: var(--color--background--light-1);
+  color: var(--color--text--shade-1);
+  padding-right: var(--spacing--lg);
+}
+._unpinButton_1gsv8_177 {
+  position: absolute;
+  right: var(--spacing--4xs);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing--5xs);
+  background: none;
+  border: none;
+  color: var(--color--text--tint-2);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+._unpinButton_1gsv8_177:hover, ._unpinButton_1gsv8_177:focus-visible {
+  color: var(--color--text);
+}._sideMenu_7ioga_1 {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-right: var(--border);
+  background-color: var(--menu--color--background, var(--color--background--light-2));
+  transition: width var(--duration--snappy) var(--easing--ease-out);
+  will-change: width;
+}
+._sideMenu_7ioga_1._sideMenuCollapsed_7ioga_11 {
+  width: 42px;
+  min-width: auto;
+}
+._sideMenu_7ioga_1._sideMenuResizing_7ioga_15 {
+  transition: none;
+}
+._scrollAreaWrapper_7ioga_19 {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--spacing--2xs);
+}
+._scrollAreaWrapperWithBottomBorder_7ioga_28 {
+  border-bottom: var(--border);
+}
+._scrollAreaWrapperWithTopBorder_7ioga_32 {
+  border-top: var(--border);
+}

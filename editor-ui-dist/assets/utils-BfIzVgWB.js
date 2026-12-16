@@ -1,0 +1,80 @@
+import { o as __toESM } from "./rolldown-runtime-DpEnGzO4.js";
+import { Eo as require_dateformat } from "./vendor-CJkLxfgM.js";
+import { Nj as pickVersionedSettings } from "./app-CZfoQdN6.js";
+import "./useWorkflowVersionLabel-D2nTI8Tf.js";
+// src/features/workflows/workflowHistory/utils.ts
+var import_dateformat = /* @__PURE__ */ __toESM(require_dateformat(), 1);
+var getLastPublishedVersion = (workflowPublishHistory) => {
+	return workflowPublishHistory.findLast((history) => history.event === "activated");
+};
+var formatTimestamp = (value) => {
+	const currentYear = (/* @__PURE__ */ new Date()).getFullYear().toString();
+	const [date, time] = (0, import_dateformat.default)(value, `${value.startsWith(currentYear) ? "" : "yyyy "}mmm d"#"HH:MM:ss`).split("#");
+	return {
+		date,
+		time
+	};
+};
+/**
+* Computes timeline entries from workflow history, grouping consecutive unnamed versions.
+* Named versions are shown as individual entries.
+* Consecutive unnamed versions are grouped into collapsible blocks.
+* The first item is always shown separately (never grouped).
+*/
+var computeTimelineEntries = (items) => {
+	const entries = [];
+	let currentGroup = [];
+	let groupCounter = 0;
+	const flushGroup = () => {
+		if (currentGroup.length > 0) {
+			entries.push({
+				type: "group-header",
+				groupId: `group-${groupCounter++}`,
+				count: currentGroup.length,
+				versions: [...currentGroup]
+			});
+			currentGroup = [];
+		}
+	};
+	for (let i = 0; i < items.length; i++) {
+		const item = items[i];
+		if (!(i === 0) && !item.name?.trim()) currentGroup.push({
+			type: "version",
+			item,
+			originalIndex: i,
+			isGrouped: true
+		});
+		else {
+			flushGroup();
+			entries.push({
+				type: "version",
+				item,
+				originalIndex: i,
+				isGrouped: false
+			});
+		}
+	}
+	flushGroup();
+	return entries;
+};
+/**
+* Returns the workflow as it was in the given version, for the compare view.
+* Live settings stay those of the workflow. Version-scoped settings come from the version.
+*/
+var toVersionDiffWorkflow = (workflow, version) => ({
+	...workflow,
+	versionId: version.versionId,
+	nodes: version.nodes,
+	connections: version.connections,
+	nodeGroups: version.nodeGroups ?? [],
+	settings: {
+		...workflow.settings,
+		...pickVersionedSettings(version.settings),
+		executionOrder: workflow.settings?.executionOrder ?? "v0"
+	}
+});
+var getPublishedVersionId = (workflow) => {
+	if (!workflow) return;
+	return workflow.activeVersionId ?? workflow.activeVersion?.versionId ?? void 0;
+};
+export { toVersionDiffWorkflow as a, getPublishedVersionId as i, formatTimestamp as n, getLastPublishedVersion as r, computeTimelineEntries as t };

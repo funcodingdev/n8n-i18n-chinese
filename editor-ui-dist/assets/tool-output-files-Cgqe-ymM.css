@@ -1,0 +1,38 @@
+/* Focus State
+ -------------------------- */
+._attachments_sznzl_3 {
+  justify-content: inherit;
+}
+._attachments_sznzl_3:empty {
+  display: none;
+}
+._fileChip_sznzl_10 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  max-width: 240px;
+  padding: var(--spacing--4xs) var(--spacing--2xs);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color--foreground--tint-2);
+  font-size: var(--font-size--2xs);
+  color: var(--color--text--shade-1);
+}
+._fileName_sznzl_23 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._fileSize_sznzl_30 {
+  color: var(--text-color--subtler);
+  white-space: nowrap;
+}
+._unavailable_sznzl_35 {
+  color: var(--color--text--tint-1);
+  cursor: default;
+}
+._unavailable_sznzl_35:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  border-color: var(--focus--border-color);
+}

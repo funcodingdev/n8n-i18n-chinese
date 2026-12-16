@@ -1,0 +1,87 @@
+._projectInfo_16qj3_1 {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--spacing--2xs) 0;
+  gap: 8px;
+  justify-content: space-between;
+}
+._projectInfo_16qj3_1 > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+._projectInfo_16qj3_1 p {
+  font-size: var(--font-size--sm);
+  color: var(--color--text--shade-1);
+  font-weight: var(--font-weight--medium);
+  line-height: var(--line-height--lg);
+}
+._projectInfo_16qj3_1 small {
+  font-size: var(--font-size--xs);
+  color: var(--color--text--tint-1);
+  line-height: var(--line-height--lg);
+}
+._text_16qj3_26 {
+  display: flex;
+  flex-direction: column;
+}
+._text_16qj3_26 p {
+  margin: 0;
+}._project_7u9kz_1 {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: var(--spacing--2xs) 0;
+  gap: var(--spacing--2xs);
+}
+._rectBadge_7u9kz_9 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  height: var(--height--sm);
+  padding-inline: var(--spacing--2xs);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  color: var(--text-color);
+}
+._trailingRow_7u9kz_23 {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacing--2xs);
+  white-space: nowrap;
+}
+._selectedProjects_7u9kz_31 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+._selectedProjects_7u9kz_31 li {
+  padding-block: 0;
+  padding-inline: var(--spacing--xs);
+  border-radius: var(--radius);
+  background-color: light-dark(var(--background--subtle), var(--background--surface));
+}
+._afterLookup_7u9kz_46 {
+  margin-top: var(--spacing--xs);
+}
+._projectRoleSelect_7u9kz_50 {
+  width: auto;
+}
+._popper_7u9kz_54 .el-scrollbar__wrap {
+  scrollbar-width: none;
+}
+._emoji_7u9kz_58 {
+  font-size: var(--font-size--sm);
+}
+._searchNotice_7u9kz_62 {
+  cursor: default;
+  text-align: center;
+}

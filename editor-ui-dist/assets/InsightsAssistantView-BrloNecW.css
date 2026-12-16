@@ -1,0 +1,12 @@
+._insightsView_851wy_1 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+._insightsContainer_851wy_8 {
+  width: 100%;
+  max-width: var(--content-container--width);
+  padding: var(--spacing--lg) var(--spacing--2xl);
+  margin: 0 auto;
+}

@@ -1,0 +1,330 @@
+/* BEM support Func
+ -------------------------- */
+/* Transition
+-------------------------- */
+/* Color
+-------------------------- */
+/* Link
+-------------------------- */
+/* Border
+-------------------------- */
+/* Outline
+-------------------------- */
+/* Box shadow
+-------------------------- */
+/* Fill
+-------------------------- */
+/* Typography
+-------------------------- */
+/* z-index
+-------------------------- */
+/* Disable base
+-------------------------- */
+/* Icon
+-------------------------- */
+/* Checkbox
+-------------------------- */
+/* Radio
+-------------------------- */
+/* Select
+-------------------------- */
+/* Alert
+-------------------------- */
+/* MessageBox
+-------------------------- */
+/* Message
+-------------------------- */
+/* Notification
+-------------------------- */
+/* Input
+-------------------------- */
+/* Cascader
+-------------------------- */
+/* Group
+-------------------------- */
+/* Tab
+-------------------------- */
+/* Button
+-------------------------- */
+/* cascader
+-------------------------- */
+/* Switch
+-------------------------- */
+/* Dialog
+-------------------------- */
+/* Table
+-------------------------- */
+/* Popup
+-------------------------- */
+/* Popover
+-------------------------- */
+/* Tooltip
+-------------------------- */
+/* Tag
+-------------------------- */
+/* Tree
+-------------------------- */
+/* Dropdown
+-------------------------- */
+/* Badge
+-------------------------- */
+/* Card
+--------------------------*/
+/* Slider
+--------------------------*/
+/* Steps
+--------------------------*/
+/* Menu
+--------------------------*/
+/* Rate
+--------------------------*/
+/* DatePicker
+--------------------------*/
+/* Loading
+--------------------------*/
+/* Scrollbar
+--------------------------*/
+/* Carousel
+--------------------------*/
+/* Collapse
+--------------------------*/
+/* Transfer
+--------------------------*/
+/* Header
+  --------------------------*/
+/* Footer
+--------------------------*/
+/* Main
+--------------------------*/
+/* Timeline
+--------------------------*/
+/* Backtop
+--------------------------*/
+/* Link
+--------------------------*/
+/* Calendar
+--------------------------*/
+/* Form
+-------------------------- */
+/* Avatar
+--------------------------*/
+/* Break-point
+--------------------------*/
+/* Break-points
+ -------------------------- */
+/* Scrollbar
+ -------------------------- */
+/** Set the grid size and dot colour. Set the dot diameter separately if needed. */
+/* Placeholder
+ -------------------------- */
+/* BEM
+ -------------------------- */
+/* Focus State
+ -------------------------- */
+._root_127af_124 {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  container-type: inline-size;
+  pointer-events: none;
+}
+._bar_127af_132 {
+  position: absolute;
+  left: 50%;
+  bottom: var(--spacing--xl);
+  translate: -50%;
+  transform-origin: 50% 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  width: max-content;
+  pointer-events: auto;
+}
+@container (max-width: 879px) {
+._bar_127af_132 {
+    left: auto;
+    right: var(--spacing--sm);
+    translate: none;
+    transform-origin: 100% 100%;
+    align-items: flex-end;
+}
+}
+._form_127af_155 {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing--4xs);
+  width: 400px;
+  max-width: calc(100cqw - var(--spacing--xl) * 2);
+  min-width: 300px;
+}
+@container (max-width: 879px) {
+._form_127af_155 {
+    max-width: calc(100cqw - 240px - var(--spacing--sm));
+}
+}
+._form_127af_155 {
+  padding-block: var(--spacing--2xs);
+  padding-inline-start: var(--spacing--sm);
+  padding-inline-end: var(--spacing--2xs);
+  background: var(--background--surface);
+  background-clip: padding-box;
+  border: var(--border-width, 1px) var(--border-style, solid) var(--border-color--subtle);
+  border-radius: calc(var(--height--md) / 2 + var(--spacing--2xs) + var(--border-width, 1px));
+  box-shadow: var(--shadow--xs);
+  overflow: hidden;
+  transition: border-radius 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+._form_127af_155 {
+    transition: none;
+}
+}
+._form_127af_155:has(._textarea_127af_186:focus-visible) {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  border-color: var(--focus--border-color);
+}
+._formMultiline_127af_191 {
+  border-radius: var(--radius--lg);
+}
+._textarea_127af_186 {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  height: calc(var(--height--xs) + var(--spacing--2xs) + calc(var(--spacing--2xs) + var(--spacing--4xs)));
+  margin: calc(var(--spacing--2xs) * -1) 0;
+  padding: var(--spacing--2xs) 0 calc(var(--spacing--2xs) + var(--spacing--4xs));
+  border: 0;
+  outline: none;
+  resize: none;
+  overflow-y: hidden;
+  background: transparent;
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size--md);
+  font-weight: var(--font-weight--regular);
+  line-height: var(--line-height--xl);
+  transition: height 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+._textarea_127af_186 {
+    transition: none;
+}
+}
+._textarea_127af_186::placeholder {
+  color: var(--text-color--subtler);
+  opacity: 1;
+}
+._formMultiline_127af_191 ._textarea_127af_186 {
+  margin-inline-end: calc(calc(var(--spacing--4xs) + var(--height--md) + var(--spacing--2xs)) * -1);
+  padding-inline-end: calc(var(--spacing--4xs) + var(--height--md) + var(--spacing--2xs));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color--text--tint-2) transparent;
+}
+._formMultiline_127af_191 ._textarea_127af_186::-webkit-scrollbar {
+  z-index: 11;
+  width: 6px;
+}
+._formMultiline_127af_191 ._textarea_127af_186::-webkit-scrollbar:horizontal {
+  height: 6px;
+}
+._formMultiline_127af_191 ._textarea_127af_186::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  width: 6px;
+  background-color: var(--color--text--tint-2);
+}
+._formMultiline_127af_191 ._textarea_127af_186::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color--text--tint-1);
+}
+._formMultiline_127af_191 ._textarea_127af_186::-webkit-scrollbar-corner, ._formMultiline_127af_191 ._textarea_127af_186::-webkit-scrollbar-track, ._formMultiline_127af_191 ._textarea_127af_186::-webkit-scrollbar-track-piece {
+  background-color: transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+._formMultiline_127af_191 ._textarea_127af_186 {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+}
+}
+._send_127af_255 {
+  position: relative;
+}
+._connectRow_127af_259 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  overflow: hidden;
+  max-height: var(--height--md);
+  margin-top: 0;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--duration--snappy) ease-out 80ms, max-height 240ms cubic-bezier(0.2, 0.8, 0.2, 1), margin-top 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@container (max-width: 599px) {
+._connectRow_127af_259 {
+    display: none;
+}
+}
+._connectRowHidden_127af_276 {
+  max-height: 0;
+  margin-top: calc(var(--spacing--2xs) * -1);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 120ms ease-out, max-height 240ms cubic-bezier(0.2, 0.8, 0.2, 1), margin-top 240ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 240ms;
+}
+._connectLabel_127af_284 {
+  color: var(--text-color--subtler);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--medium);
+  line-height: var(--line-height--xs);
+  white-space: pre;
+}
+._option_127af_292 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+}
+._optionClaude_127af_298 {
+  gap: var(--spacing--2xs);
+}
+._claudeIcon_127af_302 {
+  width: var(--spacing--sm);
+  height: var(--spacing--sm);
+  flex-shrink: 0;
+}
+._barTransition_127af_308-enter-active {
+  transition: opacity 240ms ease-out, transform 240ms ease-out;
+}
+._barTransition_127af_308-leave-active {
+  transition: opacity 240ms ease-in, transform 320ms cubic-bezier(0.4, 0, 1, 1);
+}
+._barTransition_127af_308-enter-from, ._barTransition_127af_308-leave-to {
+  opacity: 0;
+  transform: translateY(var(--spacing--xs)) scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+._barTransition_127af_308-enter-active, ._barTransition_127af_308-leave-active {
+    transition: none;
+}
+}
+._flight_127af_324 {
+  position: fixed;
+  z-index: 2000;
+  pointer-events: none;
+}
+._flightDot_127af_330 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--height--lg);
+  height: var(--height--lg);
+  margin: calc(var(--height--lg) / -2) 0 0 calc(var(--height--lg) / -2);
+  border-radius: var(--radius--full);
+  background: var(--background--surface);
+  background-clip: padding-box;
+  border: var(--border-width, 1px) var(--border-style, solid) color-mix(in srgb, var(--background--brand) 60%, transparent);
+  box-shadow: 0 0 0 var(--spacing--4xs) color-mix(in srgb, var(--background--brand) 12%, transparent), 0 var(--spacing--3xs) var(--spacing--lg) color-mix(in srgb, var(--background--brand) 25%, transparent);
+  color: var(--background--brand);
+  opacity: 0;
+}

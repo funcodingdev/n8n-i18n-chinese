@@ -1,0 +1,12 @@
+._nodeLinks_1kc7l_1 {
+  list-style-type: disc;
+  margin-top: var(--spacing--4xs);
+  padding-left: var(--spacing--sm);
+}
+._nodeLinks_1kc7l_1 li {
+  margin-bottom: var(--spacing--4xs);
+}
+._nodeLinks_1kc7l_1 a span {
+  text-decoration: underline;
+  color: var(--callout--color--text--danger);
+}
