@@ -1,0 +1,64 @@
+._highlighted_mc897_1 {
+  border-radius: var(--radius);
+  animation: _flash_mc897_1 1.2s ease-in-out 2;
+}
+@keyframes _flash_mc897_1 {
+50% {
+    background-color: var(--color--foreground--tint-1);
+}
+}._clamped_1fq0k_1 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lockable-row--description-lines);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}._dim_1n433_1 {
+  opacity: 0.5;
+  pointer-events: none;
+}
+._modeSelect_1n433_6 {
+  width: 11rem;
+}
+._sites_1n433_10 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+  width: 100%;
+}
+._sitesFooter_1n433_17 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing--xs);
+}._titleWithTag_1d48h_1 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}
+._dim_1d48h_7 {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Keeps "lead-in + link + icon" on one line, as the page header does. */
+._docsPhrase_1d48h_13 {
+  white-space: nowrap;
+}
+._permissionList_1d48h_17 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--3xs);
+  padding: var(--spacing--2xs) var(--spacing--sm);
+}
+._permissionDescription_1d48h_24 {
+  padding-bottom: var(--spacing--2xs);
+}
+._permissionRow_1d48h_28 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--sm);
+}
+._permissionSelect_1d48h_35 {
+  flex: 0 0 11rem;
+}

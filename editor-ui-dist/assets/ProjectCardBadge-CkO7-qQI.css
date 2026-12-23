@@ -1,0 +1,27 @@
+._wrapper_1m04n_1 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  min-width: 0;
+}
+._badge_1m04n_8 {
+  border: var(--border);
+}
+._badge_1m04n_8 .n8n-text,
+._badge_1m04n_8 a {
+  color: var(--color--text);
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--medium);
+}
+._projectBadge_1m04n_18 > span {
+  display: flex;
+  gap: var(--n8n-badge--gap);
+  justify-content: center;
+  align-items: center;
+}
+._link_1m04n_25:hover {
+  background-color: var(--background--hover);
+}
+._nowrap_1m04n_29 {
+  white-space: nowrap !important;
+}

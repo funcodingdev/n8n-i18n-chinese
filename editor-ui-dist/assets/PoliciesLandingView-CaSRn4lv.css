@@ -1,0 +1,6 @@
+._header_1ggbp_1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--xs);
+}

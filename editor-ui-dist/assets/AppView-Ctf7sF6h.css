@@ -1,0 +1,588 @@
+._note_1r3mx_1 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+  color: var(--text-color);
+}
+._icon_1r3mx_8 {
+  flex-shrink: 0;
+}
+._projectName_1r3mx_12 {
+  font-weight: var(--font-weight--bold);
+}._message_1ey0m_1 {
+  display: block;
+}
+._list_1ey0m_5 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--5xs);
+  margin-top: var(--spacing--3xs);
+}
+._item_1ey0m_12 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+  min-width: 0;
+  color: var(--text-color);
+}
+._icon_1ey0m_20 {
+  flex-shrink: 0;
+  color: var(--text-color--subtle);
+}
+._name_1ey0m_25 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--font-weight--medium);
+}._body_pygjk_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._availability_pygjk_7 {
+  /* Adds to the body gap, so the line sits apart from the fields above. */
+  margin-top: var(--spacing--sm);
+}
+._counter_pygjk_12 {
+  display: block;
+  margin-top: var(--spacing--4xs);
+  text-align: right;
+}._group_1pnyl_1 {
+  display: inline-flex;
+}
+._group_1pnyl_1 ._main_1pnyl_4 {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+._group_1pnyl_1 ._toggle_1pnyl_8 {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: none;
+}
+._published_1pnyl_14 {
+  color: var(--color--text--tint-1);
+}._content_s7qgk_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+  padding: var(--spacing--sm);
+}._header_1as7u_1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  padding: var(--spacing--xs) var(--spacing--md) var(--spacing--xs) var(--spacing--xs);
+  background-color: var(--background--surface);
+  border-bottom: var(--border);
+  flex-shrink: 0;
+  min-height: var(--height--4xl);
+  container-type: inline-size;
+  container-name: app-header;
+}
+@container app-header (max-width: 560px) {
+._header_1as7u_1 [class*=itemLabel] {
+    display: none;
+}
+}
+@container app-header (max-width: 440px) {
+._header_1as7u_1 [class*=itemContent],
+  ._separator_1as7u_22 {
+    display: none;
+}
+}
+._left_1as7u_26,
+._right_1as7u_27 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}
+._left_1as7u_26 {
+  flex: 1 1 0;
+  min-width: min(100%, var(--spacing--3xl));
+  overflow: hidden;
+}
+._breadcrumbs_1as7u_39 {
+  min-width: 0;
+}
+._center_1as7u_43 {
+  flex: 0 0 auto;
+}
+._right_1as7u_27 {
+  flex: 1 0 0;
+  min-width: -moz-max-content;
+  min-width: max-content;
+  justify-content: flex-end;
+}
+._separator_1as7u_22 {
+  color: var(--border-color);
+  margin-inline: var(--spacing--4xs);
+  font-size: var(--font-size--xl);
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+._switcherButton_1as7u_60 {
+  font-size: var(--font-size--sm);
+  gap: var(--spacing--4xs);
+  min-width: 0;
+  overflow: hidden;
+}
+._appName_1as7u_67 {
+  min-width: 0;
+  font-size: var(--font-size--sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* An 8px warning dot on the top right corner of the control. It is positioned against the
+   segment item, so the padding offset lines its right edge up with the edge of the control. */
+._attentionDot_1as7u_77 {
+  position: absolute;
+  top: calc(-1 * var(--spacing--4xs));
+  right: calc(-1 * var(--n8n-segment-control--padding));
+  width: var(--spacing--2xs);
+  height: var(--spacing--2xs);
+  border-radius: var(--radius--full);
+  background-color: var(--color--warning);
+}._footer_ee9oi_1 {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding: var(--spacing--2xs) var(--spacing--xs) var(--spacing--xs);
+}._preview_11oxg_1 {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+._toolbar_11oxg_8 {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--spacing--xs);
+  padding: var(--spacing--2xs) var(--spacing--xs);
+}
+._left_11oxg_16,
+._center_11oxg_17,
+._right_11oxg_18 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  min-width: 0;
+}
+._left_11oxg_16 {
+  grid-column: 1;
+}
+._right_11oxg_18 {
+  grid-column: 3;
+  justify-content: flex-end;
+}
+._right_11oxg_18 > * {
+  flex-shrink: 0;
+}
+._center_11oxg_17 {
+  grid-column: 2;
+  justify-content: center;
+}
+._active_11oxg_42 {
+  background: var(--background--active);
+}
+._groupStart_11oxg_46 {
+  margin-left: calc(var(--spacing--sm) - var(--spacing--2xs));
+}
+._hint_11oxg_50 {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+._stage_11oxg_57 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--spacing--xs) var(--spacing--xs);
+  overflow: auto;
+}
+._stage_11oxg_57:not(:last-child) {
+  padding-bottom: 0;
+}
+._firstBuild_11oxg_72 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing--md);
+  padding: var(--spacing--3xl) var(--spacing--xl);
+}
+._firstBuildText_11oxg_80 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+  max-width: 32rem;
+}
+._stage_11oxg_57 > .n8n-empty-state {
+  border: 0;
+}
+._frame_11oxg_91 {
+  flex: 1;
+  max-width: 100%;
+  border: var(--border);
+  border-radius: var(--radius--sm);
+  transition: width var(--duration--snappy) var(--easing--ease-out);
+}/* Same panel as Connections: 20px above and below, 16px at the sides. */
+._panel_13uo1_2 {
+  --card--padding: var(--spacing--md) var(--spacing--sm);
+}
+._body_13uo1_6 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+  width: 100%;
+}
+._header_13uo1_13,
+._fieldHeader_13uo1_14 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}
+._description_13uo1_20 {
+  max-width: 80%;
+  text-wrap: balance;
+}
+._field_13uo1_14 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}
+._field_13uo1_14 ._invalid_13uo1_31 {
+  --input--border-color: var(--color--danger);
+}
+._input_13uo1_35 {
+  width: 100%;
+}
+
+/* One rounded field: grey prefix, the input, grey suffix. */
+._url_13uo1_40 {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  /* N8nInput reads these corner variables, so only the outer corners are round. */
+  --input--radius--top-left: 0;
+  --input--radius--bottom-left: 0;
+  --input--radius--top-right: 0;
+  --input--radius--bottom-right: 0;
+  /* The namespace keeps at least 40% of the field. A long host shortens with an ellipsis instead. */
+}
+._url_13uo1_40 ._input_13uo1_35 {
+  flex: 1 0 40%;
+  min-width: 0;
+}
+._urlPart_13uo1_56 {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0 var(--spacing--xs);
+  border: var(--border);
+  background-color: var(--background--subtle);
+  font-size: var(--font-size--sm);
+  color: var(--text-color--subtle);
+  white-space: nowrap;
+}
+
+/* The input draws the line between each part and itself. */
+._urlPrefix_13uo1_69 {
+  border-right: none;
+  border-radius: var(--radius--xs) 0 0 var(--radius--xs);
+}
+
+/* A block, not a flex box, so that a long host ends in an ellipsis. */
+._urlSuffix_13uo1_75 {
+  display: block;
+  align-content: center;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: none;
+  border-radius: 0 var(--radius--xs) var(--radius--xs) 0;
+}
+._error_13uo1_86 {
+  font-size: var(--font-size--2xs);
+  color: var(--color--danger);
+}._trigger_qrn9i_1 {
+  display: inline-flex;
+  max-width: 100%;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+._chip_qrn9i_7 {
+  max-width: 100%;
+}
+
+/* Two classes so the warning border wins over the outline variant's own border. */
+._chip_qrn9i_7._warning_qrn9i_12 {
+  --button--border--shadow: 0 0 0 1px var(--color--warning);
+  --button--border--shadow--hover: 0 0 0 1px var(--color--warning);
+  --button--border--shadow--active: 0 0 0 1px var(--color--warning);
+}
+._icon_qrn9i_18 {
+  flex-shrink: 0;
+  color: var(--text-color--subtler);
+}
+._name_qrn9i_23 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._warningIcon_qrn9i_30 {
+  flex-shrink: 0;
+  color: var(--color--warning);
+}._title_uhpbd_1 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  min-width: 0;
+}
+._icon_uhpbd_8 {
+  flex-shrink: 0;
+  color: var(--text-color--subtler);
+}
+._name_uhpbd_13 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._body_uhpbd_20 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing--sm);
+}
+
+/* Set the weight here: the design system resets <strong>. */
+._actions_uhpbd_28 {
+  font-weight: var(--font-weight--bold);
+}
+._open_uhpbd_32 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+}
+
+/* Remove sits on the left and Close on the right. */
+._footer_uhpbd_39 {
+  justify-content: space-between;
+}
+._close_uhpbd_43 {
+  margin-left: auto;
+}._root_1ihm2_1 {
+  display: contents;
+}
+
+/* Same as the empty add action of an Agent chip row: muted until hover, aligned with the row text. */
+._emptyAdd_1ihm2_6 {
+  --button--color: var(--text-color--subtler);
+  margin-left: calc(-1 * var(--spacing--xs));
+}
+._emptyAdd_1ihm2_6:hover {
+  --button--color: var(--text-color);
+}
+._body_1ihm2_14 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._list_1ihm2_20 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+._item_1ihm2_29 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  min-height: var(--height--md);
+}
+._icon_1ihm2_36 {
+  flex-shrink: 0;
+  color: var(--text-color--subtler);
+}
+._name_1ihm2_41 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._added_1ihm2_49 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+}/* The Agent Builder panel: 20px above and below, 16px at the sides. */
+._panel_1k17y_2 {
+  --card--padding: var(--spacing--md) var(--spacing--sm);
+}
+._body_1k17y_6 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+  width: 100%;
+}
+._header_1k17y_13 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}
+._description_1k17y_19 {
+  max-width: 80%;
+  text-wrap: balance;
+}
+._rows_1k17y_24 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._row_1k17y_24 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing--2xs);
+}
+
+/* Same label column as an Agent chip row. */
+._label_1k17y_37 {
+  flex: 0 0 max(7%, var(--spacing--3xl) + var(--spacing--sm));
+  margin-top: var(--spacing--3xs);
+  line-height: var(--line-height--sm);
+}
+._chips_1k17y_43 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing--3xs);
+  min-width: 0;
+}
+@media (max-width: 768px) {
+._row_1k17y_24 {
+    flex-direction: column;
+    gap: var(--spacing--xs);
+}
+._label_1k17y_37 {
+    flex-basis: auto;
+}
+}/* The Agent Builder page layout: 24px above, 48px at the sides and below, a 56rem column.
+   It fills the view so that the background reaches the bottom. */
+._page_1lfhf_3 {
+  flex: 1;
+  container-type: inline-size;
+  padding-block: var(--spacing--lg) var(--spacing--2xl);
+  background-color: var(--background--subtle);
+}
+._column_1lfhf_10 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--lg);
+  box-sizing: border-box;
+  max-width: calc(56rem + 2 * var(--spacing--2xl));
+  margin-inline: auto;
+  padding-inline: var(--spacing--2xl);
+}
+@container (max-width: 40rem) {
+._column_1lfhf_10 {
+    padding-inline: var(--spacing--sm);
+}
+}._panel_q8u70_1 {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 20rem;
+  max-width: 100%;
+  background-color: var(--background--surface);
+  border-left: var(--border);
+}
+._header_q8u70_14 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing--xs) var(--spacing--sm);
+  border-bottom: var(--border);
+}
+._body_q8u70_22 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+  padding: var(--spacing--xs);
+  overflow-y: auto;
+}
+._row_q8u70_30 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing--xs);
+  padding: var(--spacing--xs);
+  border-radius: var(--radius--lg);
+}
+._current_q8u70_38 {
+  background-color: var(--background--subtle);
+}
+._text_q8u70_42 {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+._error_q8u70_50 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing--xs);
+}
+._badge_q8u70_57 {
+  align-self: flex-start;
+  margin-top: var(--spacing--4xs);
+}._view_1jxld_1 {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+._workspace_1jxld_8 {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  container-type: inline-size;
+}
+._content_1jxld_17 {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: var(--spacing--md);
+  overflow: auto;
+}
+._content_1jxld_17 > .n8n-empty-state {
+  border: 0;
+}
+._flush_1jxld_30 {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Configure sets its own padding, which depends on its width. */
+._unpadded_1jxld_36 {
+  padding: 0;
+}

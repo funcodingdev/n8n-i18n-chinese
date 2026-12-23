@@ -1,0 +1,11 @@
+._content_1e4o6_1 > *:not(:last-child) {
+  margin-bottom: var(--spacing--sm);
+}
+._innerContent_1e4o6_5 > * {
+  margin-bottom: var(--spacing--2xs);
+}
+._folder-select-item_1e4o6_9 {
+  display: flex;
+  gap: var(--spacing--2xs);
+  align-items: center;
+}

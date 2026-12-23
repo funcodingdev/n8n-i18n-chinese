@@ -1,0 +1,907 @@
+@charset "UTF-8";._grid_1iz3j_1 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--spacing--xs);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+._card_1iz3j_12 {
+  height: 100%;
+  align-items: stretch;
+}
+._name_1iz3j_17 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}
+._icon_1iz3j_23 {
+  display: grid;
+  place-items: center;
+  width: var(--height--2xs);
+  height: var(--height--2xs);
+  border: var(--border);
+  border-radius: var(--radius--3xs);
+  background-color: var(--background--subtle);
+  color: var(--text-color--subtle);
+}
+._cardText_1iz3j_34 {
+  flex: 1;
+  padding: var(--spacing--2xs) 0 var(--spacing--3xs);
+}
+._source_1iz3j_39 {
+  padding-bottom: var(--spacing--sm);
+}/* Wide enough to keep the "Based on" source of each card on one line. */
+._dialog_rnt5e_2 {
+  --dialog--max-width: min(62rem, calc(100dvw - var(--spacing--lg)));
+}
+._body_rnt5e_6 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}/* BEM support Func
+ -------------------------- */
+/* Transition
+-------------------------- */
+/* Color
+-------------------------- */
+/* Link
+-------------------------- */
+/* Border
+-------------------------- */
+/* Outline
+-------------------------- */
+/* Box shadow
+-------------------------- */
+/* Fill
+-------------------------- */
+/* Typography
+-------------------------- */
+/* z-index
+-------------------------- */
+/* Disable base
+-------------------------- */
+/* Icon
+-------------------------- */
+/* Checkbox
+-------------------------- */
+/* Radio
+-------------------------- */
+/* Select
+-------------------------- */
+/* Alert
+-------------------------- */
+/* MessageBox
+-------------------------- */
+/* Message
+-------------------------- */
+/* Notification
+-------------------------- */
+/* Input
+-------------------------- */
+/* Cascader
+-------------------------- */
+/* Group
+-------------------------- */
+/* Tab
+-------------------------- */
+/* Button
+-------------------------- */
+/* cascader
+-------------------------- */
+/* Switch
+-------------------------- */
+/* Dialog
+-------------------------- */
+/* Table
+-------------------------- */
+/* Popup
+-------------------------- */
+/* Popover
+-------------------------- */
+/* Tooltip
+-------------------------- */
+/* Tag
+-------------------------- */
+/* Tree
+-------------------------- */
+/* Dropdown
+-------------------------- */
+/* Badge
+-------------------------- */
+/* Card
+--------------------------*/
+/* Slider
+--------------------------*/
+/* Steps
+--------------------------*/
+/* Menu
+--------------------------*/
+/* Rate
+--------------------------*/
+/* DatePicker
+--------------------------*/
+/* Loading
+--------------------------*/
+/* Scrollbar
+--------------------------*/
+/* Carousel
+--------------------------*/
+/* Collapse
+--------------------------*/
+/* Transfer
+--------------------------*/
+/* Header
+  --------------------------*/
+/* Footer
+--------------------------*/
+/* Main
+--------------------------*/
+/* Timeline
+--------------------------*/
+/* Backtop
+--------------------------*/
+/* Link
+--------------------------*/
+/* Calendar
+--------------------------*/
+/* Form
+-------------------------- */
+/* Avatar
+--------------------------*/
+/* Break-point
+--------------------------*/
+._body_1uqbt_113,
+._results_1uqbt_114 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--md);
+}
+._field_1uqbt_120 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}
+._sourceSummary_1uqbt_126,
+._conflict_1uqbt_127 {
+  flex-shrink: 0;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--background--surface);
+  overflow: hidden;
+}
+._sourceSummary_1uqbt_126 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+  padding: var(--spacing--xs);
+}
+._currentScope_1uqbt_142,
+._entity_1uqbt_143,
+._entities_1uqbt_144 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  min-width: 0;
+}
+._currentScope_1uqbt_142,
+._entities_1uqbt_144 {
+  flex-wrap: wrap;
+}
+._entities_1uqbt_144 > * {
+  max-width: 100%;
+}
+._entity_1uqbt_143 > svg {
+  flex-shrink: 0;
+}
+._entityName_1uqbt_164 {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+._message_1uqbt_169,
+._conflictEntity_1uqbt_170 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+  min-width: 0;
+}
+._conflictList_1uqbt_177 {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+._conflictRow_1uqbt_183 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing--xs);
+  padding: var(--spacing--xs);
+}
+._conflictRow_1uqbt_183 + ._conflictRow_1uqbt_183 {
+  border-top: var(--border);
+}
+._conflictEntity_1uqbt_170 {
+  flex: 1 1 40%;
+}
+@media screen and (max-width: 767px) {
+._conflictEntity_1uqbt_170 {
+    flex-basis: 100%;
+}
+}
+._skillLink_1uqbt_202 {
+  color: var(--link--color--secondary);
+  text-decoration: underline;
+  text-underline-offset: var(--spacing--5xs);
+}
+._conflictHint_1uqbt_208 {
+  display: block;
+  padding: 0 var(--spacing--xs) var(--spacing--xs);
+}._header_f1nbo_1 {
+  flex-flow: row wrap;
+  align-items: center;
+  column-gap: var(--spacing--sm);
+  row-gap: var(--spacing--xs);
+}
+._source_f1nbo_8 {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  min-width: 0;
+}
+._sourceLabel_f1nbo_16 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The details take a full row, so they sit below the title and the repository. */
+._details_f1nbo_23 {
+  flex-basis: 100%;
+  min-width: 0;
+}
+._pane_1w2uo_2 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+._loading_1w2uo_10 {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--background--surface) 80%, transparent);
+}
+._content_1w2uo_19 {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+  min-height: 0;
+  padding: var(--spacing--sm);
+  overflow-y: auto;
+}
+._findings_1w2uo_29,
+._skipped_1w2uo_30 ul {
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding-left: var(--spacing--sm);
+}
+
+/* A link in the notice has the color of the notice, in the warning theme and the danger theme. */
+._findings_1w2uo_29 ._findingLink_1w2uo_37 {
+  color: inherit;
+}
+._skipped_1w2uo_30 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}
+._skippedFile_1w2uo_47 {
+  font-family: var(--font-family--monospace);
+  font-size: var(--font-size--2xs);
+  color: var(--color--text--tint-1);
+}
+._file_1w2uo_53 {
+  flex-shrink: 0;
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+/* Let the file contain the diff so content below it cannot overlap. */
+._file_1w2uo_53 ._diff_1w2uo_60 {
+  height: auto;
+}
+._file_1w2uo_53 ._diff_1w2uo_60 .blob-num {
+  display: table-cell;
+  color: var(--color--text--tint-1);
+}
+._file_1w2uo_53 ._diff_1w2uo_60 {
+  /*
+   * One number for each line: its number in the new file. The cell of the old number keeps its
+   * place with no width, because the cell of a folded part spans the two number cells.
+   */
+}
+._file_1w2uo_53 ._diff_1w2uo_60 .blob-num:first-child:not([colspan]) {
+  width: 0;
+  min-width: 0;
+  max-width: 0;
+  padding: 0;
+  overflow: hidden;
+  font-size: 0;
+}
+._file_1w2uo_53 ._diff_1w2uo_60 {
+  /* A folded part is one grey row: an icon and "Show N unchanged lines", not the "> ⋯" of the viewer. */
+}
+._file_1w2uo_53 ._diff_1w2uo_60 tr:has(.blob-num-hunk[colspan]) td {
+  background-color: var(--background--subtle);
+  font-size: 0;
+  cursor: pointer;
+}
+._file_1w2uo_53 ._diff_1w2uo_60 tr:has(.blob-num-hunk[colspan]) td[data-label] {
+  padding-block: var(--spacing--4xs);
+  color: var(--text-color--subtle);
+}
+._file_1w2uo_53 ._diff_1w2uo_60 tr:has(.blob-num-hunk[colspan]) td {
+  /* The chevrons-up-down icon. The viewer owns the row, so the row cannot hold an N8nIcon. */
+}
+._file_1w2uo_53 ._diff_1w2uo_60 tr:has(.blob-num-hunk[colspan]) td[data-label]::before {
+  content: "";
+  display: inline-block;
+  width: var(--font-size--2xs);
+  height: var(--font-size--2xs);
+  /* The label starts below the line numbers. */
+  margin-inline: calc(-1 * var(--spacing--xl) - var(--spacing--2xs)) var(--spacing--2xs);
+  vertical-align: middle;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+._file_1w2uo_53 ._diff_1w2uo_60 tr:has(.blob-num-hunk[colspan]) td[data-label]::after {
+  content: attr(data-label);
+  font-family: var(--font-family--monospace);
+  font-size: var(--font-size--2xs);
+  vertical-align: middle;
+}
+._file_1w2uo_53 ._diff_1w2uo_60 tr:has(.blob-num-hunk[colspan]) td:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  outline-offset: calc(-1 * var(--focus--border-width));
+}
+._file_1w2uo_53 ._diff_1w2uo_60 {
+  /* The lines of an opened part look like the other unchanged lines. */
+}
+._file_1w2uo_53 ._diff_1w2uo_60 .blob-num-hunk:not([colspan]),
+._file_1w2uo_53 ._diff_1w2uo_60 .blob-num-hunk:not([colspan]) ~ .blob-code-hunk {
+  background-color: transparent;
+}
+._file_1w2uo_53 ._diff_1w2uo_60 tr:has(._warning_1w2uo_124) {
+  box-shadow: inset var(--spacing--5xs) 0 var(--text-color--warning);
+}
+._file_1w2uo_53 ._diff_1w2uo_60 tr:has(._warning_1w2uo_124) .blob-num:nth-child(2) {
+  box-shadow: inset var(--spacing--5xs) 0 var(--text-color--warning);
+  color: var(--text-color--warning);
+  font-weight: var(--font-weight--bold);
+}
+._file_1w2uo_53 ._diff_1w2uo_60 tr:has(._warning_1w2uo_124) .blob-code-context {
+  background-color: var(--callout--color--background--warning);
+}
+._fileHeader_1w2uo_136 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+  padding: var(--spacing--4xs) var(--spacing--2xs) var(--spacing--4xs) var(--spacing--xs);
+}
+._fileHeaderOpen_1w2uo_143 {
+  border-bottom: var(--border);
+}
+
+/* The counts have the size of the path next to them. */
+._counts_1w2uo_148 {
+  --skill-diff-count--font-size: var(--font-size--2xs);
+}
+._fileToggle_1w2uo_152 {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing--3xs);
+  min-width: 0;
+  padding: var(--spacing--4xs) 0;
+  text-align: start;
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+._fileToggle_1w2uo_152:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+}
+._path_1w2uo_169 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-family--monospace);
+}
+._binary_1w2uo_176 {
+  display: block;
+  padding: var(--spacing--2xs) var(--spacing--xs);
+}
+._text_1w2uo_181 {
+  margin: 0;
+  padding: var(--spacing--2xs) 0;
+  overflow-x: auto;
+  font-family: var(--font-family--monospace);
+  font-size: var(--font-size--2xs);
+  line-height: var(--line-height--lg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+._line_1w2uo_192 {
+  display: flex;
+  gap: var(--spacing--xs);
+  padding-right: var(--spacing--xs);
+}
+._line_1w2uo_192:has(._warning_1w2uo_124) {
+  background-color: var(--callout--color--background--warning);
+  box-shadow: inset var(--spacing--5xs) 0 var(--text-color--warning);
+}
+._line_1w2uo_192:has(._warning_1w2uo_124) ._number_1w2uo_201 {
+  color: var(--text-color--warning);
+  font-weight: var(--font-weight--bold);
+}
+._number_1w2uo_201 {
+  flex-shrink: 0;
+  min-width: var(--spacing--xl);
+  text-align: right;
+  color: var(--color--text--tint-1);
+  -webkit-user-select: none;
+          user-select: none;
+}
+._warning_1w2uo_124 {
+  border-bottom: var(--border-width) var(--border-style) var(--text-color--warning);
+  background-color: color-mix(in srgb, var(--text-color--warning) 25%, var(--background--surface));
+  color: inherit;
+  font-style: normal;
+  font-weight: var(--font-weight--bold);
+}
+._blocked_1w2uo_222 {
+  background-color: var(--callout--color--background--danger);
+  color: inherit;
+}
+._info_1w2uo_227 {
+  background-color: var(--color--background--light-1);
+  color: inherit;
+}/* The panes go from edge to edge of the dialog, so the review takes back the padding of the body. */
+._review_1hatw_2 {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-inline: calc(-1 * var(--n8n-dialog-region--padding, var(--spacing--md)));
+  margin-block-end: calc(-1 * var(--focus--border-width));
+}
+._tabs_1hatw_10 {
+  width: auto;
+  padding-inline: var(--n8n-dialog-region--padding, var(--spacing--md));
+  border-bottom: var(--border);
+}
+
+/* The sidebar draws the one divider between the panes. The bottom line closes it at the footer. */
+._panes_1hatw_17 {
+  display: flex;
+  height: 60vh;
+  min-height: 0;
+  border-block-end: var(--border);
+}
+
+/* The list starts one row gap below the header. */
+._sidebar_1hatw_25 {
+  flex: none;
+  --n8n-sidebar--padding: var(--spacing--4xs) var(--spacing--2xs) var(--spacing--2xs);
+}
+._preview_1hatw_30 {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The scroller already matches the header box. This inset lines the bars up with its checkbox. */
+._listLoading_1hatw_38 {
+  padding-inline: var(--spacing--xs);
+}
+._previewLoading_1hatw_42 {
+  height: 100%;
+  padding: var(--spacing--sm);
+}
+
+/* The header has the box of a row, so its checkbox and its button are in line with the rows. */
+._listHeader_1hatw_48 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--2xs);
+  min-height: var(--spacing--xl);
+  margin: var(--spacing--2xs) var(--spacing--2xs) 0;
+  padding: var(--spacing--4xs) var(--spacing--xs);
+}
+._search_1hatw_58 {
+  flex: 1;
+  min-width: 0;
+}
+._group_1hatw_63,
+._groupSkills_1hatw_64 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--n8n-listbox--gap, var(--spacing--4xs));
+}
+._groupHeader_1hatw_70 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  min-height: var(--spacing--xl);
+  padding-inline: var(--spacing--xs);
+}
+._groupToggle_1hatw_78 {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  min-width: 0;
+  padding: var(--spacing--4xs) 0;
+  text-align: start;
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+._groupToggle_1hatw_78:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+}
+._folder_1hatw_95 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The checkbox of a skill sits below the path of its folder. */
+._nested_1hatw_101 {
+  --n8n-listbox-item--padding: var(--spacing--4xs) var(--spacing--xs) var(--spacing--4xs)
+  	calc(var(--spacing--xs) + var(--spacing--lg));
+}
+
+/* A reason can be long, and the user needs all of it to fix the skill. */
+._reason_1hatw_107 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+._notices_1hatw_112 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+  padding: var(--spacing--2xs) var(--spacing--xs);
+}
+._rowTrailing_1hatw_119 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  /* Without a warning button, the text ends in line with the search icon of the header. */
+}
+._rowTrailing_1hatw_119:not(:has(._warning_1hatw_125)) {
+  padding-inline-end: var(--spacing--2xs);
+}
+._warning_1hatw_125 {
+  flex-shrink: 0;
+  --button--color: var(--text-color--warning);
+}
+._warningList_1hatw_134 {
+  margin: var(--spacing--5xs) 0;
+  padding-left: var(--spacing--xs);
+}._body_1g8t1_1,
+._detailActions_1g8t1_2 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}
+._commit_1g8t1_8 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  min-width: 0;
+  color: var(--text-color--subtler);
+}
+._commitLink_1g8t1_16 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._commitLink_1g8t1_16:hover {
+  text-decoration: underline;
+}
+._commitDetails_1g8t1_26 {
+  flex-shrink: 0;
+}
+
+/* The counts have the size of the skill name next to them. */
+._counts_1g8t1_31 {
+  --skill-diff-count--font-size: var(--font-size--2xs);
+}
+._footer_1g8t1_35 {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing--sm);
+}
+._detailActions_1g8t1_2 {
+  gap: var(--spacing--4xs);
+  align-items: flex-start;
+  padding-top: var(--spacing--xs);
+  border-top: var(--border);
+}
+._wide_1g8t1_48 {
+  --dialog--max-width: min(1200px, calc(100dvw - var(--spacing--lg)));
+}._body_efinn_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._body_efinn_1:has(> ._catalogSelection_efinn_6) {
+  --n8n-dialog-body--padding-block-end: var(--spacing--sm);
+}
+._field_efinn_10 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}
+._catalogSelection_efinn_6 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing--2xs);
+  padding: var(--spacing--sm);
+  border: var(--border);
+  border-radius: var(--radius--xs);
+  background: var(--background--subtle);
+}
+._credentialToggle_efinn_27 {
+  align-self: flex-start;
+  margin-inline-start: calc(-1 * var(--spacing--xs));
+  border-radius: var(--radius--xs);
+  /* An expanded disclosure is not a pressed action. */
+}
+._credentialToggle_efinn_27[aria-expanded=true]:not(:hover):not(:active) {
+  background-color: transparent;
+}
+
+/* The OAuth2 option has a second line for its note. */
+._itemStack_efinn_38 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--5xs);
+}
+._footer_efinn_44 {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing--sm);
+}
+
+/* The review shows the skill list and the files side by side. */
+._wide_efinn_51 {
+  --dialog--max-width: min(1200px, calc(100dvw - var(--spacing--lg)));
+}
+._spacer_efinn_55 {
+  flex: 1;
+}._trigger_wmujs_1 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  padding: var(--spacing--4xs) 0;
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+}
+._trigger_wmujs_1:hover {
+  background-color: var(--background--hover);
+}
+._trigger_wmujs_1[aria-expanded=true] {
+  background-color: var(--background--active);
+}
+._count_wmujs_18 {
+  min-width: var(--spacing--lg);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}._trigger_njhnx_1 {
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius--sm);
+  background: none;
+  cursor: help;
+}
+._details_njhnx_10 {
+  white-space: pre-line;
+}/* Focus State
+ -------------------------- */
+/**
+ * Danger focus ring for a control with aria-invalid="true".
+ * Descendants inherit the variables, so a focus ring inside the control also uses them.
+ */
+._deleteAction_io8tx_7:not([data-disabled]) .n8n-text {
+  color: var(--text-color--danger);
+}
+._skillCell_io8tx_11 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--5xs);
+  min-width: 0;
+}
+._creator_io8tx_18 {
+  padding-block: var(--spacing--2xs);
+  min-width: 0;
+}
+._skillTitle_io8tx_23 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing--2xs);
+}
+._description_io8tx_30 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._actions_io8tx_36 {
+  display: flex;
+  justify-content: flex-end;
+}
+._row_io8tx_41 {
+  cursor: pointer;
+}
+._nested_io8tx_45 {
+  padding-left: var(--spacing--lg);
+}
+._group_io8tx_49 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  min-width: 0;
+  padding-block: var(--spacing--5xs);
+  padding-inline: var(--spacing--4xs);
+  border-radius: var(--radius);
+}
+._group_io8tx_49:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  outline-offset: calc(-1 * var(--focus--border-width));
+}
+._groupFocused_io8tx_63 {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  outline-offset: calc(-1 * var(--focus--border-width));
+  background-color: var(--background--info);
+}
+._groupLabel_io8tx_69 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--5xs);
+  min-width: 0;
+}
+._groupTitle_io8tx_76 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._groupNote_io8tx_83 {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+._groupToggle_io8tx_88 {
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+._groupToggleSpace_io8tx_96 {
+  display: inline-block;
+  width: var(--spacing--sm);
+}
+._groupRowFoldable_io8tx_101 {
+  cursor: pointer;
+}
+._updateButton_io8tx_105 {
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius--sm);
+  background: none;
+  cursor: pointer;
+}
+
+/* One row of same-size badges, which wraps only when the column is too narrow. */
+._sourceStatus_io8tx_115 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing--4xs) var(--spacing--2xs);
+  padding-block: var(--spacing--5xs);
+}
+._message_1dkxt_2 {
+	gap: var(--spacing--sm);
+}
+._form_1o8s8_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}._wide_ip3lk_1 {
+  --dialog--max-width: min(1200px, calc(100dvw - var(--spacing--lg)));
+}
+._body_ip3lk_5 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--md);
+}
+._field_ip3lk_11 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}._confirmation_ozcax_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+
+/* The settings shell insets the page; the header is pulled to the table's left edge. */
+._layout_ozcax_8 {
+  padding: 0;
+}
+._layout_ozcax_8 header {
+  margin-inline: 0 auto;
+}
+._layout_ozcax_8 header + ._tabs_ozcax_14 {
+  margin-block-start: var(--spacing--lg);
+}
+._toolbar_ozcax_18 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+  width: 100%;
+}
+._spacer_ozcax_25 {
+  flex: 1;
+}
+._search_ozcax_29 {
+  max-width: 20rem;
+}
+._skillSync_ozcax_33 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+  padding: var(--spacing--sm);
+}
+._skillSyncHeader_ozcax_40 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--xs);
+}
+._filter_ozcax_47 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--3xs);
+}
+._filter_ozcax_47 + ._filter_ozcax_47 {
+  margin-top: var(--spacing--sm);
+}
+._empty_ozcax_56 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing--xs);
+  padding: var(--spacing--2xl) var(--spacing--md);
+  text-align: center;
+}
+._recommended_ozcax_65 {
+  max-width: 58rem;
+  margin: var(--spacing--xs) 0;
+}

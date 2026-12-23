@@ -1,0 +1,24 @@
+._badge_rs0ww_1 {
+  max-width: 100%;
+}
+._badge_rs0ww_1 > .n8n-text {
+  line-height: 1;
+  padding-block: var(--spacing--5xs);
+}
+._icon_rs0ww_9 {
+  flex-shrink: 0;
+}._source_1cpfk_1 {
+  overflow-wrap: anywhere;
+}._counts_j6kng_1 {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--spacing--4xs);
+  /* A caller sets the token for a larger count. */
+  font-size: var(--skill-diff-count--font-size, var(--font-size--3xs));
+}
+._removed_j6kng_9 {
+  color: var(--diff--color--deleted);
+}
+._added_j6kng_13 {
+  color: var(--diff--color--new);
+}

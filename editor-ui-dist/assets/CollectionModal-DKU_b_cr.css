@@ -1,0 +1,22 @@
+._form_1pnis_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--md);
+}
+._hint_1pnis_7 {
+  margin: var(--spacing--2xs) 0 0;
+}
+._descriptionHint_1pnis_11 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing--xs);
+}
+._counter_1pnis_17 {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+._option_1pnis_22 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}

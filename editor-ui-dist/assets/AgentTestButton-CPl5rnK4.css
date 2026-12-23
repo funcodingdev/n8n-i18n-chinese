@@ -1,0 +1,22 @@
+/* Without schedules the wrapper adds no box, so the button lays out as before. */
+._root_16mfq_2 {
+  display: contents;
+}
+._group_16mfq_6 {
+  display: inline-flex;
+}
+._pressed_16mfq_10[aria-pressed=true] {
+  background-color: var(--button--color--background-active);
+  box-shadow: inset var(--button--border--shadow--active), var(--button--shadow--active);
+}
+._groupButtonStart_16mfq_15,
+._groupButtonStart_16mfq_15:disabled,
+._groupButtonStart_16mfq_15:hover:disabled {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+._groupButtonEnd_16mfq_22 {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  margin-inline-start: -1px;
+}

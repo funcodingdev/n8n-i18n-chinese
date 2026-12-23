@@ -1,0 +1,72 @@
+/* Focus State
+ -------------------------- */
+/**
+ * Danger focus ring for a control with aria-invalid="true".
+ * Descendants inherit the variables, so a focus ring inside the control also uses them.
+ */
+._card_b1v8j_7 {
+  --n8n--card-body--gap: var(--spacing--xs);
+}
+._body_b1v8j_11 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--3xs);
+  line-height: var(--line-height--md);
+  overflow-wrap: anywhere;
+}
+._header_b1v8j_19 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing--3xs);
+}
+._summary_b1v8j_26 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  width: -moz-fit-content;
+  width: fit-content;
+  cursor: pointer;
+  text-decoration: underline;
+  list-style: none;
+}
+._summary_b1v8j_26::-webkit-details-marker {
+  display: none;
+}
+._summary_b1v8j_26:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+}
+._bucket_b1v8j_42[open] ._chevron_b1v8j_42 {
+  transform: rotate(180deg);
+}
+._rows_b1v8j_46 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--3xs);
+  margin-top: var(--spacing--3xs);
+  padding: 0;
+  list-style: none;
+}
+._row_b1v8j_46 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  font-size: var(--font-size--2xs);
+}
+._change_b1v8j_63 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing--2xs);
+  min-width: 0;
+}
+._chip_b1v8j_70 {
+  padding: 0 var(--spacing--3xs);
+  border: var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-family--monospace);
+}._footer_14d57_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}

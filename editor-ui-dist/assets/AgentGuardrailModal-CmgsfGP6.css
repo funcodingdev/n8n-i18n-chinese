@@ -1,0 +1,202 @@
+._wrap_mfym0_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--3xs);
+  width: 100%;
+}
+._tags_mfym0_8 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing--3xs);
+}
+
+/* Space the remove button from the tag text. */
+._tag_mfym0_8 {
+  --tag--min-width: 0;
+  --tag--max-width: 100%;
+  gap: var(--spacing--3xs);
+}
+._remove_mfym0_21 {
+  flex-shrink: 0;
+}
+
+/* Mirrors the line-height reset of N8nTag's own .text span. The tag root sets
+   line-height: 0, so without the reset the overflow: hidden clips the text. */
+._tagText_mfym0_27 {
+  min-width: 0;
+  line-height: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}._container_7egky_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}
+._controlRow_7egky_7 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+}
+._modeSelector_7egky_13 {
+  flex: 0 0 auto;
+  width: 120px;
+}
+._controlInput_7egky_18 {
+  flex: 1;
+  min-width: 0;
+}
+._popper_7egky_23 .el-select-dropdown__item {
+  height: auto;
+  line-height: var(--line-height--md);
+  padding-top: var(--spacing--2xs);
+  padding-bottom: var(--spacing--2xs);
+}
+
+/* Mirrors a regular select option: same width, padding, font, and hover color. */
+._createWorkflow_7egky_31 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+  width: 100%;
+  margin: 0;
+  padding: var(--spacing--2xs) var(--spacing--md);
+  font-size: var(--font-size--sm);
+  line-height: var(--line-height--md);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-color: transparent;
+  color: var(--color--text--shade-1);
+  border: 0;
+  border-radius: 0;
+}
+._createWorkflow_7egky_31:not([disabled]) {
+  cursor: pointer;
+}
+._createWorkflow_7egky_31:not([disabled]):hover {
+  background-color: var(--color--background);
+}
+._createWorkflow_7egky_31[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+._option_7egky_60 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+  min-width: 0;
+}
+._optionMeta_7egky_67 {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}._content_10tyi_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._field_10tyi_7 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}
+
+/* Element Plus natively selects a focused select's label, so the app-wide
+   brand-tinted ::selection reads as a pink highlight on the chosen value.
+   Keep the selection invisible on selects; the prompt textarea keeps its
+   normal selection tint. */
+._content_10tyi_1 .el-select *::selection {
+  background-color: transparent;
+}
+
+/* An outlined group of related fields, per the modal wireframe: the guardrail
+   type groups with its kind options, the run events group with the tool
+   scope. */
+._group_10tyi_24 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+  padding: var(--spacing--sm);
+  border: var(--border);
+  border-radius: var(--radius--md);
+}
+._divider_10tyi_33 {
+  flex: initial;
+  height: 1px;
+  background-color: var(--border-color--subtle);
+  margin-inline: calc(var(--spacing--sm) * -1);
+}
+._events_10tyi_40 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}
+._kindOptions_10tyi_46 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}
+
+/* Label left, control right: the type field is one row, per the wireframe. */
+._inlineRow_10tyi_53 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--sm);
+}
+._typeTrigger_10tyi_60 {
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 60%;
+}
+._typeTriggerLabel_10tyi_65 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._switchRow_10tyi_71 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--sm);
+}
+
+/* The switch row's label block: bold label with its helper text below. */
+._switchLabel_10tyi_79 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}
+
+/* The "All entities" switch sits at the row's right end, label beside it. */
+._allToggle_10tyi_86 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+}
+._thresholdInput_10tyi_92 {
+  width: 10rem;
+}
+._toolSelect_10tyi_96 {
+  width: 100%;
+}
+
+/* Element Plus sizes the pills of a large multiple select as tall boxes with
+   equal padding on every side. Slim them so the horizontal padding outweighs
+   the vertical, matching the N8nTag pill shape. */
+._tagSelect_10tyi_103 .el-select__tags .el-tag {
+  height: var(--height--xs);
+  padding: 0 var(--spacing--2xs);
+  line-height: var(--line-height--xs);
+}
+._hint_10tyi_109 {
+  color: var(--text-color--subtler);
+}
+
+/* Sits under the empty-state hint as the field's action row. */
+._addReview_10tyi_114 {
+  margin-top: var(--spacing--3xs);
+  align-self: flex-start;
+}

@@ -1,0 +1,179 @@
+/* Focus State
+ -------------------------- */
+/**
+ * Danger focus ring for a control with aria-invalid="true".
+ * Descendants inherit the variables, so a focus ring inside the control also uses them.
+ */
+._field_1o39v_7 {
+  width: 100%;
+  display: grid;
+  grid-template-columns: fit-content(30%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  padding: var(--spacing--sm) var(--spacing--md);
+  border: var(--border);
+  border-radius: var(--radius--lg);
+}
+._field_1o39v_7._withoutLabel_1o39v_18 {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 var(--spacing--md) var(--spacing--sm);
+}
+._field_1o39v_7._withoutLabel_1o39v_18 ._pills_1o39v_23 {
+  justify-content: flex-start;
+}
+._field_1o39v_7._withoutLabel_1o39v_18 ._pills_1o39v_23:empty {
+  display: none;
+}
+._embedded_1o39v_30 {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+._labelInfo_1o39v_36 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--5xs);
+  overflow-wrap: anywhere;
+}
+._description_1o39v_43 {
+  font-size: var(--font-size--2xs);
+  color: var(--text-color--subtler);
+}
+._label_1o39v_36 {
+  font-size: var(--font-size--sm);
+  overflow-wrap: anywhere;
+}
+._pills_1o39v_23 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--spacing--2xs);
+  min-height: var(--height--md);
+  min-width: 0;
+}
+._pill_1o39v_23 {
+  max-width: 100%;
+}
+._removablePill_1o39v_67 {
+  padding-inline-end: var(--spacing--4xs);
+}
+._pillContent_1o39v_71 {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  max-width: 100%;
+}
+._pillName_1o39v_79 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+button._pillName_1o39v_79:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+}
+button._pillName_1o39v_79 {
+  cursor: pointer;
+}
+[data-reka-popper-content-wrapper]:has(._addTooltip_1o39v_97) {
+  pointer-events: none;
+}
+._addTooltip_1o39v_97 {
+  pointer-events: none;
+}
+._fullRow_1o39v_105 {
+  grid-column: 1/-1;
+}._fields_nahwu_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._group_nahwu_7 {
+  --n8n-item-group--shadow: none;
+  overflow: visible;
+  background: transparent;
+}
+._row_nahwu_13 {
+  padding: var(--spacing--sm) var(--spacing--md);
+}
+._group_nahwu_7 > * + * {
+  border-top: var(--border);
+}
+._destinationControl_nahwu_21 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+  min-width: 0;
+  max-width: 100%;
+}
+._selectTrigger_nahwu_29 {
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+._selectTrigger_nahwu_29 > * {
+  min-width: 0;
+  max-width: 100%;
+}
+._selectIcon_nahwu_40 {
+  flex-shrink: 0;
+}
+._selectLabel_nahwu_44 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._selectChevron_nahwu_51 {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+._openWorkflowButton_nahwu_56 {
+  flex-shrink: 0;
+}
+._hint_nahwu_60 {
+  display: block;
+  margin-top: var(--spacing--3xs);
+  color: var(--text-color--subtler);
+}._approvalRow_1xe68_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+  padding-top: var(--spacing--2xs);
+  margin-right: var(--spacing--lg);
+}
+._approvalText_1xe68_9 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--5xs);
+  min-width: 0;
+}
+._selectionOnly_1xe68_16 {
+  padding-top: 0;
+  margin-right: 0;
+}
+._controls_1xe68_21 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}
+._modeSelect_1xe68_27 {
+  width: 180px;
+}._emptyAddButton_1yws6_1 {
+  --button--color: var(--text-color--subtler);
+  margin-inline-start: calc(-1 * var(--spacing--xs));
+  margin-top: calc(-1 * var(--spacing--4xs));
+}
+._emptyAddButton_1yws6_1:hover {
+  --button--color: var(--text-color);
+  background-color: transparent;
+}
