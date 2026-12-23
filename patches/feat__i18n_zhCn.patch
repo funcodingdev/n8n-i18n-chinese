@@ -1,7 +1,7 @@
-Subject: [PATCH] feat: i18n import zhCn for n8n@3.6.4
+Subject: [PATCH] feat: i18n import zhCn for n8n@3.7.5
 ---
 diff --git a/packages/frontend/@n8n/i18n/src/index.ts b/packages/frontend/@n8n/i18n/src/index.ts
-index 8f3dc011..d6bd0553 100644
+index 513857b4..43cf3adb 100644
 --- a/packages/frontend/@n8n/i18n/src/index.ts
 +++ b/packages/frontend/@n8n/i18n/src/index.ts
 @@ -5,6 +5,7 @@ import { createI18n } from 'vue-i18n';
