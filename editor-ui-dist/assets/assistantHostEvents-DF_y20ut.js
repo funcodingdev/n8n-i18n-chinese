@@ -1,0 +1,40 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/AssistantInstanceContextHostEvent--8CZK5Ow.js","assets/vendor-DVQduz7e.js","assets/rolldown-runtime-DpEnGzO4.js","assets/vendor-CB64RKTG.css","assets/app-f9PnIkQ4.js","assets/app-uqjmYx4Y.css","assets/instanceContextLabels-Bbx3Sbvv.js","assets/AssistantStatusHostEvent-DAeYnIe2.js"])))=>i.map(i=>d[i]);
+import { Mj as statusPayloadSchema, Oj as instanceContextPayloadSchema, _z as __vitePreload, py as HOST_EVENT_PLACEMENT } from "./app-f9PnIkQ4.js";
+import { _f as init_runtime_core_esm_bundler, df as defineAsyncComponent } from "./vendor-DVQduz7e.js";
+// src/features/ai/instanceAi/assistantAgent/assistantHostEvents.ts
+init_runtime_core_esm_bundler();
+/**
+* The host event names of the Assistant turn events that the chat shows. The
+* backend sends each event under the type that it has in the Assistant runtime.
+*/
+var ASSISTANT_HOST_EVENT = {
+	INSTANCE_CONTEXT: "instance-context",
+	STATUS: "status"
+};
+/** The instance context summary of a turn, or `undefined` for another event. */
+function parseInstanceContextHostEvent(event) {
+	if (event.name !== ASSISTANT_HOST_EVENT.INSTANCE_CONTEXT) return void 0;
+	const parsed = instanceContextPayloadSchema.safeParse(event.payload);
+	return parsed.success ? parsed.data : void 0;
+}
+/**
+* The status text of a turn, or `undefined` for another event. An empty text
+* clears the status, so it gives `undefined` too.
+*/
+function parseStatusHostEvent(event) {
+	if (event.name !== ASSISTANT_HOST_EVENT.STATUS) return void 0;
+	const parsed = statusPayloadSchema.safeParse(event.payload);
+	return parsed.success && parsed.data.message ? parsed.data.message : void 0;
+}
+var assistantHostEventExtensions = [{
+	key: "assistant_instance_context",
+	matchHostEvent: (event) => parseInstanceContextHostEvent(event) !== void 0,
+	hostEventComponent: defineAsyncComponent(async () => await __vitePreload(() => import("./AssistantInstanceContextHostEvent--8CZK5Ow.js"), __vite__mapDeps([0,1,2,3,4,5,6]))),
+	hostEventPlacement: HOST_EVENT_PLACEMENT.THINKING
+}, {
+	key: "assistant_status",
+	matchHostEvent: (event) => parseStatusHostEvent(event) !== void 0,
+	hostEventComponent: defineAsyncComponent(async () => await __vitePreload(() => import("./AssistantStatusHostEvent-DAeYnIe2.js"), __vite__mapDeps([7,1,2,3,4,5]))),
+	hostEventPlacement: HOST_EVENT_PLACEMENT.START
+}];
+export { parseInstanceContextHostEvent as n, parseStatusHostEvent as r, assistantHostEventExtensions as t };

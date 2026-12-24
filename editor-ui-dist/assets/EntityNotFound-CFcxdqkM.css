@@ -1,0 +1,10 @@
+
+.entity-not-found-view[data-v-d38e488e] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.entity-card[data-v-d38e488e] {
+	max-width: 400px;
+	padding: var(--spacing--xl);
+}

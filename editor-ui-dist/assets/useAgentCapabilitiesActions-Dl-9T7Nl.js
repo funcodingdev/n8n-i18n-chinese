@@ -1,0 +1,2976 @@
+import { o as __toESM } from "./rolldown-runtime-DpEnGzO4.js";
+import { Ad as useDebounceFn, Af as openBlock, Cp as init_shared_esm_bundler, Df as onMounted, If as resolveDynamicComponent, Ip as normalizeClass, Kf as withCtx, Lp as normalizeProps, Mf as renderList, Nf as renderSlot, Qd as Fragment, Qf as init_reactivity_esm_bundler, Uo as useRoute, Vp as toDisplayString, Wf as watch, Yi as require_isEqual, _f as init_runtime_core_esm_bundler, af as createCommentVNode, ff as defineComponent, hp as unref, if as createBlock, lf as createTextVNode, mf as guardReactiveProps, nf as computed, of as createElementBlock, op as ref, pp as toValue, rf as createBaseVNode, ru as Slot, sf as createSlots, uf as createVNode, xf as mergeProps, zf as useId } from "./vendor-DVQduz7e.js";
+import { AD as useUsersStore, As as createAgentSkill, CC as getDebounceTime, CD as useToast, Dc as listAgentsPage, FL as Item_default, FR as DropdownMenuItem_default, Fi as useAgentPermissions, IL as N8nInputNumber_default, JL as N8nSwitch_default, Jv as AGENT_SUB_AGENTS_MODAL_KEY, LR as N8nBadge_default, ND as useRootStore, PL as ItemGroup_default, PR as DropdownMenu_default, Qr as getAiGatewayBalancePill, SC as usePostHog, UM as getResourcePermissions, Vk as parseAgentSkillWorkflowMentions, XE as WORKFLOWS_IN_SKILLS_EXPERIMENT, Xv as AGENT_TOOLS_MODAL_KEY, YI as N8nTag_default, Y_ as useProjectsStore, Zv as AGENT_TOOL_CONFIG_MODAL_KEY, av as useRBACStore, cL as N8nSegmentControl_default, cz as N8nIconButton_default, dD as DEBOUNCE_TIME, dI as MarkdownEditor_default, dh as useNodeTypesStore, dp as NodeIcon_default, dz as N8nIcon_default, fz as _plugin_vue_export_helper_default, gA as skillNameKey, gN as isAgentModelProvider, gc as getSkillDetail, iA as NATIVE_WEB_SEARCH_PROVIDER_TOOLS, kR as ContextMenu_default, lA as resolveModelCapabilities, lz as N8nButton_default, nA as ANTHROPIC_NATIVE_WEB_SEARCH_PROVIDER_TOOLS, nz as N8nTooltip_default, pN as AGENT_MODEL_PROVIDERS, pc as getNewSkillName, qv as AGENT_SKILL_MODAL_KEY, rA as NATIVE_WEB_SEARCH_DEFAULTS_BY_PROVIDER, rj as AI_GATEWAY_MANAGED_TAG, s_ as useCredentialsStore, sz as N8nText_default, ti as useAiGateway, uA as resolvePromptCaching, wd as useCreateAgent, xz as useI18n, yR as N8nCallout_default, zb as useUIStore } from "./app-f9PnIkQ4.js";
+import { n as AgentChipRow_default, r as AgentPanel_default, t as AgentRemovableChip_default } from "./AgentRemovableChip-DVGTlREh.js";
+import { a as AGENT_MODEL_PROVIDER_DEFINITIONS } from "./menuItemId-IbgrhVKn.js";
+import { a as sanitizeModelId, i as parseProvider, n as modelToString, o as useModelCatalog, r as parseModelString, s as useAgentModelCredentials, t as AgentModelSelector_default } from "./AgentModelSelector-Dw_fLbBx.js";
+import { i as useProjectAgentsList } from "./useProjectAgentsList-D0WqCl8w.js";
+import { a as isRestrictedByInlineTool, l as skillWorkflowIdOfIssue, o as isRestrictedIssue, s as isWarningIssue } from "./agentValidationIssueMessages-d5qdArNQ.js";
+import { a as hitlToolKey, m as useAgentCapabilityIssueMessages, r as hitlConfigurationUpdates, t as useAgentApprovalDestinationsEnabled, u as toolRefToNode } from "./useAgentApprovalDestinationsEnabled-Da5jAZqp.js";
+import { t as formatToolNameForDisplay } from "./toolDisplayName-CWePeLQD.js";
+import { t as useSkillWorkflowNames } from "./useSkillWorkflowToolNames-BSPqlwgg.js";
+import { n as buildToolRows, r as chipRestrictionText, t as AgentChipButton_default } from "./AgentChipButton-CUf0Gbqb.js";
+import { t as AgentValidationTooltip_default } from "./AgentValidationTooltip-oNm51BUo.js";
+import { t as AgentCredentialSelect_default } from "./AgentCredentialSelect-BOifxoRy.js";
+import { t as useAgentProjectBreadcrumb } from "./useAgentProjectBreadcrumb-CzHmITQK.js";
+import { i as mcpServerToNode } from "./useMcpServerAdapter-DQTTw8xy.js";
+import { n as isSkillNameTakenError, r as normalizeAgentSkillForSave } from "./agentSkill-XIAdn8zh.js";
+import { b as withToolGuardrails } from "./guardrails-CVENdrKO.js";
+// src/features/agents/composables/useAgentProjectId.ts
+init_runtime_core_esm_bundler(), init_reactivity_esm_bundler();
+/**
+* Resolves the project an agent belongs to, with a single source of truth:
+* an explicit override (e.g. a `projectId` prop) → the route param →
+* the user's personal project → empty string.
+*
+* Centralising this avoids each component re-deriving the project id with
+* subtly different fallbacks (which previously caused project-scoped views to
+* fall back to personal-project data).
+*/
+function useAgentProjectId(override) {
+	const route = useRoute();
+	const projectsStore = useProjectsStore();
+	return computed(() => toValue(override) ?? route.params.projectId ?? projectsStore.personalProject?.id ?? "");
+}
+var agent_panel_module_default = {
+	disabled: "_disabled_1o6wm_1",
+	dataEntryLabel: "_dataEntryLabel_1o6wm_6",
+	dataEntrySubLabel: "_dataEntrySubLabel_1o6wm_12",
+	settingRow: "_settingRow_1o6wm_18",
+	settingControlWide: "_settingControlWide_1o6wm_30",
+	settingLabel: "_settingLabel_1o6wm_34",
+	agentItem: "_agentItem_1o6wm_48",
+	settingControl: "_settingControl_1o6wm_30",
+	settingControlShort: "_settingControlShort_1o6wm_58"
+};
+// src/features/agents/utils/nativeWebSearch.ts
+function isFallbackWebSearchProvider(provider) {
+	return provider === "brave" || provider === "searxng";
+}
+function stripNativeWebSearchProviderTools(providerTools) {
+	if (!providerTools) return void 0;
+	const next = { ...providerTools };
+	for (const key of NATIVE_WEB_SEARCH_PROVIDER_TOOLS) delete next[key];
+	return next;
+}
+function getWebSearchMethod(config, hasNativeWebSearch) {
+	const configuredProvider = config?.config?.webSearch?.provider;
+	if (isFallbackWebSearchProvider(configuredProvider)) return configuredProvider;
+	return hasNativeWebSearch ? "native" : "brave";
+}
+function getNativeWebSearchArgs(config, providerTool) {
+	if (!providerTool) return {};
+	if (providerTool === "anthropic.web_search") {
+		const matchingTool = ANTHROPIC_NATIVE_WEB_SEARCH_PROVIDER_TOOLS.find((tool) => config?.providerTools?.[tool]);
+		return { ...matchingTool ? config?.providerTools?.[matchingTool] : {} };
+	}
+	return { ...config?.providerTools?.[providerTool] ?? {} };
+}
+function getDefaultNativeWebSearchArgs(providerTool) {
+	const defaults = Object.values(NATIVE_WEB_SEARCH_DEFAULTS_BY_PROVIDER).find((defaultsByProvider) => defaultsByProvider.toolName === providerTool);
+	return defaults ? { ...defaults.args } : {};
+}
+function withNativeWebSearchConfig(config, enabled, providerTool, args = {}) {
+	const providerTools = { ...stripNativeWebSearchProviderTools(config?.providerTools) ?? {} };
+	const changes = { config: {
+		...config?.config ?? {},
+		webSearch: enabled ? {
+			enabled: true,
+			provider: "native"
+		} : { enabled: false }
+	} };
+	if (enabled && providerTool) providerTools[providerTool] = {
+		...getDefaultNativeWebSearchArgs(providerTool),
+		...args
+	};
+	if (config?.providerTools || enabled && providerTool) changes.providerTools = providerTools;
+	return changes;
+}
+function withWebSearchConfig(config, enabled, method, providerTool, args = {}, credential = "") {
+	if (!enabled) return {
+		config: {
+			...config?.config ?? {},
+			webSearch: { enabled: false }
+		},
+		...config?.providerTools && { providerTools: stripNativeWebSearchProviderTools(config.providerTools) ?? {} }
+	};
+	if (method === "native" && providerTool) return withNativeWebSearchConfig(config, true, providerTool, args);
+	const webSearch = method === "native" ? { enabled: false } : {
+		enabled: true,
+		provider: method,
+		...credential && { credential }
+	};
+	return {
+		config: {
+			...config?.config ?? {},
+			webSearch
+		},
+		...config?.providerTools && { providerTools: stripNativeWebSearchProviderTools(config.providerTools) ?? {} }
+	};
+}
+function normalizeWebSearchForModelChange(config, nextProviderTool) {
+	const webSearch = config?.config?.webSearch;
+	if (!webSearch) return config?.providerTools ? { providerTools: stripNativeWebSearchProviderTools(config.providerTools) ?? {} } : {};
+	const method = getWebSearchMethod(config, Boolean(nextProviderTool));
+	if (isFallbackWebSearchProvider(webSearch.provider)) return withWebSearchConfig(config, webSearch.enabled, method, nextProviderTool, {}, webSearch.credential);
+	if (!webSearch.enabled) return withWebSearchConfig(config, false, "native", nextProviderTool);
+	return nextProviderTool ? withNativeWebSearchConfig(config, true, nextProviderTool) : withWebSearchConfig(config, false, "native", nextProviderTool);
+}
+// src/features/agents/utils/promptCaching.ts
+/**
+* Prompt caching is on by default for supported providers (OpenAI/Anthropic):
+* it resolves to `{ enabled: true }` for a newly selected supported provider
+* unless the user turned it off, preserves an explicit Anthropic TTL
+* across the switch, and strips the field entirely when the newly selected
+* provider doesn't support it.
+*
+* `currentSubConfig` should be the agent's `config.config`, already merged
+* with any other in-flight normalization (e.g. web search) for the same
+* model change, so this composes without one normalizer clobbering another.
+*/
+function normalizePromptCachingForModelChange(currentSubConfig, nextPromptCachingCapability) {
+	const current = currentSubConfig?.promptCaching;
+	const resolved = resolvePromptCaching(current, nextPromptCachingCapability);
+	if (!resolved) {
+		if (!current) return {};
+		const { promptCaching: _promptCaching, ...restConfig } = currentSubConfig ?? {};
+		return { config: Object.keys(restConfig).length > 0 ? restConfig : void 0 };
+	}
+	return { config: {
+		...currentSubConfig ?? {},
+		promptCaching: resolved
+	} };
+}
+// src/features/agents/utils/reasoning.ts
+function normalizeReasoningForModelChange(currentSubConfig, supportsReasoning) {
+	if (supportsReasoning !== false || currentSubConfig?.reasoning === void 0) return {};
+	const { reasoning: _reasoning, ...restConfig } = currentSubConfig;
+	return { config: Object.keys(restConfig).length > 0 ? restConfig : void 0 };
+}
+// src/features/agents/components/AgentInfoPanel.vue?vue&type=script&setup=true&lang.ts
+init_runtime_core_esm_bundler(), init_reactivity_esm_bundler(), init_shared_esm_bundler();
+var _hoisted_1$3 = {
+	key: 0,
+	"data-testid": "agent-model-panel"
+};
+var AgentInfoPanel_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
+	__name: "AgentInfoPanel",
+	props: {
+		config: {},
+		disabled: {
+			type: Boolean,
+			default: false
+		},
+		embedded: {
+			type: Boolean,
+			default: false
+		},
+		projectId: {},
+		showModel: {
+			type: Boolean,
+			default: true
+		},
+		showInstructions: {
+			type: Boolean,
+			default: true
+		},
+		immediateUpdates: {
+			type: Boolean,
+			default: false
+		}
+	},
+	emits: ["update:config", "draft:config"],
+	setup(__props, { expose: __expose, emit: __emit }) {
+		const props = __props;
+		const emit = __emit;
+		const i18n = useI18n();
+		const instructionsEditorId = useId();
+		const usersStore = useUsersStore();
+		const { showError } = useToast();
+		const { getModelInfo, ensureLoaded, getModelsForPicker, getDefaultModelForPicker, isLoading } = useModelCatalog();
+		const projectId = useAgentProjectId(() => props.projectId);
+		const { credentialsByProvider, selectCredential } = useAgentModelCredentials(usersStore.currentUserId ?? "anonymous", projectId);
+		watch(projectId, (id) => {
+			if (id) ensureLoaded(id);
+		}, { immediate: true });
+		const configProvider = computed(() => {
+			const parsed = parseModelString(modelToString(props.config?.model));
+			return parsed && isAgentModelProvider(parsed.provider) ? parsed.provider : null;
+		});
+		const effectiveCredentials = computed(() => {
+			const base = credentialsByProvider.value;
+			if (!base) return base;
+			const provider = configProvider.value;
+			const credential = props.config?.credential;
+			if (!provider || !credential) return base;
+			return {
+				...base,
+				[provider]: credential
+			};
+		});
+		const pendingOllamaCredential = ref(null);
+		const pickerCredentials = computed(() => pendingOllamaCredential.value ? {
+			...effectiveCredentials.value,
+			ollama: pendingOllamaCredential.value
+		} : effectiveCredentials.value);
+		const pendingDefaultProvider = ref(null);
+		const defaultModelHint = ref(false);
+		const filteredAgents = computed(() => getModelsForPicker(effectiveCredentials.value));
+		const pickerModels = computed(() => pendingOllamaCredential.value ? getModelsForPicker(pickerCredentials.value) : filteredAgents.value);
+		const selectedAgent = computed(() => {
+			const modelStr = modelToString(props.config?.model);
+			if (!modelStr) return null;
+			const parsed = parseModelString(modelStr);
+			if (!parsed || !isAgentModelProvider(parsed.provider)) return null;
+			const registryEntry = filteredAgents.value[parsed.provider]?.models.find((m) => m.model === parsed.name);
+			if (registryEntry) return registryEntry;
+			return {
+				provider: parsed.provider,
+				model: parsed.name,
+				name: parsed.name,
+				description: null,
+				createdAt: null,
+				metadata: {
+					functionCalling: false,
+					available: true
+				}
+			};
+		});
+		function onModelChange(selection, source = "user") {
+			const credentialId = source === "user" ? pickerCredentials.value?.[selection.provider] : effectiveCredentials.value?.[selection.provider];
+			if (!credentialId) {
+				showError(new Error(i18n.baseText("credentials.noResults")), i18n.baseText("error"));
+				return;
+			}
+			const modelName = sanitizeModelId(selection.provider, selection.model);
+			const model = `${selection.provider}/${modelName}`;
+			const capabilities = resolveModelCapabilities(model);
+			const webSearchChanges = normalizeWebSearchForModelChange(props.config, capabilities.webSearch);
+			const webSearchConfig = "config" in webSearchChanges ? webSearchChanges.config : props.config?.config;
+			const promptCachingChanges = normalizePromptCachingForModelChange(webSearchConfig, capabilities.promptCaching);
+			const reasoningChanges = normalizeReasoningForModelChange("config" in promptCachingChanges ? promptCachingChanges.config : webSearchConfig, getModelInfo(selection.provider, modelName, credentialId)?.reasoning);
+			defaultModelHint.value = source === "auto";
+			if (selection.provider === "ollama" && pendingOllamaCredential.value) {
+				selectCredential("ollama", credentialId);
+				pendingOllamaCredential.value = null;
+			}
+			emit("update:config", {
+				model,
+				credential: credentialId,
+				...webSearchChanges,
+				...promptCachingChanges,
+				...reasoningChanges
+			}, source === "auto" ? { source: "auto" } : void 0);
+		}
+		watch(() => pendingDefaultProvider.value ? getDefaultModelForPicker(effectiveCredentials.value, pendingDefaultProvider.value) : null, (defaultModel) => {
+			const currentModel = parseModelString(modelToString(props.config?.model));
+			if (!defaultModel || props.disabled || currentModel?.provider === defaultModel.provider && currentModel.name === defaultModel.model) {
+				pendingDefaultProvider.value = null;
+				return;
+			}
+			pendingDefaultProvider.value = null;
+			onModelChange(defaultModel, "auto");
+		});
+		const initialDefaultSeeded = ref(false);
+		watch([effectiveCredentials, () => props.config], ([credentials, config]) => {
+			if (initialDefaultSeeded.value || props.disabled) return;
+			if (!credentials || !config || modelToString(config.model)) return;
+			const provider = AGENT_MODEL_PROVIDERS.find((candidate) => credentials[candidate] && credentials[candidate] !== "__AI_GATEWAY_MANAGED__") ?? (credentials.openai === "__AI_GATEWAY_MANAGED__" ? "openai" : void 0);
+			if (!provider) return;
+			initialDefaultSeeded.value = true;
+			pendingDefaultProvider.value = provider;
+		}, { immediate: true });
+		function onSelectCredential(provider, credentialId) {
+			if (provider === "ollama") {
+				pendingOllamaCredential.value = credentialId;
+				return;
+			}
+			selectCredential(provider, credentialId);
+			if (parseModelString(modelToString(props.config?.model))?.provider === provider && credentialId) emit("update:config", { credential: credentialId });
+		}
+		const instructions = ref(props.config?.instructions ?? "");
+		const instructionsEditor = ref();
+		const modelSelector = ref();
+		watch(() => props.config?.instructions ?? "", (value) => {
+			if (value !== instructions.value) instructions.value = value;
+		});
+		const emitInstructionsDebounced = useDebounceFn(() => {
+			emit("update:config", { instructions: instructions.value });
+		}, getDebounceTime(DEBOUNCE_TIME.API.HEAVY_OPERATION));
+		function focusInstructions() {
+			instructionsEditor.value?.focus();
+		}
+		function focusModel() {
+			modelSelector.value?.open();
+		}
+		function onInstructionsInput(value) {
+			instructions.value = value;
+			emit("draft:config");
+			if (props.immediateUpdates) {
+				emit("update:config", { instructions: value });
+				return;
+			}
+			emitInstructionsDebounced();
+		}
+		__expose({
+			focusInstructions,
+			focusModel
+		});
+		return (_ctx, _cache) => {
+			return openBlock(), createBlock(AgentPanel_default, {
+				header: unref(i18n).baseText("agents.builder.agent.title"),
+				"header-visibility": "visually-hidden",
+				"data-testid": "agent-info-panel"
+			}, {
+				default: withCtx(() => [createBaseVNode("div", { class: normalizeClass(_ctx.$style.panels) }, [
+					props.showModel ? (openBlock(), createElementBlock("div", _hoisted_1$3, [createBaseVNode("div", { class: normalizeClass(_ctx.$style.field) }, [
+						createBaseVNode("div", { class: normalizeClass([_ctx.$style.label, props.disabled && unref(agent_panel_module_default).disabled]) }, [createVNode(unref(N8nText_default), {
+							step: "sm",
+							bold: "",
+							class: normalizeClass(unref(agent_panel_module_default).dataEntryLabel)
+						}, {
+							default: withCtx(() => [createTextVNode(toDisplayString(unref(i18n).baseText("agents.builder.agent.model.label")) + " ", 1), createVNode(unref(N8nText_default), {
+								step: "sm",
+								bold: "",
+								color: "danger"
+							}, {
+								default: withCtx(() => [..._cache[2] || (_cache[2] = [createTextVNode("*", -1)])]),
+								_: 1
+							})]),
+							_: 1
+						}, 8, ["class"]), createVNode(unref(N8nText_default), {
+							step: "sm",
+							color: "text-light"
+						}, {
+							default: withCtx(() => [createTextVNode(toDisplayString(unref(i18n).baseText("agents.builder.agent.model.description")), 1)]),
+							_: 1
+						})], 2),
+						createVNode(AgentModelSelector_default, {
+							ref_key: "modelSelector",
+							ref: modelSelector,
+							disabled: props.disabled,
+							"selected-model": selectedAgent.value,
+							credentials: pickerCredentials.value,
+							"models-by-provider": pickerModels.value,
+							"is-loading": unref(isLoading),
+							"project-id": unref(projectId),
+							"warn-missing-credentials": true,
+							"bound-credential-id": props.config?.credential ?? null,
+							"require-bound-managed-credential": "",
+							"data-testid": "agent-model-selector",
+							onChange: onModelChange,
+							onSelectCredential,
+							onClose: _cache[0] || (_cache[0] = ($event) => pendingOllamaCredential.value = null)
+						}, null, 8, [
+							"disabled",
+							"selected-model",
+							"credentials",
+							"models-by-provider",
+							"is-loading",
+							"project-id",
+							"bound-credential-id"
+						]),
+						defaultModelHint.value && !props.disabled ? (openBlock(), createBlock(unref(N8nCallout_default), {
+							key: 0,
+							theme: "info",
+							slim: "",
+							class: normalizeClass(_ctx.$style.defaultHint),
+							"data-testid": "agent-default-model-hint"
+						}, {
+							default: withCtx(() => [createBaseVNode("div", { class: normalizeClass(_ctx.$style.defaultHintBody) }, [createBaseVNode("span", { class: normalizeClass(_ctx.$style.defaultHintText) }, [createBaseVNode("strong", null, toDisplayString(unref(i18n).baseText("agents.builder.agent.model.defaultSelected.title")), 1), createTextVNode(" " + toDisplayString(unref(i18n).baseText("agents.builder.agent.model.defaultSelected.description")), 1)], 2), createVNode(unref(N8nIconButton_default), {
+								icon: "x",
+								variant: "ghost",
+								size: "small",
+								title: unref(i18n).baseText("agents.builder.agent.model.defaultSelected.dismiss"),
+								"data-testid": "agent-default-model-hint-dismiss",
+								onClick: _cache[1] || (_cache[1] = ($event) => defaultModelHint.value = false)
+							}, null, 8, ["title"])], 2)]),
+							_: 1
+						}, 8, ["class"])) : createCommentVNode("", true)
+					], 2)])) : createCommentVNode("", true),
+					props.showModel && props.showInstructions ? (openBlock(), createElementBlock("div", {
+						key: 1,
+						class: normalizeClass(_ctx.$style.divider),
+						"aria-hidden": "true"
+					}, null, 2)) : createCommentVNode("", true),
+					props.showInstructions ? (openBlock(), createElementBlock("div", {
+						key: 2,
+						class: normalizeClass(_ctx.$style.field),
+						"data-testid": "agent-instructions-panel"
+					}, [createBaseVNode("div", { class: normalizeClass([_ctx.$style.label, props.disabled && unref(agent_panel_module_default).disabled]) }, [createVNode(unref(N8nText_default), {
+						step: "sm",
+						bold: "",
+						class: normalizeClass(unref(agent_panel_module_default).dataEntryLabel)
+					}, {
+						default: withCtx(() => [createTextVNode(toDisplayString(unref(i18n).baseText("agents.builder.agent.instructions.label")) + " ", 1), createVNode(unref(N8nText_default), {
+							step: "sm",
+							bold: "",
+							color: "danger"
+						}, {
+							default: withCtx(() => [..._cache[3] || (_cache[3] = [createTextVNode("*", -1)])]),
+							_: 1
+						})]),
+						_: 1
+					}, 8, ["class"]), createVNode(unref(N8nText_default), {
+						step: "sm",
+						color: "text-light"
+					}, {
+						default: withCtx(() => [createTextVNode(toDisplayString(unref(i18n).baseText("agents.builder.agent.instructions.description")), 1)]),
+						_: 1
+					})], 2), createVNode(unref(MarkdownEditor_default), {
+						ref_key: "instructionsEditor",
+						ref: instructionsEditor,
+						id: unref(instructionsEditorId),
+						class: normalizeClass(_ctx.$style.instructionsDocument),
+						"model-value": instructions.value,
+						disabled: props.disabled,
+						placeholder: unref(i18n).baseText("agents.builder.agent.instructions.placeholder"),
+						"show-toolbar": "floating",
+						"expanded-view-toolbar-mode": "always",
+						"expanded-view-min-height": "min(60dvh, calc(var(--height--5xl) * 5))",
+						variant: "contained",
+						allowExpandedView: "",
+						"data-testid": "agent-instructions-document",
+						"onUpdate:modelValue": onInstructionsInput
+					}, null, 8, [
+						"id",
+						"class",
+						"model-value",
+						"disabled",
+						"placeholder"
+					])], 2)) : createCommentVNode("", true)
+				], 2)]),
+				_: 1
+			}, 8, ["header"]);
+		};
+	}
+}), [["__cssModules", { "$style": {
+	panels: "_panels_21ks1_2",
+	instructionsDocument: "_instructionsDocument_21ks1_15",
+	field: "_field_21ks1_25",
+	label: "_label_21ks1_31",
+	defaultHint: "_defaultHint_21ks1_38",
+	defaultHintBody: "_defaultHintBody_21ks1_42",
+	defaultHintText: "_defaultHintText_21ks1_49",
+	divider: "_divider_21ks1_54"
+} }]]);
+// src/features/agents/utils/skillWorkflows.ts
+function skillMentions(skill) {
+	return parseAgentSkillWorkflowMentions({
+		instructions: skill.instructions,
+		references: Array.isArray(skill.references) ? skill.references : []
+	});
+}
+function directWorkflowIds(tools) {
+	return new Set(tools.flatMap((tool) => tool.type === "workflow" && tool.workflowId ? [tool.workflowId] : []));
+}
+function nameOnlyWorkflowNames(tools) {
+	return new Set(tools.flatMap((tool) => tool.type === "workflow" && !tool.workflowId ? [tool.workflow] : []));
+}
+function findSkillWorkflows(skills, tools, workflowName = () => void 0) {
+	const attachedIds = directWorkflowIds(tools);
+	const attachedNames = nameOnlyWorkflowNames(tools);
+	const isAttached = (workflowId) => {
+		const name = workflowName(workflowId);
+		return attachedIds.has(workflowId) || name !== void 0 && attachedNames.has(name);
+	};
+	const workflows = /* @__PURE__ */ new Map();
+	for (const { id, skill } of skills) for (const mention of skillMentions(skill)) {
+		if (isAttached(mention.workflowId) || workflows.has(mention.workflowId)) continue;
+		workflows.set(mention.workflowId, {
+			...mention,
+			skillId: id,
+			skillName: skill.name || id
+		});
+	}
+	return [...workflows.values()];
+}
+function findDirectlyAttachedMentions(skill, tools) {
+	const attached = directWorkflowIds(tools);
+	return skillMentions(skill).filter(({ workflowId }) => attached.has(workflowId));
+}
+// src/features/agents/components/AgentCapabilitiesSubSection.vue?vue&type=script&setup=true&lang.ts
+init_runtime_core_esm_bundler(), init_shared_esm_bundler(), init_reactivity_esm_bundler();
+var AgentCapabilitiesSubSection_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
+	__name: "AgentCapabilitiesSubSection",
+	props: {
+		title: {},
+		description: {},
+		itemCount: {},
+		addLabel: {},
+		addButtonTestId: { default: void 0 },
+		disabled: {
+			type: Boolean,
+			default: false
+		}
+	},
+	emits: ["add"],
+	setup(__props, { emit: __emit }) {
+		const props = __props;
+		const emit = __emit;
+		const i18n = useI18n();
+		return (_ctx, _cache) => {
+			return openBlock(), createBlock(unref(Item_default), {
+				title: props.title,
+				description: props.description,
+				orientation: props.itemCount > 0 ? "vertical" : "auto",
+				"stack-below": "compact"
+			}, {
+				actions: withCtx(() => [props.itemCount > 0 ? (openBlock(), createBlock(AgentChipRow_default, {
+					key: 0,
+					class: normalizeClass(_ctx.$style.chips),
+					label: props.title,
+					"show-label": false,
+					"item-count": props.itemCount,
+					"add-label": props.addLabel,
+					"add-button-test-id": props.addButtonTestId,
+					disabled: props.disabled,
+					onAdd: _cache[0] || (_cache[0] = ($event) => emit("add"))
+				}, {
+					default: withCtx(() => [renderSlot(_ctx.$slots, "default")]),
+					_: 3
+				}, 8, [
+					"class",
+					"label",
+					"item-count",
+					"add-label",
+					"add-button-test-id",
+					"disabled"
+				])) : (openBlock(), createElementBlock("div", {
+					key: 1,
+					class: normalizeClass(_ctx.$style.emptyActions)
+				}, [createVNode(unref(N8nButton_default), {
+					variant: "ghost",
+					size: "medium",
+					icon: "plus",
+					disabled: props.disabled,
+					"focusable-when-disabled": "",
+					"data-testid": props.addButtonTestId,
+					"aria-label": props.addLabel,
+					onClick: _cache[1] || (_cache[1] = ($event) => emit("add"))
+				}, {
+					default: withCtx(() => [createTextVNode(toDisplayString(unref(i18n).baseText("generic.add")), 1)]),
+					_: 1
+				}, 8, [
+					"disabled",
+					"data-testid",
+					"aria-label"
+				]), renderSlot(_ctx.$slots, "suggestions")], 2))]),
+				_: 3
+			}, 8, [
+				"title",
+				"description",
+				"orientation"
+			]);
+		};
+	}
+}), [["__cssModules", { "$style": {
+	chips: "_chips_1mmo4_1",
+	emptyActions: "_emptyActions_1mmo4_6"
+} }]]);
+// src/features/agents/components/AgentItemContextMenu.vue?vue&type=script&setup=true&lang.ts
+init_runtime_core_esm_bundler(), init_reactivity_esm_bundler(), init_shared_esm_bundler();
+var AgentItemContextMenu_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
+	inheritAttrs: false,
+	__name: "AgentItemContextMenu",
+	props: {
+		disabled: { type: Boolean },
+		enabled: {
+			type: Boolean,
+			default: void 0
+		},
+		removeLabel: {},
+		testable: {
+			type: Boolean,
+			default: void 0
+		},
+		testDisabledReason: {},
+		testDisabledIssues: {}
+	},
+	emits: [
+		"remove",
+		"update:enabled",
+		"test"
+	],
+	setup(__props, { emit: __emit }) {
+		const props = __props;
+		const emit = __emit;
+		const i18n = useI18n();
+		const open = ref(false);
+		const items = computed(() => {
+			const actions = [];
+			if (props.testable !== void 0) actions.push({
+				type: "item",
+				id: "test",
+				label: i18n.baseText("agents.builder.contextMenu.testNow"),
+				icon: {
+					type: "icon",
+					value: "flask-conical"
+				},
+				disabled: props.disabled || !props.testable
+			});
+			if (props.enabled !== void 0) actions.push({
+				type: "item",
+				id: "toggle-activation",
+				label: i18n.baseText(props.enabled ? "agents.builder.contextMenu.deactivate" : "agents.builder.contextMenu.activate"),
+				icon: {
+					type: "icon",
+					value: props.enabled ? "timer" : "play"
+				},
+				disabled: props.disabled
+			});
+			actions.push({
+				type: "group",
+				id: "destructive",
+				children: [{
+					type: "item",
+					id: "remove",
+					label: props.removeLabel ?? i18n.baseText("agents.builder.contextMenu.remove"),
+					icon: {
+						type: "icon",
+						value: "trash-2"
+					},
+					variant: "destructive",
+					disabled: props.disabled
+				}]
+			});
+			return actions;
+		});
+		function select(action) {
+			if (props.disabled) return;
+			if (action === "test" && props.testable) emit("test");
+			else if (action === "remove") emit("remove");
+			else if (action === "toggle-activation" && props.enabled !== void 0) emit("update:enabled", !props.enabled);
+		}
+		function preventEditWhileOpen(event) {
+			if (!open.value) return;
+			event.preventDefault();
+			event.stopPropagation();
+		}
+		return (_ctx, _cache) => {
+			return openBlock(), createBlock(unref(ContextMenu_default), {
+				items: items.value,
+				disabled: __props.disabled,
+				onSelect: select,
+				"onUpdate:open": _cache[0] || (_cache[0] = ($event) => open.value = $event)
+			}, {
+				trigger: withCtx(() => [createVNode(unref(Slot), mergeProps(_ctx.$attrs, {
+					class: _ctx.$style.trigger,
+					onClickCapture: preventEditWhileOpen
+				}), {
+					default: withCtx(() => [renderSlot(_ctx.$slots, "default")]),
+					_: 3
+				}, 16, ["class"])]),
+				"item-trailing": withCtx(({ item, ui }) => [item.id === "test" && item.disabled && __props.testDisabledReason ? (openBlock(), createBlock(AgentValidationTooltip_default, {
+					key: 0,
+					disabled: false,
+					fallback: __props.testDisabledReason,
+					action: "preview",
+					placement: "right",
+					issues: __props.testDisabledIssues
+				}, {
+					default: withCtx(() => [createVNode(unref(N8nIcon_default), {
+						icon: "info",
+						class: normalizeClass(ui.class),
+						color: "text-light",
+						"data-test-id": "agent-context-menu-test-disabled-reason"
+					}, null, 8, ["class"])]),
+					_: 2
+				}, 1032, ["fallback", "issues"])) : createCommentVNode("", true)]),
+				_: 3
+			}, 8, ["items", "disabled"]);
+		};
+	}
+}), [["__cssModules", { "$style": { trigger: "_trigger_me8ub_2" } }]]);
+// src/features/agents/components/AgentSkillsSection.vue?vue&type=script&setup=true&lang.ts
+init_runtime_core_esm_bundler(), init_reactivity_esm_bundler(), init_shared_esm_bundler();
+var AgentSkillsSection_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
+	__name: "AgentSkillsSection",
+	props: {
+		skills: {},
+		disabled: {
+			type: Boolean,
+			default: false
+		},
+		showLabel: {
+			type: Boolean,
+			default: true
+		},
+		validationIssues: { default: () => [] },
+		outdatedSkillIds: { default: () => [] },
+		tools: { default: () => [] },
+		rowVariant: { default: "subSection" }
+	},
+	emits: [
+		"open-skill",
+		"add-skill",
+		"remove-skill"
+	],
+	setup(__props, { emit: __emit }) {
+		const props = __props;
+		const emit = __emit;
+		const i18n = useI18n();
+		const { groupIssueMessages } = useAgentCapabilityIssueMessages(() => props.validationIssues);
+		const skillIssueMessages = computed(() => groupIssueMessages("skill", (issue) => issue.capability.id));
+		const outdatedSkillIds = computed(() => new Set(props.outdatedSkillIds));
+		const outdatedWarning = computed(() => [i18n.baseText("agents.builder.skills.outdated.warning")]);
+		const posthogStore = usePostHog();
+		const alreadyAttachedNotes = computed(() => {
+			const notes = /* @__PURE__ */ new Map();
+			if (!posthogStore.isVariantEnabled(WORKFLOWS_IN_SKILLS_EXPERIMENT.name, WORKFLOWS_IN_SKILLS_EXPERIMENT.variant)) return notes;
+			for (const { id, skill } of props.skills) {
+				const attached = findDirectlyAttachedMentions(skill, props.tools);
+				if (attached.length === 0) continue;
+				notes.set(id, i18n.baseText("agents.builder.skills.workflowsAlreadyAttached", {
+					interpolate: { workflows: attached.map(({ name, workflowId }) => name || workflowId).join(", ") },
+					adjustToNumber: attached.length
+				}));
+			}
+			return notes;
+		});
+		return (_ctx, _cache) => {
+			return openBlock(), createBlock(resolveDynamicComponent(props.rowVariant === "chipRow" ? AgentChipRow_default : AgentCapabilitiesSubSection_default), mergeProps(props.rowVariant === "chipRow" ? {
+				label: unref(i18n).baseText("agents.builder.skills.title"),
+				showLabel: props.showLabel
+			} : {
+				title: unref(i18n).baseText("agents.builder.skills.title"),
+				description: unref(i18n).baseText("agents.builder.skills.description")
+			}, {
+				"item-count": __props.skills.length,
+				"add-label": unref(i18n).baseText("agents.builder.skills.add"),
+				"add-button-test-id": "agent-capabilities-add-skill",
+				disabled: props.disabled,
+				onAdd: _cache[0] || (_cache[0] = ($event) => emit("add-skill"))
+			}), {
+				default: withCtx(() => [(openBlock(true), createElementBlock(Fragment, null, renderList(__props.skills, ({ id, skill }) => {
+					return openBlock(), createElementBlock("div", {
+						key: id,
+						class: normalizeClass(_ctx.$style.chipGroup)
+					}, [createVNode(unref(N8nTooltip_default), {
+						disabled: !alreadyAttachedNotes.value.has(id),
+						placement: "bottom",
+						"as-child": ""
+					}, {
+						content: withCtx(() => [createTextVNode(toDisplayString(alreadyAttachedNotes.value.get(id)), 1)]),
+						default: withCtx(() => [createVNode(AgentRemovableChip_default, {
+							icon: "book-open",
+							name: skill.name || id,
+							"action-label": unref(i18n).baseText("agents.builder.skills.detach"),
+							"action-aria-label": unref(i18n).baseText("agents.pillField.remove", { interpolate: { name: skill.name || id } }),
+							invalid: (skillIssueMessages.value.get(id) ?? []).length > 0,
+							"invalid-reasons": skillIssueMessages.value.get(id) ?? [],
+							warning: outdatedSkillIds.value.has(id),
+							"warning-reasons": outdatedSkillIds.value.has(id) ? outdatedWarning.value : [],
+							disabled: props.disabled,
+							class: normalizeClass(_ctx.$style.skillChip),
+							"test-id": "agent-capabilities-skill-row",
+							onOpen: ($event) => emit("open-skill", id),
+							onRemove: ($event) => emit("remove-skill", id)
+						}, null, 8, [
+							"name",
+							"action-label",
+							"action-aria-label",
+							"invalid",
+							"invalid-reasons",
+							"warning",
+							"warning-reasons",
+							"disabled",
+							"class",
+							"onOpen",
+							"onRemove"
+						])]),
+						_: 2
+					}, 1032, ["disabled"])], 2);
+				}), 128))]),
+				_: 1
+			}, 16, [
+				"item-count",
+				"add-label",
+				"disabled"
+			]);
+		};
+	}
+}), [["__cssModules", { "$style": {
+	chipGroup: "_chipGroup_2zv1u_1",
+	skillChip: "_skillChip_2zv1u_9"
+} }]]);
+// src/features/agents/components/AgentSuggestedIcons.vue?vue&type=script&setup=true&lang.ts
+init_runtime_core_esm_bundler(), init_reactivity_esm_bundler(), init_shared_esm_bundler();
+var _hoisted_1$2 = ["data-testid"];
+var _hoisted_2 = ["aria-label"];
+var AgentSuggestedIcons_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
+	__name: "AgentSuggestedIcons",
+	props: {
+		items: {},
+		testId: { default: void 0 }
+	},
+	setup(__props) {
+		const props = __props;
+		return (_ctx, _cache) => {
+			return openBlock(), createElementBlock("ul", {
+				class: normalizeClass(_ctx.$style.list),
+				"data-testid": props.testId
+			}, [(openBlock(true), createElementBlock(Fragment, null, renderList(props.items, (item) => {
+				return openBlock(), createElementBlock("li", {
+					key: item.label,
+					class: normalizeClass(_ctx.$style.item)
+				}, [createVNode(unref(N8nTooltip_default), { placement: "top" }, {
+					content: withCtx(() => [createTextVNode(toDisplayString(item.label), 1)]),
+					default: withCtx(() => [createBaseVNode("span", {
+						class: normalizeClass(_ctx.$style.icon),
+						role: "img",
+						"aria-label": item.label
+					}, [item.nodeType ? (openBlock(), createBlock(NodeIcon_default, {
+						key: 0,
+						"node-type": item.nodeType,
+						size: 16
+					}, null, 8, ["node-type"])) : item.icon ? (openBlock(), createBlock(unref(N8nIcon_default), {
+						key: 1,
+						icon: item.icon,
+						size: 16
+					}, null, 8, ["icon"])) : createCommentVNode("", true)], 10, _hoisted_2)]),
+					_: 2
+				}, 1024)], 2);
+			}), 128))], 10, _hoisted_1$2);
+		};
+	}
+}), [["__cssModules", { "$style": {
+	list: "_list_3jqo3_1",
+	item: "_item_3jqo3_9",
+	icon: "_icon_3jqo3_18"
+} }]]);
+// src/features/agents/components/AgentWebSearchSection.vue?vue&type=script&setup=true&lang.ts
+init_runtime_core_esm_bundler(), init_reactivity_esm_bundler(), init_shared_esm_bundler();
+var _hoisted_1$1 = {
+	key: 0,
+	"data-testid": "agent-web-search-settings"
+};
+var ANTHROPIC_WEB_SEARCH_DEFAULT_MAX_USES = 5;
+var AgentWebSearchSection_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
+	__name: "AgentWebSearchSection",
+	props: {
+		config: {},
+		disabled: {
+			type: Boolean,
+			default: false
+		},
+		projectId: {}
+	},
+	emits: ["update:config"],
+	setup(__props, { emit: __emit }) {
+		const props = __props;
+		const emit = __emit;
+		const i18n = useI18n();
+		const toast = useToast();
+		const credentialsStore = useCredentialsStore();
+		const projectsStore = useProjectsStore();
+		const uiStore = useUIStore();
+		const aiGateway = useAiGateway();
+		onMounted(() => {
+			aiGateway.fetchConfig();
+			if (aiGateway.isEnabled.value) aiGateway.fetchWallet();
+		});
+		const searchContextSizeSegments = computed(function getSearchContextSizeSegments() {
+			return [
+				{
+					label: i18n.baseText("agents.builder.advanced.webSearch.contextSize.low"),
+					value: "low"
+				},
+				{
+					label: i18n.baseText("agents.builder.advanced.webSearch.contextSize.medium"),
+					value: "medium"
+				},
+				{
+					label: i18n.baseText("agents.builder.advanced.webSearch.contextSize.high"),
+					value: "high"
+				}
+			];
+		});
+		const provider = computed(() => parseProvider(props.config?.model));
+		const capabilities = computed(() => resolveModelCapabilities(modelToString(props.config?.model) || provider.value));
+		const hasNativeWebSearch = computed(() => Boolean(capabilities.value.webSearch));
+		const nativeWebSearchLabel = computed(() => isAgentModelProvider(provider.value) ? AGENT_MODEL_PROVIDER_DEFINITIONS[provider.value].displayName : provider.value);
+		const webSearchMenuItems = computed(() => [
+			{
+				id: "off",
+				label: i18n.baseText("agents.builder.advanced.webSearch.method.off"),
+				checked: webSearchMethod.value === "off"
+			},
+			...capabilities.value.webSearch ? [{
+				id: "native",
+				label: nativeWebSearchLabel.value,
+				checked: webSearchMethod.value === "native"
+			}] : [],
+			{
+				id: "brave",
+				label: i18n.baseText("agents.builder.advanced.webSearch.fallbackProvider.brave"),
+				checked: webSearchMethod.value === "brave",
+				divided: true
+			},
+			{
+				id: "searxng",
+				label: i18n.baseText("agents.builder.advanced.webSearch.fallbackProvider.searxng"),
+				checked: webSearchMethod.value === "searxng"
+			}
+		]);
+		const selectedWebSearchLabel = computed(() => webSearchMenuItems.value.find((item) => item.checked)?.label ?? "");
+		const webSearchEnabled = ref(props.config?.config?.webSearch?.enabled === true);
+		const webSearchMethod = ref(webSearchEnabled.value ? getWebSearchMethod(props.config, hasNativeWebSearch.value) : "off");
+		const webSearchArgs = ref(getNativeWebSearchArgs(props.config, capabilities.value.webSearch));
+		const webSearchMaxUses = ref("");
+		const webSearchExternalAccess = ref(true);
+		const webSearchContextSize = ref("medium");
+		const fallbackWebSearchProvider = ref(props.config?.config?.webSearch?.provider === "searxng" ? "searxng" : "brave");
+		const fallbackWebSearchCredential = ref(props.config?.config?.webSearch?.credential ?? "");
+		function syncWebSearchOptions(args) {
+			webSearchMaxUses.value = typeof args.maxUses === "number" ? String(args.maxUses) : String(ANTHROPIC_WEB_SEARCH_DEFAULT_MAX_USES);
+			webSearchExternalAccess.value = typeof args.externalWebAccess === "boolean" ? args.externalWebAccess : true;
+			webSearchContextSize.value = args.searchContextSize === "low" || args.searchContextSize === "medium" || args.searchContextSize === "high" ? args.searchContextSize : "medium";
+		}
+		syncWebSearchOptions(webSearchArgs.value);
+		watch(() => props.config, (cfg) => {
+			if (!cfg) return;
+			webSearchEnabled.value = cfg.config?.webSearch?.enabled === true;
+			webSearchMethod.value = webSearchEnabled.value ? getWebSearchMethod(cfg, hasNativeWebSearch.value) : "off";
+			webSearchArgs.value = getNativeWebSearchArgs(cfg, capabilities.value.webSearch);
+			fallbackWebSearchProvider.value = webSearchMethod.value === "searxng" ? "searxng" : "brave";
+			fallbackWebSearchCredential.value = cfg.config?.webSearch?.credential ?? "";
+			syncWebSearchOptions(webSearchArgs.value);
+		}, { deep: true });
+		const fallbackCredentialType = computed(() => webSearchMethod.value === "searxng" ? "searXngApi" : "braveSearchApi");
+		const balancePill = computed(() => getAiGatewayBalancePill(aiGateway.balance.value, i18n));
+		const managedCredentialOption = computed(() => {
+			if (!aiGateway.isEnabled.value || !aiGateway.canServeCredentialType(fallbackCredentialType.value)) return null;
+			return {
+				value: AI_GATEWAY_MANAGED_TAG,
+				label: i18n.baseText("aiGateway.credentialMode.n8nConnect.title"),
+				...balancePill.value && { pill: balancePill.value }
+			};
+		});
+		const fallbackCredentials = computed(() => credentialsStore.getUsableCredentialByType(fallbackCredentialType.value).map((credential) => ({
+			id: credential.id,
+			name: credential.name,
+			typeDisplayName: credentialsStore.getCredentialTypeByName(credential.type)?.displayName,
+			homeProject: credential.homeProject
+		})));
+		const projectForPermissions = computed(() => {
+			if (projectsStore.currentProject?.id === props.projectId) return projectsStore.currentProject;
+			if (projectsStore.personalProject?.id === props.projectId) return projectsStore.personalProject;
+			return projectsStore.myProjects.find((project) => project.id === props.projectId) ?? null;
+		});
+		const credentialPermissions = computed(() => {
+			const permissions = getResourcePermissions(projectForPermissions.value?.scopes).credential;
+			return {
+				...permissions,
+				create: !!permissions.create
+			};
+		});
+		function buildWebSearchArgs() {
+			const tool = capabilities.value.webSearch;
+			if (!tool || webSearchMethod.value !== "native") return {};
+			if (tool === "anthropic.web_search") {
+				const maxUses = Number(webSearchMaxUses.value);
+				return { ...Number.isFinite(maxUses) && maxUses > 0 && { maxUses } };
+			}
+			if (tool === "openai.web_search") return {
+				externalWebAccess: webSearchExternalAccess.value,
+				searchContextSize: webSearchContextSize.value
+			};
+			return {};
+		}
+		function emitWebSearchConfig() {
+			if (!webSearchEnabled.value) return;
+			const method = webSearchMethod.value === "off" ? "native" : webSearchMethod.value;
+			emit("update:config", withWebSearchConfig(props.config, true, method, capabilities.value.webSearch, buildWebSearchArgs(), fallbackWebSearchCredential.value));
+		}
+		function onWebSearchOptionInput() {
+			emitWebSearchConfig();
+		}
+		function onWebSearchContextSizeChange(value) {
+			webSearchContextSize.value = value;
+			onWebSearchOptionInput();
+		}
+		function onWebSearchMethodChange(value) {
+			webSearchMethod.value = value;
+			webSearchEnabled.value = value !== "off";
+			const method = value === "off" ? "native" : value;
+			const nextFallbackProvider = value === "brave" || value === "searxng" ? value : null;
+			if (nextFallbackProvider && nextFallbackProvider !== fallbackWebSearchProvider.value) fallbackWebSearchCredential.value = "";
+			if (nextFallbackProvider) fallbackWebSearchProvider.value = nextFallbackProvider;
+			emit("update:config", withWebSearchConfig(props.config, webSearchEnabled.value, method, capabilities.value.webSearch, buildWebSearchArgs(), fallbackWebSearchCredential.value));
+		}
+		function onFallbackCredentialChange(value) {
+			fallbackWebSearchCredential.value = value;
+			emit("update:config", withWebSearchConfig(props.config, webSearchEnabled.value, webSearchMethod.value === "off" ? "native" : webSearchMethod.value, capabilities.value.webSearch, buildWebSearchArgs(), value));
+		}
+		function onCreateFallbackCredential() {
+			if (props.disabled || !credentialPermissions.value.create) return;
+			uiStore.openNewCredential(fallbackCredentialType.value, false, false, props.projectId, void 0, void 0, void 0, {
+				hideAskAssistant: true,
+				onCredentialCreated: async (credential) => {
+					try {
+						await (props.projectId ? credentialsStore.fetchUsableCredentials({
+							projectId: props.projectId,
+							forAgent: true
+						}) : credentialsStore.refreshUsableCredentials());
+					} catch (error) {
+						toast.showError(error, i18n.baseText("agents.builder.credentials.refreshError"));
+					}
+					onFallbackCredentialChange(credential.id);
+				}
+			});
+		}
+		return (_ctx, _cache) => {
+			return openBlock(), createElementBlock(Fragment, null, [createVNode(unref(Item_default), {
+				class: normalizeClass(unref(agent_panel_module_default).agentItem),
+				title: unref(i18n).baseText("agents.builder.advanced.webSearch.label"),
+				description: unref(i18n).baseText("agents.builder.advanced.webSearch.hint"),
+				orientation: "auto",
+				"stack-below": "compact",
+				"data-testid": "agent-web-search-content"
+			}, {
+				actions: withCtx(() => [createVNode(unref(DropdownMenu_default), {
+					class: normalizeClass(_ctx.$style.methodMenu),
+					items: webSearchMenuItems.value,
+					disabled: props.disabled,
+					placement: "bottom-end",
+					"data-testid": "agent-web-search-method",
+					onSelect: onWebSearchMethodChange
+				}, {
+					trigger: withCtx(() => [createVNode(unref(N8nButton_default), {
+						variant: "outline",
+						disabled: props.disabled,
+						class: normalizeClass(_ctx.$style.methodTrigger)
+					}, {
+						default: withCtx(() => [createBaseVNode("span", { class: normalizeClass(_ctx.$style.dropdownTriggerLabel) }, toDisplayString(selectedWebSearchLabel.value), 3), createVNode(unref(N8nIcon_default), {
+							icon: "chevron-down",
+							size: "small",
+							color: "text-light"
+						})]),
+						_: 1
+					}, 8, ["disabled", "class"])]),
+					_: 1
+				}, 8, [
+					"class",
+					"items",
+					"disabled"
+				])]),
+				_: 1
+			}, 8, [
+				"class",
+				"title",
+				"description"
+			]), webSearchEnabled.value ? (openBlock(), createElementBlock("div", _hoisted_1$1, [createVNode(unref(ItemGroup_default), { class: normalizeClass(_ctx.$style.subSettings) }, {
+				default: withCtx(() => [
+					webSearchMethod.value === "native" && capabilities.value.webSearch === "anthropic.web_search" ? (openBlock(), createBlock(unref(Item_default), {
+						key: 0,
+						class: normalizeClass(unref(agent_panel_module_default).agentItem),
+						title: unref(i18n).baseText("agents.builder.advanced.webSearch.maxUses.label"),
+						description: unref(i18n).baseText("agents.builder.advanced.webSearch.maxUses.hint")
+					}, {
+						actions: withCtx(() => [createVNode(unref(N8nInputNumber_default), {
+							"model-value": Number(webSearchMaxUses.value),
+							min: 1,
+							precision: 0,
+							controls: false,
+							disabled: props.disabled,
+							class: normalizeClass(unref(agent_panel_module_default).settingControlShort),
+							"data-testid": "agent-web-search-max-uses",
+							"onUpdate:modelValue": _cache[0] || (_cache[0] = (v) => {
+								webSearchMaxUses.value = String(v);
+								onWebSearchOptionInput();
+							})
+						}, null, 8, [
+							"model-value",
+							"disabled",
+							"class"
+						])]),
+						_: 1
+					}, 8, [
+						"class",
+						"title",
+						"description"
+					])) : createCommentVNode("", true),
+					webSearchMethod.value === "native" && capabilities.value.webSearch === "openai.web_search" ? (openBlock(), createBlock(unref(Item_default), {
+						key: 1,
+						class: normalizeClass(unref(agent_panel_module_default).agentItem),
+						title: unref(i18n).baseText("agents.builder.advanced.webSearch.externalAccess.label"),
+						description: unref(i18n).baseText("agents.builder.advanced.webSearch.externalAccess.hint")
+					}, {
+						actions: withCtx(() => [createVNode(unref(N8nSwitch_default), {
+							"model-value": webSearchExternalAccess.value,
+							disabled: props.disabled,
+							class: normalizeClass(_ctx.$style.switchControl),
+							"data-testid": "agent-web-search-external-access",
+							"onUpdate:modelValue": _cache[1] || (_cache[1] = (v) => {
+								webSearchExternalAccess.value = Boolean(v);
+								onWebSearchOptionInput();
+							})
+						}, null, 8, [
+							"model-value",
+							"disabled",
+							"class"
+						])]),
+						_: 1
+					}, 8, [
+						"class",
+						"title",
+						"description"
+					])) : createCommentVNode("", true),
+					webSearchMethod.value === "native" && capabilities.value.webSearch === "openai.web_search" ? (openBlock(), createBlock(unref(Item_default), {
+						key: 2,
+						orientation: "auto",
+						class: normalizeClass(unref(agent_panel_module_default).agentItem),
+						title: unref(i18n).baseText("agents.builder.advanced.webSearch.contextSize.label"),
+						description: unref(i18n).baseText("agents.builder.advanced.webSearch.contextSize.hint")
+					}, {
+						actions: withCtx(() => [createVNode(unref(N8nSegmentControl_default), {
+							"model-value": webSearchContextSize.value,
+							options: searchContextSizeSegments.value,
+							size: "default",
+							disabled: props.disabled,
+							"data-testid": "agent-web-search-context-size",
+							"onUpdate:modelValue": onWebSearchContextSizeChange
+						}, null, 8, [
+							"model-value",
+							"options",
+							"disabled"
+						])]),
+						_: 1
+					}, 8, [
+						"class",
+						"title",
+						"description"
+					])) : createCommentVNode("", true),
+					webSearchMethod.value !== "native" ? (openBlock(), createBlock(unref(Item_default), {
+						key: 3,
+						orientation: "auto",
+						class: normalizeClass([_ctx.$style.wideRow, unref(agent_panel_module_default).agentItem]),
+						title: unref(i18n).baseText("agents.builder.advanced.webSearch.credential.label"),
+						description: unref(i18n).baseText("agents.builder.advanced.webSearch.credential.hint")
+					}, {
+						actions: withCtx(() => [createBaseVNode("div", { class: normalizeClass(_ctx.$style.wideControl) }, [createVNode(AgentCredentialSelect_default, {
+							"model-value": fallbackWebSearchCredential.value,
+							credentials: fallbackCredentials.value,
+							"managed-option": managedCredentialOption.value,
+							placeholder: unref(i18n).baseText("agents.builder.advanced.webSearch.credential.placeholder"),
+							"credential-permissions": credentialPermissions.value,
+							disabled: props.disabled,
+							"data-test-id": "agent-web-search-fallback-credential",
+							"onUpdate:modelValue": onFallbackCredentialChange,
+							onCreate: onCreateFallbackCredential
+						}, null, 8, [
+							"model-value",
+							"credentials",
+							"managed-option",
+							"placeholder",
+							"credential-permissions",
+							"disabled"
+						])], 2)]),
+						_: 1
+					}, 8, [
+						"class",
+						"title",
+						"description"
+					])) : createCommentVNode("", true)
+				]),
+				_: 1
+			}, 8, ["class"])])) : createCommentVNode("", true)], 64);
+		};
+	}
+}), [["__cssModules", { "$style": {
+	subSettings: "_subSettings_94euq_1",
+	wideRow: "_wideRow_94euq_7",
+	wideControl: "_wideControl_94euq_11",
+	methodMenu: "_methodMenu_94euq_26",
+	methodTrigger: "_methodTrigger_94euq_31",
+	dropdownTriggerLabel: "_dropdownTriggerLabel_94euq_36",
+	switchControl: "_switchControl_94euq_42"
+} }]]);
+// src/features/agents/components/AgentCapabilitiesSection.vue?vue&type=script&setup=true&lang.ts
+init_runtime_core_esm_bundler(), init_reactivity_esm_bundler(), init_shared_esm_bundler();
+var _hoisted_1 = ["title"];
+var AgentCapabilitiesSection_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
+	__name: "AgentCapabilitiesSection",
+	props: {
+		config: {},
+		tools: {},
+		customTools: {},
+		skills: {},
+		outdatedSkillIds: { default: () => [] },
+		supportsActivation: {
+			type: Boolean,
+			default: false
+		},
+		disabled: {
+			type: Boolean,
+			default: false
+		},
+		projectId: {},
+		agentId: {},
+		isPublished: { type: Boolean },
+		taskRefs: { default: () => [] },
+		reloadKey: {},
+		agentUnsaved: { type: Boolean },
+		validationIssues: { default: () => [] },
+		sections: { default: () => [
+			"tools",
+			"subAgents",
+			"skills",
+			"tasks"
+		] },
+		showSkillWorkflows: {
+			type: Boolean,
+			default: true
+		},
+		rowVariant: { default: "subSection" }
+	},
+	emits: [
+		"open-tool",
+		"open-skill",
+		"add-tool",
+		"add-skill",
+		"remove-tool",
+		"remove-skill",
+		"toggle-task",
+		"tasks-changed",
+		"update:config"
+	],
+	setup(__props, { emit: __emit }) {
+		const props = __props;
+		const CapabilityItems = (_, { slots }) => slots.default?.();
+		const rowComponent = computed(() => props.rowVariant === "chipRow" ? AgentChipRow_default : AgentCapabilitiesSubSection_default);
+		function rowHeading(title, description) {
+			return props.rowVariant === "chipRow" ? { label: title } : {
+				title,
+				description
+			};
+		}
+		const visibleSections = computed(() => new Set(props.sections));
+		function showSection(section) {
+			return visibleSections.value.has(section);
+		}
+		const emit = __emit;
+		const i18n = useI18n();
+		const toast = useToast();
+		const rootStore = useRootStore();
+		const nodeTypesStore = useNodeTypesStore();
+		const uiStore = useUIStore();
+		const posthogStore = usePostHog();
+		const { createAgent } = useCreateAgent();
+		const openToolGroup = ref(null);
+		const projectIdRef = computed(() => props.projectId);
+		const { canCreate: canCreateAgent } = useAgentPermissions(projectIdRef);
+		const { list: projectAgents, ensureLoaded: ensureProjectAgentsLoaded, refresh: refreshProjectAgents } = useProjectAgentsList(projectIdRef);
+		const mcpServers = computed(() => props.config?.mcpServers ?? []);
+		const selectedSubAgentRefs = computed(() => props.config?.subAgents?.agents ?? []);
+		const selectedSubAgentIds = computed(() => selectedSubAgentRefs.value.map(({ agentId }) => agentId));
+		const selectedSubAgentIdSet = computed(() => new Set(selectedSubAgentIds.value));
+		const availableSubAgents = computed(() => (projectAgents.value ?? []).filter((agent) => agent.id !== props.agentId));
+		const archivedSubAgents = ref([]);
+		const selectedSubAgents = computed(() => selectedSubAgentRefs.value.map(({ agentId, useWhen, enabled }) => {
+			const agent = projectAgents.value?.find((candidate) => candidate.id === agentId) ?? archivedSubAgents.value.find((candidate) => candidate.id === agentId);
+			const validationReasons = enabled === false ? [] : subAgentIssueMessages.value.get(agentId) ?? [];
+			const reasons = validationReasons.length > 0 || agent || projectAgents.value === null || enabled === false ? validationReasons : [i18n.baseText("agents.builder.validation.issue.subAgent.missingReference")];
+			return {
+				id: agentId,
+				enabled: enabled !== false,
+				name: agent?.name ?? i18n.baseText("agents.builder.subAgents.unavailable"),
+				isArchived: agent?.isArchived === true,
+				useWhen: useWhen ?? "",
+				invalid: reasons.length > 0,
+				invalidReasons: reasons
+			};
+		}));
+		const { groupIssueMessages } = useAgentCapabilityIssueMessages(() => props.validationIssues);
+		const toolIssueMessages = computed(() => groupIssueMessages("tool", (issue) => issue.capability.index, (issue) => !isWarningIssue(issue)));
+		const toolWarningMessages = computed(() => groupIssueMessages("tool", (issue) => issue.capability.index, isWarningIssue));
+		const skillWorkflowIssueMessages = computed(() => groupIssueMessages("tool", skillWorkflowIdOfIssue, (issue) => !isWarningIssue(issue)));
+		const skillWorkflowWarningMessages = computed(() => groupIssueMessages("tool", skillWorkflowIdOfIssue, isWarningIssue));
+		const mcpServerIssueMessages = computed(() => groupIssueMessages("mcpServer", (issue) => issue.capability.id));
+		const subAgentIssueMessages = computed(() => groupIssueMessages("subAgent", (issue) => issue.capability.id));
+		/**
+		* The restricted capabilities, from the validation issues: the backend reports what its own
+		* publish gate would refuse, so the reported lock and the blocked Publish agree. Tools key on
+		* their position, MCP servers on their name. While an edit is unsaved the builder drops the
+		* stale result, so a lock can disappear until the next validation.
+		*/
+		const restrictedIssues = computed(() => {
+			const tools = /* @__PURE__ */ new Map();
+			const mcpServers = /* @__PURE__ */ new Map();
+			for (const issue of props.validationIssues) {
+				if (!isRestrictedIssue(issue)) continue;
+				const { kind, index, id } = issue.capability;
+				if (kind === "tool" && index !== void 0) tools.set(index, issue);
+				if (kind === "mcpServer" && id !== void 0) mcpServers.set(id, issue);
+			}
+			return {
+				tools,
+				mcpServers
+			};
+		});
+		function toolRestriction(entry, nodeType = toolNodeType(entry)) {
+			const issue = entry.kind === "mcpServer" ? restrictedIssues.value.mcpServers.get(entry.server.name) : restrictedIssues.value.tools.get(entry.index);
+			if (!issue) return null;
+			if (isRestrictedByInlineTool(issue)) return {
+				typeLabel: toolTypeLabel(entry, nodeType),
+				message: i18n.baseText("agents.builder.validation.issue.restrictedByInlineTool")
+			};
+			const deniedType = issue.restriction?.nodeType;
+			const denied = deniedType ? nodeTypesStore.getNodeType(deniedType) : null;
+			return {
+				scope: issue.restriction?.scope,
+				typeLabel: denied?.displayName.replace(/ Tool$/, "") ?? deniedType ?? toolTypeLabel(entry, nodeType)
+			};
+		}
+		let subAgentNamesRequest = 0;
+		async function ensureSubAgentNamesLoaded() {
+			const request = ++subAgentNamesRequest;
+			const agents = await ensureProjectAgentsLoaded();
+			const known = knownArchivedSubAgents();
+			const knownIds = new Set([...agents, ...known].map((agent) => agent.id));
+			const isResolved = selectedSubAgentIds.value.every((agentId) => knownIds.has(agentId));
+			let archived = known;
+			if (!isResolved) archived = await fetchArchivedSubAgents(await refreshProjectAgents());
+			if (request === subAgentNamesRequest) archivedSubAgents.value = archived;
+		}
+		function knownArchivedSubAgents() {
+			return archivedSubAgents.value.filter((agent) => agent.projectId === props.projectId && selectedSubAgentIdSet.value.has(agent.id));
+		}
+		async function fetchArchivedSubAgents(listedAgents) {
+			const listedIds = new Set(listedAgents.map((agent) => agent.id));
+			const ids = selectedSubAgentIds.value.filter((agentId) => !listedIds.has(agentId));
+			if (ids.length === 0) return [];
+			const { data } = await listAgentsPage(rootStore.restApiContext, props.projectId, { filter: {
+				ids,
+				includeArchived: true
+			} });
+			return data.filter((agent) => agent.isArchived);
+		}
+		onMounted(() => {
+			if (showSection("subAgents")) ensureSubAgentNamesLoaded().catch(() => {});
+		});
+		watch([() => props.projectId, selectedSubAgentIds], () => {
+			if (showSection("subAgents")) ensureSubAgentNamesLoaded().catch(() => {});
+		});
+		function toToolOpenTarget(tool) {
+			if (tool.type === "custom") return {
+				kind: "tool",
+				toolType: "custom",
+				id: tool.id
+			};
+			if (tool.type === "workflow") return {
+				kind: "tool",
+				toolType: "workflow",
+				id: tool.workflow
+			};
+			return {
+				kind: "tool",
+				toolType: "node",
+				id: tool.name
+			};
+		}
+		const capabilityTools = computed(() => [...props.tools.map((tool, index) => ({
+			kind: "tool",
+			index,
+			tool,
+			openTarget: toToolOpenTarget(tool)
+		})), ...mcpServers.value.map((server, index) => ({
+			kind: "mcpServer",
+			index: props.tools.length + index,
+			server,
+			openTarget: {
+				kind: "mcpServer",
+				serverName: server.name
+			}
+		}))]);
+		function toolLabel(entry) {
+			if (entry.kind === "mcpServer") return formatToolNameForDisplay(entry.server.name);
+			const { tool, index } = entry;
+			if (tool.type === "custom") return formatToolNameForDisplay((tool.id ? props.customTools?.[tool.id]?.descriptor.name : void 0) ?? tool.id ?? `${tool.type}-${index + 1}`);
+			if (tool.type === "workflow") return formatToolNameForDisplay(tool.name ?? tool.workflow ?? `${tool.type}-${index + 1}`);
+			return formatToolNameForDisplay(tool.name ?? `${tool.type}-${index + 1}`);
+		}
+		function toolIcon(entry) {
+			if (entry.kind === "mcpServer") return "mcp";
+			const { tool } = entry;
+			if (tool.type === "workflow") return "workflow";
+			if (tool.type === "custom") return "code";
+			return "globe";
+		}
+		function toolNodeType(entry) {
+			if (entry.kind === "mcpServer") {
+				const preferredTypeName = entry.server.metadata?.nodeTypeName ?? "@n8n/n8n-nodes-langchain.mcpClientTool";
+				return nodeTypesStore.getNodeType(preferredTypeName) ?? nodeTypesStore.getNodeType("@n8n/n8n-nodes-langchain.mcpClientTool") ?? null;
+			}
+			const { tool } = entry;
+			const node = toolRefToNode(tool);
+			if (!node) return null;
+			return nodeTypesStore.getNodeType(node.type, node.typeVersion) ?? null;
+		}
+		function toolTypeLabel(entry, nodeType = toolNodeType(entry)) {
+			if (entry.kind === "mcpServer") return nodeType?.displayName ?? toolLabel(entry);
+			const { tool } = entry;
+			if (tool.type === "node") return nodeType?.displayName.replace(/ Tool$/, "") ?? toolLabel(entry);
+			if (tool.type === "workflow") return i18n.baseText("agents.builder.tools.type.workflow");
+			if (tool.type === "custom") return i18n.baseText("agents.builder.tools.type.custom");
+			return toolLabel(entry);
+		}
+		function toolEntryReasons(entry) {
+			if (entry.kind === "mcpServer") return mcpServerIssueMessages.value.get(entry.server.name) ?? [];
+			if (entry.tool.enabled === false) return [];
+			return toolIssueMessages.value.get(entry.index) ?? [];
+		}
+		function buildCapabilityToolRows(entries) {
+			return buildToolRows(entries.map((entry) => {
+				const nodeType = toolNodeType(entry);
+				const reasons = toolEntryReasons(entry);
+				const warningReasons = entry.kind === "tool" && entry.tool.enabled !== false ? toolWarningMessages.value.get(entry.index) ?? [] : [];
+				return {
+					index: entry.index,
+					enabled: entry.kind === "mcpServer" || entry.tool.enabled !== false,
+					label: toolLabel(entry),
+					typeLabel: toolTypeLabel(entry, nodeType),
+					nodeType,
+					fallbackIcon: toolIcon(entry),
+					toolType: entry.kind === "tool" ? entry.tool.type : "mcpServer",
+					openTarget: entry.openTarget,
+					invalid: reasons.length > 0,
+					invalidReasons: reasons,
+					warning: warningReasons.length > 0,
+					warningReasons,
+					restriction: toolRestriction(entry, nodeType)
+				};
+			}));
+		}
+		const toolRows = computed(() => buildCapabilityToolRows(capabilityTools.value.filter((entry) => entry.kind === "mcpServer" || entry.tool.type !== "workflow")));
+		/**
+		* Hints of the most used tool groups.
+		*/
+		const SUGGESTED_TOOL_NODE_TYPES = [
+			"n8n-nodes-base.gmail",
+			"n8n-nodes-base.googleSheets",
+			"n8n-nodes-base.notion",
+			"n8n-nodes-base.googleCalendar"
+		];
+		const suggestedTools = computed(() => SUGGESTED_TOOL_NODE_TYPES.flatMap((name) => {
+			const nodeType = nodeTypesStore.getNodeType(name);
+			return nodeType ? [{
+				label: nodeType.displayName,
+				nodeType
+			}] : [];
+		}));
+		const workflowRows = computed(() => buildCapabilityToolRows(capabilityTools.value.filter((entry) => entry.kind === "tool" && entry.tool.type === "workflow")).filter((row) => !row.isGrouped));
+		const skillWorkflowsEnabled = computed(() => props.showSkillWorkflows && posthogStore.isVariantEnabled(WORKFLOWS_IN_SKILLS_EXPERIMENT.name, WORKFLOWS_IN_SKILLS_EXPERIMENT.variant));
+		const { workflowName } = useSkillWorkflowNames(() => skillWorkflowsEnabled.value ? findSkillWorkflows(props.skills, props.tools).map(({ workflowId }) => workflowId) : []);
+		const skillWorkflows = computed(() => skillWorkflowsEnabled.value ? findSkillWorkflows(props.skills, props.tools, workflowName) : []);
+		const skillWorkflowRows = computed(() => skillWorkflows.value.map((workflow) => {
+			const invalidReasons = skillWorkflowIssueMessages.value.get(workflow.workflowId) ?? [];
+			const warningReasons = skillWorkflowWarningMessages.value.get(workflow.workflowId) ?? [];
+			return {
+				...workflow,
+				label: workflowName(workflow.workflowId) ?? (workflow.name || workflow.workflowId),
+				invalidReasons,
+				warningReasons
+			};
+		}));
+		const workflowRowCount = computed(() => workflowRows.value.length + skillWorkflowRows.value.length);
+		const capabilityRowItemCounts = computed(() => ({
+			tools: toolRows.value.length,
+			workflows: workflowRowCount.value,
+			skills: props.skills.length,
+			subAgents: selectedSubAgents.value.length
+		}));
+		const orderedCapabilityRows = computed(() => {
+			const rows = props.sections.flatMap((section) => {
+				if (section === "tasks") return [];
+				if (section === "tools") return ["tools", "workflows"];
+				return [section];
+			});
+			return [...rows.filter((row) => capabilityRowItemCounts.value[row] > 0), ...rows.filter((row) => capabilityRowItemCounts.value[row] === 0)];
+		});
+		function toTargetKey(target) {
+			if (target.kind === "mcpServer") return `mcpServer:${encodeURIComponent(target.serverName)}`;
+			return `tool:${target.toolType}:${encodeURIComponent(target.id)}`;
+		}
+		function fromTargetKey(key) {
+			const [scope, toolType, ...rest] = key.split(":");
+			if (scope === "mcpServer") {
+				const encodedServerName = toolType;
+				if (!encodedServerName) return null;
+				return {
+					kind: "mcpServer",
+					serverName: decodeURIComponent(encodedServerName)
+				};
+			}
+			if (scope !== "tool") return null;
+			if (toolType !== "node" && toolType !== "workflow" && toolType !== "custom") return null;
+			const encodedId = rest.join(":");
+			if (!encodedId) return null;
+			return {
+				kind: "tool",
+				toolType,
+				id: decodeURIComponent(encodedId)
+			};
+		}
+		function toolMenuItems(tool) {
+			if (!tool.isGrouped) return [];
+			return tool.tools.map((item) => ({
+				id: toTargetKey(item.openTarget),
+				label: item.label,
+				data: {
+					index: item.index,
+					enabled: item.enabled,
+					nodeType: item.nodeType,
+					openTarget: item.openTarget,
+					invalid: item.invalid,
+					invalidReasons: item.invalidReasons,
+					restriction: item.restriction
+				}
+			}));
+		}
+		function onToolMenuSelect(key) {
+			openToolGroup.value = null;
+			if (props.disabled) return;
+			const target = fromTargetKey(key);
+			if (!target) return;
+			emit("open-tool", target);
+		}
+		function removeTool(index) {
+			if (props.disabled) return;
+			openToolGroup.value = null;
+			emit("remove-tool", index);
+		}
+		function toggleTool(index, enabled) {
+			if (props.disabled || !props.supportsActivation || !props.tools[index]) return;
+			openToolGroup.value = null;
+			emit("update:config", { tools: props.tools.map((ref, i) => i === index ? {
+				...ref,
+				enabled
+			} : ref) });
+		}
+		function toggleSubAgent(agentId, enabled) {
+			if (props.disabled || !props.supportsActivation) return;
+			emitSubAgentRefs(selectedSubAgentRefs.value.map((ref) => ref.agentId === agentId ? {
+				...ref,
+				enabled
+			} : ref));
+		}
+		function removeToolGroup(group) {
+			if (props.disabled) return;
+			openToolGroup.value = null;
+			const indices = new Set(group.tools.map(({ index }) => index));
+			emit("update:config", { tools: props.tools.filter((_, index) => !indices.has(index)) });
+		}
+		function removeSubAgent(agentId) {
+			if (props.disabled) return;
+			emitSubAgentRefs(selectedSubAgentRefs.value.filter((ref) => ref.agentId !== agentId));
+		}
+		function emitSubAgentRefs(agents) {
+			emit("update:config", { subAgents: {
+				...props.config?.subAgents ?? {},
+				agents
+			} });
+		}
+		function toSubAgentRef(agentId, useWhen) {
+			const current = selectedSubAgentRefs.value.find((ref) => ref.agentId === agentId);
+			return {
+				agentId,
+				...useWhen ? { useWhen } : {},
+				...current?.enabled !== void 0 ? { enabled: current.enabled } : {}
+			};
+		}
+		async function openSubAgentsModal() {
+			try {
+				await ensureProjectAgentsLoaded();
+			} catch (error) {
+				toast.showError(error, i18n.baseText("agents.builder.subAgents.loadError"));
+				return;
+			}
+			uiStore.openModalWithData({
+				name: AGENT_SUB_AGENTS_MODAL_KEY,
+				data: {
+					agents: availableSubAgents.value.map(({ id, name, personalisation }) => {
+						const selectedRef = selectedSubAgentRefs.value.find((ref) => ref.agentId === id);
+						return {
+							id,
+							name,
+							personalisation: personalisation ?? void 0,
+							added: Boolean(selectedRef),
+							useWhen: selectedRef?.useWhen,
+							invalidReasons: subAgentIssueMessages.value.get(id) ?? [],
+							agentHref: `/projects/${encodeURIComponent(props.projectId)}/agents/${encodeURIComponent(id)}`
+						};
+					}),
+					onCreateAgent: canCreateAgent.value ? () => createAgent("button", props.projectId) : void 0,
+					onConfirm: ({ agentId, useWhen }) => {
+						const nextRef = toSubAgentRef(agentId, useWhen);
+						if (selectedSubAgentIdSet.value.has(agentId)) {
+							emitSubAgentRefs(selectedSubAgentRefs.value.map((ref) => ref.agentId === agentId ? nextRef : ref));
+							return;
+						}
+						emitSubAgentRefs([...selectedSubAgentRefs.value, nextRef]);
+					},
+					onRemove: removeSubAgent
+				}
+			});
+		}
+		function openExistingSubAgentModal(subAgent) {
+			uiStore.openModalWithData({
+				name: AGENT_SUB_AGENTS_MODAL_KEY,
+				data: {
+					selectedAgent: {
+						id: subAgent.id,
+						name: subAgent.name
+					},
+					agentHref: `/projects/${encodeURIComponent(props.projectId)}/agents/${encodeURIComponent(subAgent.id)}`,
+					useWhen: subAgent.useWhen,
+					invalidReasons: subAgent.invalidReasons,
+					onConfirm: ({ agentId, useWhen }) => {
+						emitSubAgentRefs(selectedSubAgentRefs.value.map((ref) => ref.agentId === agentId ? toSubAgentRef(agentId, useWhen) : ref));
+					},
+					onRemove: removeSubAgent
+				}
+			});
+		}
+		return (_ctx, _cache) => {
+			return openBlock(), createBlock(resolveDynamicComponent(props.rowVariant === "chipRow" ? "div" : CapabilityItems), normalizeProps(guardReactiveProps(props.rowVariant === "chipRow" ? {
+				class: _ctx.$style.section,
+				"data-testid": "agent-capabilities-section"
+			} : {})), {
+				default: withCtx(() => [
+					(openBlock(true), createElementBlock(Fragment, null, renderList(orderedCapabilityRows.value, (section) => {
+						return openBlock(), createElementBlock(Fragment, { key: section }, [section === "tools" ? (openBlock(), createBlock(resolveDynamicComponent(rowComponent.value), mergeProps({
+							key: 0,
+							ref_for: true
+						}, rowHeading(unref(i18n).baseText("agents.builder.tools.title"), unref(i18n).baseText("agents.builder.capabilities.tools.description")), {
+							"item-count": toolRows.value.length,
+							"add-label": unref(i18n).baseText("agents.builder.tools.add"),
+							"add-button-test-id": "agent-capabilities-add-tool",
+							disabled: props.disabled,
+							onAdd: _cache[0] || (_cache[0] = ($event) => emit("add-tool", "tools"))
+						}), createSlots({
+							default: withCtx(() => [(openBlock(true), createElementBlock(Fragment, null, renderList(toolRows.value, (tool) => {
+								return openBlock(), createElementBlock("div", {
+									key: `tool-${tool.index}`,
+									class: normalizeClass(_ctx.$style.chipGroup)
+								}, [tool.isGrouped ? (openBlock(), createBlock(unref(DropdownMenu_default), {
+									key: 0,
+									"model-value": openToolGroup.value === tool.index,
+									items: toolMenuItems(tool),
+									disabled: props.disabled,
+									placement: "bottom-start",
+									"data-testid": "agent-capabilities-tool-group",
+									"onUpdate:modelValue": ($event) => openToolGroup.value = $event ? tool.index : null
+								}, {
+									trigger: withCtx(() => [createVNode(AgentItemContextMenu_default, {
+										disabled: props.disabled,
+										onRemove: ($event) => removeToolGroup(tool)
+									}, {
+										default: withCtx(() => [createVNode(AgentChipButton_default, {
+											invalid: tool.invalid,
+											deactivated: !tool.enabled,
+											"invalid-reasons": tool.invalidReasons,
+											warning: tool.warning,
+											"warning-reasons": tool.warningReasons,
+											restriction: tool.restriction,
+											disabled: props.disabled,
+											class: normalizeClass(_ctx.$style.capabilityChip),
+											"data-testid": "agent-capabilities-tool-row"
+										}, {
+											icon: withCtx(() => [createVNode(NodeIcon_default, {
+												"node-type": tool.nodeType,
+												size: 16
+											}, null, 8, ["node-type"])]),
+											default: withCtx(() => [createBaseVNode("span", { class: normalizeClass(_ctx.$style.groupChipLabel) }, [createTextVNode(toDisplayString(tool.label) + " ", 1), createVNode(unref(N8nIcon_default), {
+												icon: "chevron-down",
+												size: 12,
+												color: "text-light"
+											})], 2)]),
+											_: 2
+										}, 1032, [
+											"invalid",
+											"deactivated",
+											"invalid-reasons",
+											"warning",
+											"warning-reasons",
+											"restriction",
+											"disabled",
+											"class"
+										])]),
+										_: 2
+									}, 1032, ["disabled", "onRemove"])]),
+									item: withCtx(({ item }) => [item.data ? (openBlock(), createBlock(AgentItemContextMenu_default, {
+										key: 0,
+										disabled: props.disabled,
+										enabled: props.supportsActivation ? item.data.enabled : void 0,
+										"onUpdate:enabled": ($event) => toggleTool(item.data.index, $event),
+										onRemove: ($event) => removeTool(item.data.index)
+									}, {
+										default: withCtx(() => [createBaseVNode("div", null, [createVNode(unref(DropdownMenuItem_default), mergeProps({ ref_for: true }, item, {
+											class: { [_ctx.$style.deactivatedTool]: !item.data.enabled },
+											onSelect: onToolMenuSelect
+										}), {
+											"item-leading": withCtx(({ ui }) => [item.data?.nodeType ? (openBlock(), createBlock(NodeIcon_default, {
+												key: 0,
+												"node-type": item.data.nodeType,
+												size: 16,
+												class: normalizeClass(ui.class)
+											}, null, 8, ["node-type", "class"])) : createCommentVNode("", true)]),
+											"item-trailing": withCtx(() => [!item.data.enabled ? (openBlock(), createBlock(unref(N8nTag_default), {
+												key: 0,
+												text: unref(i18n).baseText("agents.builder.capabilities.deactivated"),
+												clickable: false
+											}, null, 8, ["text"])) : item.data?.restriction ? (openBlock(), createBlock(unref(N8nTooltip_default), {
+												key: 1,
+												placement: "left"
+											}, {
+												content: withCtx(() => [createTextVNode(toDisplayString(unref(chipRestrictionText)(item.data.restriction)), 1)]),
+												default: withCtx(() => [createVNode(unref(N8nIcon_default), {
+													icon: "lock",
+													size: "xsmall",
+													"data-test-id": "node-restricted-icon"
+												})]),
+												_: 2
+											}, 1024)) : item.data?.invalid ? (openBlock(), createBlock(unref(N8nTooltip_default), {
+												key: 2,
+												disabled: (item.data.invalidReasons ?? []).length === 0,
+												placement: "top"
+											}, {
+												content: withCtx(() => [(openBlock(true), createElementBlock(Fragment, null, renderList(item.data.invalidReasons, (reason) => {
+													return openBlock(), createElementBlock("div", { key: reason }, toDisplayString(reason), 1);
+												}), 128))]),
+												default: withCtx(() => [createVNode(unref(N8nIcon_default), {
+													icon: "triangle-alert",
+													size: 14,
+													"data-testid": "agent-capabilities-tool-menu-invalid-icon"
+												})]),
+												_: 2
+											}, 1032, ["disabled"])) : createCommentVNode("", true)]),
+											_: 2
+										}, 1040, ["class"])])]),
+										_: 2
+									}, 1032, [
+										"disabled",
+										"enabled",
+										"onUpdate:enabled",
+										"onRemove"
+									])) : createCommentVNode("", true)]),
+									_: 2
+								}, 1032, [
+									"model-value",
+									"items",
+									"disabled",
+									"onUpdate:modelValue"
+								])) : (openBlock(), createBlock(AgentItemContextMenu_default, {
+									key: 1,
+									disabled: props.disabled,
+									enabled: props.supportsActivation && tool.tool.openTarget.kind === "tool" ? tool.enabled : void 0,
+									"onUpdate:enabled": ($event) => toggleTool(tool.index, $event),
+									onRemove: ($event) => removeTool(tool.index)
+								}, {
+									default: withCtx(() => [tool.nodeType ? (openBlock(), createBlock(AgentChipButton_default, {
+										key: 0,
+										deactivated: !tool.enabled,
+										invalid: tool.invalid,
+										"invalid-reasons": tool.invalidReasons,
+										warning: tool.warning,
+										"warning-reasons": tool.warningReasons,
+										restriction: tool.restriction,
+										disabled: props.disabled,
+										class: normalizeClass(_ctx.$style.capabilityChip),
+										"data-testid": "agent-capabilities-tool-row",
+										onClick: ($event) => emit("open-tool", tool.tool.openTarget)
+									}, {
+										icon: withCtx(() => [createVNode(NodeIcon_default, {
+											"node-type": tool.nodeType,
+											size: 16
+										}, null, 8, ["node-type"])]),
+										default: withCtx(() => [createTextVNode(" " + toDisplayString(tool.label), 1)]),
+										_: 2
+									}, 1032, [
+										"deactivated",
+										"invalid",
+										"invalid-reasons",
+										"warning",
+										"warning-reasons",
+										"restriction",
+										"disabled",
+										"class",
+										"onClick"
+									])) : (openBlock(), createBlock(AgentChipButton_default, {
+										key: 1,
+										icon: tool.fallbackIcon,
+										deactivated: !tool.enabled,
+										invalid: tool.invalid,
+										"invalid-reasons": tool.invalidReasons,
+										warning: tool.warning,
+										"warning-reasons": tool.warningReasons,
+										restriction: tool.restriction,
+										disabled: props.disabled,
+										class: normalizeClass(_ctx.$style.capabilityChip),
+										"data-testid": "agent-capabilities-tool-row",
+										onClick: ($event) => emit("open-tool", tool.tool.openTarget)
+									}, {
+										default: withCtx(() => [createTextVNode(toDisplayString(tool.label), 1)]),
+										_: 2
+									}, 1032, [
+										"icon",
+										"deactivated",
+										"invalid",
+										"invalid-reasons",
+										"warning",
+										"warning-reasons",
+										"restriction",
+										"disabled",
+										"class",
+										"onClick"
+									]))]),
+									_: 2
+								}, 1032, [
+									"disabled",
+									"enabled",
+									"onUpdate:enabled",
+									"onRemove"
+								]))], 2);
+							}), 128))]),
+							_: 2
+						}, [toolRows.value.length === 0 && suggestedTools.value.length > 0 ? {
+							name: "suggestions",
+							fn: withCtx(() => [createBaseVNode("span", {
+								class: normalizeClass(_ctx.$style.suggestionsDivider),
+								"aria-hidden": "true"
+							}, null, 2), createVNode(AgentSuggestedIcons_default, {
+								items: suggestedTools.value,
+								"test-id": "agent-capabilities-suggested-tools"
+							}, null, 8, ["items"])]),
+							key: "0"
+						} : void 0]), 1040, [
+							"item-count",
+							"add-label",
+							"disabled"
+						])) : section === "workflows" ? (openBlock(), createBlock(resolveDynamicComponent(rowComponent.value), mergeProps({
+							key: 1,
+							ref_for: true
+						}, rowHeading(unref(i18n).baseText("generic.workflows"), unref(i18n).baseText("agents.builder.capabilities.workflows.description")), {
+							"item-count": workflowRowCount.value,
+							"add-label": unref(i18n).baseText("workflows.add"),
+							"add-button-test-id": "agent-capabilities-add-workflow",
+							disabled: props.disabled,
+							onAdd: _cache[1] || (_cache[1] = ($event) => emit("add-tool", "workflows"))
+						}), {
+							default: withCtx(() => [(openBlock(true), createElementBlock(Fragment, null, renderList(workflowRows.value, (workflow) => {
+								return openBlock(), createElementBlock("div", {
+									key: `workflow-${workflow.index}`,
+									class: normalizeClass(_ctx.$style.chipGroup)
+								}, [createVNode(AgentItemContextMenu_default, {
+									disabled: props.disabled,
+									enabled: props.supportsActivation ? workflow.enabled : void 0,
+									"onUpdate:enabled": ($event) => toggleTool(workflow.index, $event),
+									onRemove: ($event) => removeTool(workflow.index)
+								}, {
+									default: withCtx(() => [createVNode(AgentChipButton_default, {
+										icon: workflow.fallbackIcon,
+										deactivated: !workflow.enabled,
+										invalid: workflow.invalid,
+										"invalid-reasons": workflow.invalidReasons,
+										warning: workflow.warning,
+										"warning-reasons": workflow.warningReasons,
+										disabled: props.disabled,
+										class: normalizeClass(_ctx.$style.capabilityChip),
+										"data-testid": "agent-capabilities-workflow-row",
+										onClick: ($event) => emit("open-tool", workflow.tool.openTarget)
+									}, {
+										default: withCtx(() => [createTextVNode(toDisplayString(workflow.label), 1)]),
+										_: 2
+									}, 1032, [
+										"icon",
+										"deactivated",
+										"invalid",
+										"invalid-reasons",
+										"warning",
+										"warning-reasons",
+										"disabled",
+										"class",
+										"onClick"
+									])]),
+									_: 2
+								}, 1032, [
+									"disabled",
+									"enabled",
+									"onUpdate:enabled",
+									"onRemove"
+								])], 2);
+							}), 128)), (openBlock(true), createElementBlock(Fragment, null, renderList(skillWorkflowRows.value, (workflow) => {
+								return openBlock(), createElementBlock("div", {
+									key: `skill-workflow-${workflow.workflowId}`,
+									class: normalizeClass([_ctx.$style.chipGroup, _ctx.$style.skillWorkflowChipGroup])
+								}, [createVNode(AgentChipButton_default, {
+									icon: "workflow",
+									invalid: workflow.invalidReasons.length > 0,
+									"invalid-reasons": workflow.invalidReasons,
+									warning: workflow.warningReasons.length > 0,
+									"warning-reasons": workflow.warningReasons,
+									disabled: props.disabled,
+									class: normalizeClass(_ctx.$style.capabilityChip),
+									"data-testid": "agent-capabilities-skill-workflow-row",
+									"data-attr": "agent-capabilities-skill-workflow-row",
+									onClick: ($event) => emit("open-skill", workflow.skillId)
+								}, {
+									default: withCtx(() => [createBaseVNode("span", { class: normalizeClass(_ctx.$style.skillWorkflowLabel) }, [
+										createBaseVNode("span", { class: normalizeClass(_ctx.$style.skillWorkflowName) }, toDisplayString(workflow.label), 3),
+										_cache[7] || (_cache[7] = createTextVNode(" " + toDisplayString(" ") + " ", -1)),
+										createBaseVNode("span", {
+											class: normalizeClass(_ctx.$style.skillNote),
+											title: unref(i18n).baseText("agents.builder.tools.workflow.fromSkill", { interpolate: { skill: workflow.skillName } }),
+											"data-testid": "agent-capabilities-skill-workflow-source"
+										}, [
+											createVNode(unref(N8nIcon_default), {
+												icon: "book-open",
+												size: 12,
+												class: normalizeClass(_ctx.$style.skillNoteIcon)
+											}, null, 8, ["class"]),
+											createBaseVNode("span", {
+												class: normalizeClass(_ctx.$style.skillNoteName),
+												"aria-hidden": "true"
+											}, toDisplayString(workflow.skillName), 3),
+											_cache[6] || (_cache[6] = createTextVNode(" " + toDisplayString(" ") + " ", -1)),
+											createBaseVNode("span", { class: normalizeClass(_ctx.$style.srOnly) }, toDisplayString(unref(i18n).baseText("agents.builder.tools.workflow.fromSkill", { interpolate: { skill: workflow.skillName } })), 3)
+										], 10, _hoisted_1)
+									], 2)]),
+									_: 2
+								}, 1032, [
+									"invalid",
+									"invalid-reasons",
+									"warning",
+									"warning-reasons",
+									"disabled",
+									"class",
+									"onClick"
+								])], 2);
+							}), 128))]),
+							_: 1
+						}, 16, [
+							"item-count",
+							"add-label",
+							"disabled"
+						])) : section === "skills" ? (openBlock(), createBlock(AgentSkillsSection_default, {
+							key: 2,
+							skills: __props.skills,
+							disabled: props.disabled,
+							tools: props.tools,
+							"validation-issues": props.validationIssues,
+							"outdated-skill-ids": props.outdatedSkillIds,
+							"row-variant": props.rowVariant,
+							onOpenSkill: _cache[2] || (_cache[2] = ($event) => emit("open-skill", $event)),
+							onAddSkill: _cache[3] || (_cache[3] = ($event) => emit("add-skill")),
+							onRemoveSkill: _cache[4] || (_cache[4] = ($event) => emit("remove-skill", $event))
+						}, null, 8, [
+							"skills",
+							"disabled",
+							"tools",
+							"validation-issues",
+							"outdated-skill-ids",
+							"row-variant"
+						])) : (openBlock(), createBlock(resolveDynamicComponent(rowComponent.value), mergeProps({
+							key: 3,
+							ref_for: true
+						}, rowHeading(unref(i18n).baseText(props.rowVariant === "chipRow" ? "agents.builder.subAgents.title" : "agents.builder.capabilities.subAgents.title"), unref(i18n).baseText("agents.builder.capabilities.subAgents.description")), {
+							"item-count": selectedSubAgents.value.length,
+							"add-label": unref(i18n).baseText("agents.builder.subAgents.add"),
+							"add-button-test-id": "agent-capabilities-add-sub-agent",
+							disabled: props.disabled,
+							onAdd: openSubAgentsModal
+						}), {
+							default: withCtx(() => [(openBlock(true), createElementBlock(Fragment, null, renderList(selectedSubAgents.value, (subAgent) => {
+								return openBlock(), createElementBlock("div", {
+									key: subAgent.id,
+									class: normalizeClass(_ctx.$style.chipGroup)
+								}, [createVNode(AgentItemContextMenu_default, {
+									disabled: props.disabled,
+									enabled: props.supportsActivation ? subAgent.enabled : void 0,
+									"onUpdate:enabled": ($event) => toggleSubAgent(subAgent.id, $event),
+									onRemove: ($event) => removeSubAgent(subAgent.id)
+								}, {
+									default: withCtx(() => [createVNode(AgentChipButton_default, {
+										deactivated: !subAgent.enabled,
+										icon: "bot",
+										invalid: subAgent.invalid,
+										"invalid-reasons": subAgent.invalidReasons,
+										disabled: props.disabled,
+										class: normalizeClass(_ctx.$style.capabilityChip),
+										"data-testid": "agent-capabilities-sub-agent-row",
+										onClick: ($event) => openExistingSubAgentModal(subAgent)
+									}, {
+										default: withCtx(() => [createTextVNode(toDisplayString(subAgent.name) + " ", 1), subAgent.isArchived ? (openBlock(), createBlock(unref(N8nBadge_default), {
+											key: 0,
+											class: "ml-3xs",
+											variant: "outline",
+											"data-testid": "agent-capabilities-sub-agent-archived"
+										}, {
+											default: withCtx(() => [createTextVNode(toDisplayString(unref(i18n).baseText("workflows.item.archived")), 1)]),
+											_: 1
+										})) : createCommentVNode("", true)]),
+										_: 2
+									}, 1032, [
+										"deactivated",
+										"invalid",
+										"invalid-reasons",
+										"disabled",
+										"class",
+										"onClick"
+									])]),
+									_: 2
+								}, 1032, [
+									"disabled",
+									"enabled",
+									"onUpdate:enabled",
+									"onRemove"
+								])], 2);
+							}), 128))]),
+							_: 1
+						}, 16, [
+							"item-count",
+							"add-label",
+							"disabled"
+						]))], 64);
+					}), 128)),
+					props.rowVariant === "chipRow" ? (openBlock(), createElementBlock("hr", {
+						key: 0,
+						class: normalizeClass(_ctx.$style.divider),
+						"aria-hidden": "true"
+					}, null, 2)) : createCommentVNode("", true),
+					createVNode(AgentWebSearchSection_default, {
+						config: props.config,
+						disabled: props.disabled,
+						"project-id": props.projectId,
+						"onUpdate:config": _cache[5] || (_cache[5] = ($event) => emit("update:config", $event))
+					}, null, 8, [
+						"config",
+						"disabled",
+						"project-id"
+					])
+				]),
+				_: 1
+			}, 16);
+		};
+	}
+}), [["__cssModules", { "$style": {
+	deactivatedTool: "_deactivatedTool_15c8t_1",
+	section: "_section_15c8t_5",
+	chipGroup: "_chipGroup_15c8t_17",
+	capabilityChip: "_capabilityChip_15c8t_26",
+	skillWorkflowChipGroup: "_skillWorkflowChipGroup_15c8t_30",
+	skillWorkflowLabel: "_skillWorkflowLabel_15c8t_34",
+	skillWorkflowName: "_skillWorkflowName_15c8t_40",
+	skillNoteName: "_skillNoteName_15c8t_41",
+	skillNote: "_skillNote_15c8t_41",
+	skillNoteIcon: "_skillNoteIcon_15c8t_58",
+	srOnly: "_srOnly_15c8t_66",
+	groupChipLabel: "_groupChipLabel_15c8t_76",
+	divider: "_divider_15c8t_82",
+	suggestionsDivider: "_suggestionsDivider_15c8t_91"
+} }]]);
+// src/features/agents/composables/useAgentConfigAutosave.ts
+var import_isEqual = /* @__PURE__ */ __toESM(require_isEqual(), 1);
+init_reactivity_esm_bundler();
+/** True only when the save persisted. A skipped, stale,
+* or outdated result means the server still holds the prior state. */
+function isPersistedSave(result) {
+	return result === void 0;
+}
+/**
+* Owns the debounced autosave loop for the agent builder.
+*
+* Hand-rolled timers (instead of `useDebounceFn`) so the route-leave guard can
+* both cancel a pending save AND await one in flight — important to avoid a
+* scheduled save that fires after publish, bumping versionId and immediately
+* re-marking the agent as having unpublished changes.
+*
+* `scheduleAutosave` snapshots its argument at call time; later switches to a
+* different agent therefore can't bleed an in-flight save onto the new agent.
+*/
+function useAgentConfigAutosave(params) {
+	const saveStatus = ref("idle");
+	const hasPendingSave = ref(false);
+	/** A debounced snapshot is queued but hasn't fired yet — distinct from `hasPendingSave`,
+	* which is also true once that snapshot moves in flight. Lets a caller detect "there's
+	* a queued edit I can still merge into" before it's sent. */
+	const hasQueuedSnapshot = ref(false);
+	const debounceMs = params.debounceMs ?? 500;
+	const savedHoldMs = params.savedHoldMs ?? 2e3;
+	let autosaveTimer = null;
+	let autosaveInFlight = null;
+	let saveStatusResetTimer = null;
+	let pendingSnapshot = null;
+	let pendingSnapshotRevision = 0;
+	let pendingSnapshotGeneration = 0;
+	let latestSnapshotRevision = 0;
+	const latestRevisionByGeneration = /* @__PURE__ */ new Map();
+	const staleThroughRevisionByGeneration = /* @__PURE__ */ new Map();
+	let lastSaveError = null;
+	let lastSettledResult = void 0;
+	/**
+	* Bumped by `reset()`. A save captures the generation at the start of `runSave`
+	* and re-checks it after each `await` before touching `saveStatus`, so a save
+	* that was in-flight for agent A when the builder switched to B can still
+	* finish persisting A's snapshot but cannot flip B's save indicator.
+	*/
+	let generation = 0;
+	function toError(error) {
+		return error instanceof Error ? error : new Error(String(error));
+	}
+	function syncPendingState() {
+		hasPendingSave.value = pendingSnapshot !== null || autosaveInFlight !== null;
+		hasQueuedSnapshot.value = pendingSnapshot !== null;
+	}
+	async function runSave(snapshot, snapshotRevision, snapshotGeneration, rethrow) {
+		if (snapshotRevision <= (staleThroughRevisionByGeneration.get(snapshotGeneration) ?? 0)) return "stale";
+		const gen = snapshotGeneration;
+		if (gen === generation) {
+			saveStatus.value = "saving";
+			lastSaveError = null;
+			if (saveStatusResetTimer !== null) {
+				clearTimeout(saveStatusResetTimer);
+				saveStatusResetTimer = null;
+			}
+		}
+		try {
+			const result = await params.save(snapshot);
+			const detached = gen !== generation;
+			if (!detached) lastSettledResult = result;
+			if (result === "stale") {
+				const staleThroughRevision = latestRevisionByGeneration.get(gen) ?? snapshotRevision;
+				staleThroughRevisionByGeneration.set(gen, staleThroughRevision);
+				if (pendingSnapshot !== null && pendingSnapshotGeneration === gen && pendingSnapshotRevision <= staleThroughRevision) cancelPendingAutosave();
+				if (!detached) saveStatus.value = "idle";
+				return result;
+			}
+			if (result === "skipped" || result === "outdated") {
+				if (!detached) saveStatus.value = "idle";
+				return result;
+			}
+			params.onSaved?.(snapshot);
+			if (detached) return result;
+			saveStatus.value = "saved";
+			saveStatusResetTimer = setTimeout(() => {
+				if (gen !== generation) {
+					saveStatusResetTimer = null;
+					return;
+				}
+				saveStatus.value = "idle";
+				saveStatusResetTimer = null;
+			}, savedHoldMs);
+			return result;
+		} catch (error) {
+			const detached = gen !== generation;
+			params.onError?.(error);
+			if (!detached) {
+				lastSaveError = toError(error);
+				saveStatus.value = "idle";
+			}
+			if (rethrow) throw toError(error);
+			return;
+		}
+	}
+	async function chainSave(snapshot, snapshotRevision, snapshotGeneration, rethrow) {
+		const slot = (autosaveInFlight ?? Promise.resolve()).then(async () => await runSave(snapshot, snapshotRevision, snapshotGeneration, rethrow));
+		const trackedSlot = slot.then(() => void 0, () => void 0);
+		autosaveInFlight = trackedSlot;
+		syncPendingState();
+		trackedSlot.finally(() => {
+			if (autosaveInFlight === trackedSlot) {
+				autosaveInFlight = null;
+				syncPendingState();
+			}
+		});
+		return await slot;
+	}
+	function scheduleAutosave(snapshot) {
+		pendingSnapshot = snapshot;
+		pendingSnapshotRevision = ++latestSnapshotRevision;
+		pendingSnapshotGeneration = generation;
+		latestRevisionByGeneration.set(generation, pendingSnapshotRevision);
+		syncPendingState();
+		if (autosaveTimer !== null) clearTimeout(autosaveTimer);
+		autosaveTimer = setTimeout(() => {
+			autosaveTimer = null;
+			const target = pendingSnapshot;
+			const targetRevision = pendingSnapshotRevision;
+			const targetGeneration = pendingSnapshotGeneration;
+			pendingSnapshot = null;
+			pendingSnapshotRevision = 0;
+			pendingSnapshotGeneration = 0;
+			syncPendingState();
+			chainSave(target, targetRevision, targetGeneration, false);
+		}, getDebounceTime(debounceMs));
+	}
+	async function settleAutosave() {
+		if (autosaveTimer !== null) {
+			clearTimeout(autosaveTimer);
+			autosaveTimer = null;
+		}
+		if (autosaveInFlight) await autosaveInFlight;
+	}
+	/**
+	* Drains the queued snapshot now and resolves with its save outcome —
+	* `undefined` when it persisted, otherwise why the server state was kept.
+	* Rejects when the save itself failed.
+	*/
+	async function flushAutosave() {
+		if (autosaveTimer !== null) {
+			clearTimeout(autosaveTimer);
+			autosaveTimer = null;
+		}
+		const target = pendingSnapshot;
+		const targetRevision = pendingSnapshotRevision;
+		const targetGeneration = pendingSnapshotGeneration;
+		pendingSnapshot = null;
+		pendingSnapshotRevision = 0;
+		pendingSnapshotGeneration = 0;
+		syncPendingState();
+		if (target !== null) try {
+			return await chainSave(target, targetRevision, targetGeneration, true);
+		} catch (error) {
+			if (targetGeneration === generation && latestSnapshotRevision === targetRevision && pendingSnapshot === null) {
+				pendingSnapshot = target;
+				pendingSnapshotRevision = targetRevision;
+				pendingSnapshotGeneration = targetGeneration;
+				syncPendingState();
+			}
+			throw error;
+		}
+		if (autosaveInFlight) await autosaveInFlight;
+		if (lastSaveError) throw lastSaveError;
+		return lastSettledResult;
+	}
+	function cancelPendingAutosave() {
+		if (autosaveTimer !== null) {
+			clearTimeout(autosaveTimer);
+			autosaveTimer = null;
+		}
+		pendingSnapshot = null;
+		pendingSnapshotRevision = 0;
+		pendingSnapshotGeneration = 0;
+		syncPendingState();
+	}
+	/**
+	* Detach this loop from `saveStatus`/`lastSaveError` for a new target.
+	* Drops pending snapshots, clears the `saved` hold timer, and bumps
+	* `generation` so an in-flight save for A can still persist A's snapshot
+	* but cannot mutate B's indicator. Call on every genuine A→B switch,
+	* including drain failure; stale overlapping inits must not reset.
+	*
+	* Also call it when a save is rejected as stale, before reloading: every
+	* snapshot scheduled so far predates the reload, while edits made during
+	* the reload land in the new generation and are still saved.
+	*/
+	function reset() {
+		cancelPendingAutosave();
+		if (saveStatusResetTimer !== null) {
+			clearTimeout(saveStatusResetTimer);
+			saveStatusResetTimer = null;
+		}
+		lastSaveError = null;
+		lastSettledResult = void 0;
+		generation += 1;
+		saveStatus.value = "idle";
+	}
+	return {
+		saveStatus,
+		hasPendingSave,
+		hasQueuedSnapshot,
+		scheduleAutosave,
+		settleAutosave,
+		flushAutosave,
+		cancelPendingAutosave,
+		reset
+	};
+}
+// src/features/agents/composables/useAgentCapabilitiesActions.ts
+init_runtime_core_esm_bundler();
+/**
+* The set of capability-action handlers wired to `AgentCapabilitiesSection`
+* (tools, skills, tasks, triggers). Extracted from `AgentBuilderView` so a
+* second surface (the agent node's NDV) can reuse them with its own
+* config-update funnel + telemetry adapter.
+*/
+function useAgentCapabilitiesActions(deps) {
+	const { localConfig, agent, projectId, agentId, connectedTriggers, scheduleConfigUpdate, scheduleSkillSave, localSkills, supportsToolApproval, ensureAgentPersisted, flushConfigSave, flushSkillSave, beforeAgentMutation, refreshAgentAfterMutation, validationIssues, canEditAgent, telemetry } = deps;
+	const locale = useI18n();
+	const rootStore = useRootStore();
+	const uiStore = useUIStore();
+	const nodeTypesStore = useNodeTypesStore();
+	const rbacStore = useRBACStore();
+	const approvalDestinationsEnabled = useAgentApprovalDestinationsEnabled();
+	const { showError, showMessage } = useToast();
+	const { projectName } = useAgentProjectBreadcrumb(computed(() => projectId.value));
+	let pickerWorkflowDraft;
+	const workflowEditDrafts = /* @__PURE__ */ new Map();
+	watch([projectId, agentId], () => {
+		pickerWorkflowDraft = void 0;
+		workflowEditDrafts.clear();
+	}, { flush: "sync" });
+	const skillRefsEnabled = computed(() => !localSkills);
+	const toolGuardrailsEnabled = computed(() => !localSkills && approvalDestinationsEnabled.value);
+	/**
+	* Guardrails wiring for the tool modals: reads stay live through getters,
+	* commits write the whole `config` sub-object because the config funnel
+	* shallow-assigns top-level keys. Writes land on the agent that was open
+	* when the modal opened, like the tools confirm.
+	*/
+	function toolGuardrailsWiring(targetAgentId) {
+		const targetProjectId = projectId.value;
+		const isCurrent = () => agentId.value === targetAgentId && projectId.value === targetProjectId;
+		return {
+			getGuardrails: () => isCurrent() ? localConfig.value?.config?.guardrails?.tools ?? [] : [],
+			getTools: () => isCurrent() ? localConfig.value?.tools ?? [] : [],
+			getApprovalConfigurations: () => isCurrent() ? localConfig.value?.hitlConfigurations ?? [] : [],
+			getApprovalContext: () => isCurrent() && approvalDestinationsEnabled.value ? hitlContext() : void 0,
+			getProjectId: () => isCurrent() ? projectId.value : void 0,
+			getAgentId: () => isCurrent() ? agentId.value : void 0,
+			onUpdateGuardrails: (tools) => {
+				if (!isCurrent()) return;
+				if (canEditAgent && !canEditAgent.value) return;
+				scheduleConfigUpdate(withToolGuardrails(localConfig.value, tools));
+			},
+			validationIssues: () => validationIssues?.value.filter((issue) => issue.capability.kind === "guardrail") ?? [],
+			disabled: () => !isCurrent() || canEditAgent?.value === false
+		};
+	}
+	/**
+	* Renaming a node tool must not orphan guardrail refs that name it: the
+	* publish gate refuses a config whose refs point at no configured tool.
+	* Follows each rename with a config write, so both surfaces (the edit-tool
+	* modal and the tools picker) keep the refs attached.
+	*/
+	function migrateGuardrailsForToolRenames(renames) {
+		const byFrom = new Map(renames.filter(({ from, to }) => from !== "" && to !== "" && from !== to).map(({ from, to }) => [from, to]));
+		if (byFrom.size === 0) return;
+		const guardrails = localConfig.value?.config?.guardrails?.tools;
+		if (!guardrails?.length) return;
+		if (!guardrails.some((guardrail) => (guardrail.tools ?? []).some((ref) => ref.type === "node" && byFrom.has(ref.name)))) return;
+		const next = guardrails.map((guardrail) => {
+			if (!guardrail.tools) return guardrail;
+			return {
+				...guardrail,
+				tools: guardrail.tools.map((ref) => ref.type === "node" && byFrom.has(ref.name) ? {
+					...ref,
+					name: byFrom.get(ref.name)
+				} : ref)
+			};
+		});
+		scheduleConfigUpdate(withToolGuardrails(localConfig.value, next));
+	}
+	function getCustomTool(id) {
+		const tools = agent.value?.tools;
+		return tools && Object.hasOwn(tools, id) ? tools[id] : void 0;
+	}
+	function hitlContext() {
+		if (supportsToolApproval === false) return void 0;
+		const targetAgentId = agentId.value;
+		const targetProjectId = projectId.value;
+		const isCurrentTarget = () => agentId.value === targetAgentId && projectId.value === targetProjectId;
+		return {
+			agentId: targetAgentId,
+			get isPublished() {
+				return !!agent.value?.activeVersionId;
+			},
+			ensureAgentPersisted: async () => {
+				if (!isCurrentTarget()) return;
+				await beforeAgentMutation?.();
+				if (isCurrentTarget()) await ensureAgentPersisted?.();
+			},
+			onChannelsChanged: async () => {
+				if (isCurrentTarget()) await refreshAgentAfterMutation?.(targetProjectId, targetAgentId);
+			},
+			getConfig: () => isCurrentTarget() ? localConfig.value : null,
+			getCustomToolName: (id) => isCurrentTarget() ? getCustomTool(id)?.descriptor.name : void 0,
+			saveConfiguration: (configuration, toolKeys) => {
+				if (!isCurrentTarget()) return;
+				scheduleConfigUpdate(hitlConfigurationUpdates(localConfig.value, configuration, toolKeys));
+			}
+		};
+	}
+	function onOpenAddToolModal(mode = "tools") {
+		const targetAgentId = agentId.value;
+		const targetProjectId = projectId.value;
+		const isCurrent = () => agentId.value === targetAgentId && projectId.value === targetProjectId;
+		uiStore.openModalWithData({
+			name: AGENT_TOOLS_MODAL_KEY,
+			data: {
+				mode,
+				get tools() {
+					return isCurrent() ? localConfig.value?.tools ?? [] : [];
+				},
+				get mcpServers() {
+					return isCurrent() ? localConfig.value?.mcpServers ?? [] : [];
+				},
+				projectId: projectId.value,
+				agentId: targetAgentId,
+				supportsToolApproval,
+				approvalContext: hitlContext(),
+				takeWorkflowToolDraft: () => {
+					if (mode !== "workflows" || !isCurrent()) return;
+					const draft = pickerWorkflowDraft;
+					pickerWorkflowDraft = void 0;
+					return draft;
+				},
+				onWorkflowPublishHelpAccepted: (draft, original) => {
+					if (isCurrent()) pickerWorkflowDraft = {
+						original,
+						draft
+					};
+				},
+				...toolGuardrailsEnabled.value && { guardrails: toolGuardrailsWiring(targetAgentId) },
+				onConfirm: (payload) => {
+					if (!isCurrent()) return;
+					scheduleConfigUpdate({
+						...payload.tools && { tools: payload.tools },
+						...payload.mcpServers && { mcpServers: payload.mcpServers }
+					});
+					if (toolGuardrailsEnabled.value && payload.renamedTool) migrateGuardrailsForToolRenames([payload.renamedTool]);
+				}
+			}
+		});
+	}
+	function onOpenToolFromList(target) {
+		const targetAgentId = agentId.value;
+		const targetProjectId = projectId.value;
+		const isCurrent = () => agentId.value === targetAgentId && projectId.value === targetProjectId;
+		const tools = localConfig.value?.tools ?? [];
+		const toolIndex = typeof target === "number" ? target : tools.findIndex((tool) => {
+			if (target.kind !== "tool") return false;
+			if (tool.type !== target.toolType) return false;
+			if (tool.type === "node") return tool.name === target.id;
+			if (tool.type === "workflow") return tool.workflow === target.id;
+			return tool.id === target.id;
+		});
+		const tool = toolIndex >= 0 ? tools[toolIndex] : void 0;
+		if (tool) {
+			const customTool = tool.type === "custom" ? getCustomTool(tool.id) : void 0;
+			const workflowDraftKey = tool.type === "workflow" ? hitlToolKey(tool) : void 0;
+			const workflowDraft = workflowDraftKey ? workflowEditDrafts.get(workflowDraftKey) : void 0;
+			if (workflowDraftKey) workflowEditDrafts.delete(workflowDraftKey);
+			telemetry?.trackOpenedToolFromList?.(tool.type);
+			uiStore.openModalWithData({
+				name: AGENT_TOOL_CONFIG_MODAL_KEY,
+				data: {
+					toolRef: tool,
+					...workflowDraft && (0, import_isEqual.default)(workflowDraft.original, tool) ? { draftToolRef: workflowDraft.draft } : {},
+					...tool.type === "workflow" && { onWorkflowPublishHelpAccepted: (draft) => {
+						if (isCurrent()) workflowEditDrafts.set(hitlToolKey(tool), {
+							original: tool,
+							draft
+						});
+					} },
+					customTool,
+					projectId: projectId.value,
+					agentId: agentId.value,
+					supportsToolApproval,
+					approvalContext: hitlContext(),
+					validationIssues: () => validationIssues?.value.filter((issue) => issue.capability.kind === "tool" && issue.capability.index === toolIndex) ?? [],
+					...toolGuardrailsEnabled.value && tool.type !== "custom" && { guardrails: toolGuardrailsWiring(agentId.value) },
+					existingToolNames: tools.map((toolRef, i) => i === toolIndex || toolRef.type === "custom" ? null : toolRef.name).filter((name) => !!name),
+					onConfirm: (updatedTool) => {
+						if (!isCurrent()) return;
+						const nextTools = [...localConfig.value?.tools ?? []];
+						nextTools[toolIndex] = updatedTool;
+						scheduleConfigUpdate({ tools: nextTools });
+						if (toolGuardrailsEnabled.value && tool.type === "node" && updatedTool.type === "node") migrateGuardrailsForToolRenames([{
+							from: tool.name,
+							to: updatedTool.name
+						}]);
+					},
+					onRemove: () => {
+						if (!isCurrent() || !localConfig.value?.tools?.[toolIndex]) return;
+						onRemoveTool(toolIndex);
+					}
+				}
+			});
+			return;
+		}
+		const mcpServers = localConfig.value?.mcpServers ?? [];
+		const mcpServerIndex = typeof target === "number" ? target - tools.length : target.kind === "mcpServer" ? mcpServers.findIndex((server) => server.name === target.serverName) : -1;
+		const mcpServer = mcpServers[mcpServerIndex];
+		if (!mcpServer) return;
+		if (mcpServer.metadata?.nodeTypeName) {
+			const targetAgentId = agentId.value;
+			telemetry?.trackOpenedToolFromList?.("mcpServer");
+			uiStore.openModalWithData({
+				name: AGENT_TOOL_CONFIG_MODAL_KEY,
+				data: {
+					kind: "registryMcpServer",
+					mcpServer,
+					projectId: projectId.value,
+					supportsToolApproval,
+					approvalContext: hitlContext(),
+					existingToolNames: mcpServers.filter((_, index) => index !== mcpServerIndex).map((server) => server.name),
+					onConfirm: (updatedServer) => {
+						if (agentId.value !== targetAgentId) return;
+						const nextMcpServers = [...localConfig.value?.mcpServers ?? []];
+						nextMcpServers[mcpServerIndex] = updatedServer;
+						scheduleConfigUpdate({ mcpServers: nextMcpServers });
+					},
+					onRemove: () => {
+						if (agentId.value !== targetAgentId) return;
+						const nextMcpServers = (localConfig.value?.mcpServers ?? []).filter((_, index) => index !== mcpServerIndex);
+						scheduleConfigUpdate({ mcpServers: nextMcpServers });
+					}
+				}
+			});
+			return;
+		}
+		const preferredNodeTypeName = mcpServer.metadata?.nodeTypeName ?? "@n8n/n8n-nodes-langchain.mcpClientTool";
+		const nodeType = nodeTypesStore.getNodeType(preferredNodeTypeName) ?? nodeTypesStore.getNodeType("@n8n/n8n-nodes-langchain.mcpClientTool");
+		if (!nodeType) return;
+		telemetry?.trackOpenedToolFromList?.("mcpServer");
+		uiStore.openModalWithData({
+			name: AGENT_TOOL_CONFIG_MODAL_KEY,
+			data: {
+				kind: "mcpServer",
+				mcpServer,
+				initialNode: mcpServerToNode(mcpServer, nodeType),
+				projectId: projectId.value,
+				agentId: agentId.value,
+				supportsToolApproval,
+				approvalContext: hitlContext(),
+				existingToolNames: mcpServers.filter((_, i) => i !== mcpServerIndex).map((server) => server.name),
+				onConfirm: (updatedServer) => {
+					const nextMcpServers = [...localConfig.value?.mcpServers ?? []];
+					nextMcpServers[mcpServerIndex] = updatedServer;
+					scheduleConfigUpdate({ mcpServers: nextMcpServers });
+				},
+				onRemove: () => onRemoveTool((localConfig.value?.tools ?? []).length + mcpServerIndex)
+			}
+		});
+	}
+	const appliedSkills = computed(() => {
+		const rawRefs = localConfig.value?.skills;
+		const refs = Array.isArray(rawRefs) ? rawRefs : [];
+		const bodies = localSkills?.bodies.value ?? agent.value?.skills ?? {};
+		const seen = /* @__PURE__ */ new Set();
+		const out = [];
+		for (const skillRef of refs) {
+			if (typeof skillRef?.id !== "string" || !skillRef.id || seen.has(skillRef.id)) continue;
+			seen.add(skillRef.id);
+			out.push({
+				id: skillRef.id,
+				skill: (Object.hasOwn(bodies, skillRef.id) ? bodies[skillRef.id] : void 0) ?? {
+					name: skillRef.id,
+					description: "",
+					instructions: ""
+				}
+			});
+		}
+		return out;
+	});
+	function onOpenSkillFromList(id, options = {}) {
+		const skill = appliedSkills.value.find((s) => s.id === id)?.skill;
+		if (!skill) return;
+		telemetry?.trackOpenedSkillFromList?.(id);
+		const targetAgentId = agentId.value;
+		uiStore.openModalWithData({
+			name: AGENT_SKILL_MODAL_KEY,
+			data: {
+				projectId: projectId.value,
+				agentId: targetAgentId,
+				skill,
+				skillId: id,
+				existingSkillNames: appliedSkillNames(id),
+				skillRefsEnabled: skillRefsEnabled.value,
+				outdated: skillRefsEnabled.value && (agent.value?.outdatedSkillIds ?? []).includes(id),
+				latestVersion: skillRefsEnabled.value ? agent.value?.skillVersions?.[id]?.latest : void 0,
+				agentVersions: skillRefsEnabled.value ? agent.value?.skillVersions?.[id] : void 0,
+				initialVersionsOpen: options.showVersions,
+				onUseVersion: (skillId, version) => {
+					if (agentId.value !== targetAgentId) return;
+					pinSkillVersion(skillId, version);
+				},
+				projectLabel: projectName.value ?? void 0,
+				agentName: agent.value?.name,
+				canCreateInstanceSkills: rbacStore.hasScope("skill:create"),
+				onUseLatestVersion: (skillId) => {
+					if (agentId.value !== targetAgentId) return;
+					useLatestSkillVersion(skillId);
+				},
+				onRemove: (skillId) => {
+					if (agentId.value !== targetAgentId) return;
+					onRemoveSkill(skillId);
+				},
+				onConfirm: async ({ id: skillId, skill: updatedSkill, availableTo, restoredFrom }) => {
+					if (!skillId) return;
+					if (agentId.value !== targetAgentId) return;
+					const sanitizedSkill = normalizeAgentSkillForSave(updatedSkill);
+					if (localSkills) {
+						if (hasDuplicateSkillName(sanitizedSkill.name, skillId)) {
+							showDuplicateSkillNameError(sanitizedSkill.name);
+							return;
+						}
+						localSkills.updateSkill(skillId, sanitizedSkill);
+						return;
+					}
+					if (agent.value?.id !== targetAgentId) return;
+					agent.value = {
+						...agent.value,
+						skills: {
+							...agent.value.skills ?? {},
+							[skillId]: sanitizedSkill
+						}
+					};
+					scheduleSkillSave({
+						skillId,
+						skill: sanitizedSkill,
+						...availableTo ? { availableTo } : {}
+					});
+					if (restoredFrom === void 0 || !flushSkillSave) return;
+					return isPersistedSave(await flushSkillSave()) ? void 0 : { saved: false };
+				}
+			}
+		});
+	}
+	/** Names the skill modal validates against: every applied skill except the one being edited. */
+	function appliedSkillNames(excludeId) {
+		return appliedSkills.value.filter(({ id }) => id !== excludeId).map(({ skill }) => skill.name);
+	}
+	/**
+	* Authoring-time mirror of the backend's `assertSkillNameIsUnique` for
+	* local-skill hosts. The modal validates against `existingSkillNames` before closing
+	*/
+	/** The scope of the new-name lookup for an "available to" choice. */
+	function newNameTarget(availableTo, targetProjectId) {
+		if (availableTo === "instance") return { scope: "instance" };
+		return {
+			scope: "project",
+			projectId: targetProjectId
+		};
+	}
+	function hasDuplicateSkillName(name, excludeId) {
+		const key = skillNameKey(name);
+		return appliedSkillNames(excludeId).some((existing) => skillNameKey(existing) === key);
+	}
+	function showDuplicateSkillNameError(name) {
+		showMessage({
+			title: locale.baseText("agents.builder.skills.duplicateName.error", { interpolate: { name: name.trim() } }),
+			type: "error"
+		});
+	}
+	function onRemoveTool(index) {
+		const currentTools = localConfig.value?.tools ?? [];
+		if (index < 0) return;
+		if (index < currentTools.length) {
+			scheduleConfigUpdate({ tools: currentTools.filter((_, i) => i !== index) });
+			return;
+		}
+		const mcpServers = localConfig.value?.mcpServers ?? [];
+		const mcpServerIndex = index - currentTools.length;
+		if (mcpServerIndex >= mcpServers.length) return;
+		scheduleConfigUpdate({ mcpServers: mcpServers.filter((_, i) => i !== mcpServerIndex) });
+	}
+	function onRemoveSkill(id) {
+		const nextSkills = (localConfig.value?.skills ?? []).filter((skillRef) => skillRef.id !== id);
+		scheduleConfigUpdate({ skills: nextSkills });
+	}
+	function onToggleTask(payload) {
+		const nextTasks = (localConfig.value?.tasks ?? []).map((taskRef) => taskRef.id === payload.id ? {
+			...taskRef,
+			enabled: payload.enabled
+		} : taskRef);
+		scheduleConfigUpdate({ tasks: nextTasks });
+	}
+	async function onOpenAddSkillModal() {
+		telemetry?.trackOpenedAddSkillModal?.();
+		const targetProjectId = projectId.value;
+		const targetAgentId = agentId.value;
+		const isCurrentTarget = () => projectId.value === targetProjectId && agentId.value === targetAgentId;
+		if (skillRefsEnabled.value && ensureAgentPersisted) {
+			try {
+				await ensureAgentPersisted();
+			} catch (error) {
+				showError(error, locale.baseText("agents.builder.skills.picker.loadError"));
+				return;
+			}
+			if (!isCurrentTarget()) return;
+		}
+		uiStore.openModalWithData({
+			name: AGENT_SKILL_MODAL_KEY,
+			data: {
+				projectId: targetProjectId,
+				agentId: targetAgentId,
+				existingSkillNames: appliedSkillNames(),
+				skillRefsEnabled: skillRefsEnabled.value,
+				getAttachedSkills: () => appliedSkills.value.map(({ id, skill }) => ({
+					id,
+					name: skill.name
+				})),
+				projectLabel: projectName.value ?? void 0,
+				agentName: agent.value?.name,
+				canCreateInstanceSkills: rbacStore.hasScope("skill:create"),
+				...skillRefsEnabled.value ? { getDefaultName: async (availableTo) => await getNewSkillName(rootStore.restApiContext, {
+					...newNameTarget(availableTo, targetProjectId),
+					name: locale.baseText("agents.builder.skills.defaultName")
+				}) } : {},
+				onRemove: (skillId) => {
+					if (!isCurrentTarget()) return;
+					onRemoveSkill(skillId);
+				},
+				onAttach: async (librarySkill) => await attachSkillRef(isCurrentTarget, async () => await getSkillDetail(rootStore.restApiContext, librarySkill.id)),
+				onConfirm: async ({ skill, availableTo, method, telemetry }) => {
+					if (localSkills) {
+						if (!isCurrentTarget()) return void 0;
+						const sanitizedSkill = normalizeAgentSkillForSave(skill);
+						if (hasDuplicateSkillName(sanitizedSkill.name)) {
+							showDuplicateSkillNameError(sanitizedSkill.name);
+							return;
+						}
+						localSkills.createSkill(sanitizedSkill);
+						return;
+					}
+					const sanitizedSkill = normalizeAgentSkillForSave(skill);
+					try {
+						await beforeAgentMutation?.();
+					} catch {
+						return { saved: false };
+					}
+					if (!isCurrentTarget()) return void 0;
+					let result;
+					try {
+						await ensureAgentPersisted?.();
+						if (!isCurrentTarget()) return void 0;
+						result = await createAgentSkill(rootStore.restApiContext, targetProjectId, targetAgentId, sanitizedSkill, availableTo, method, telemetry);
+					} catch (error) {
+						if (isSkillNameTakenError(error)) return {
+							saved: false,
+							nameError: locale.baseText("settings.context.skills.error.nameTaken")
+						};
+						showError(error, locale.baseText("agents.builder.skills.create.error"));
+						return { saved: false };
+					}
+					(async () => {
+						const { id: skillId, skill: created, skillHash, versionId } = result;
+						if (!isCurrentTarget() || agent.value?.id !== targetAgentId) return;
+						agent.value = {
+							...agent.value,
+							versionId,
+							skillHashes: {
+								...agent.value.skillHashes ?? {},
+								[skillId]: skillHash
+							},
+							skills: {
+								...agent.value.skills ?? {},
+								[skillId]: created
+							}
+						};
+						let refreshed = true;
+						try {
+							refreshed = await refreshAgentAfterMutation?.(targetProjectId, targetAgentId) ?? true;
+						} catch (error) {
+							showError(error, locale.baseText("agents.builder.loadError"));
+							return;
+						}
+						if (refreshed && isCurrentTarget() && localConfig.value) localConfig.value = {
+							...localConfig.value,
+							skills: [...(localConfig.value.skills ?? []).filter((ref) => ref.id !== skillId), {
+								type: "skill",
+								id: skillId
+							}]
+						};
+					})();
+					return {
+						saved: true,
+						skillId: result.id
+					};
+				}
+			}
+		});
+	}
+	async function attachSkillRef(isCurrentTarget, loadSkill) {
+		let detail;
+		try {
+			detail = await loadSkill();
+		} catch (error) {
+			showError(error, locale.baseText("agents.builder.skills.attach.error"));
+			return;
+		}
+		if (!isCurrentTarget() || !agent.value || !localConfig.value) return;
+		if (hasDuplicateSkillName(detail.skill.name)) {
+			showDuplicateSkillNameError(detail.skill.name);
+			return;
+		}
+		agent.value = {
+			...agent.value,
+			skillHashes: {
+				...agent.value.skillHashes ?? {},
+				[detail.id]: detail.skillHash
+			},
+			skills: {
+				...agent.value.skills ?? {},
+				[detail.id]: detail.skill
+			}
+		};
+		scheduleConfigUpdate({ skills: [...(localConfig.value.skills ?? []).filter((ref) => ref.id !== detail.id), {
+			type: "skill",
+			id: detail.id
+		}] });
+		if (!flushConfigSave) return;
+		try {
+			await flushConfigSave();
+		} catch {
+			if (isCurrentTarget()) undoRefusedAttach(detail.id);
+		}
+	}
+	function undoRefusedAttach(skillId) {
+		if (!agent.value || !localConfig.value) return;
+		const withoutSkill = (byId) => Object.fromEntries(Object.entries(byId ?? {}).filter(([id]) => id !== skillId));
+		agent.value = {
+			...agent.value,
+			skills: withoutSkill(agent.value.skills),
+			skillHashes: withoutSkill(agent.value.skillHashes)
+		};
+		scheduleConfigUpdate({ skills: (localConfig.value.skills ?? []).filter((ref) => ref.id !== skillId) });
+	}
+	async function useLatestSkillVersion(skillId) {
+		const targetAgentId = agentId.value;
+		let detail;
+		try {
+			detail = await getSkillDetail(rootStore.restApiContext, skillId);
+		} catch (error) {
+			showError(error, locale.baseText("agents.builder.skills.useLatest.error"));
+			return;
+		}
+		if (agentId.value !== targetAgentId) return;
+		await applySkillVersion(skillId, {
+			skill: detail.skill,
+			skillHash: detail.skillHash,
+			version: detail.latestVersion
+		});
+	}
+	/**
+	* Pins the agent draft to one saved version of a skill. The draft runs that version and the
+	* published agent keeps its own until the next publish.
+	*/
+	async function pinSkillVersion(skillId, version) {
+		await applySkillVersion(skillId, {
+			skill: version.skill,
+			version: version.version,
+			versionId: version.id
+		});
+	}
+	/**
+	* Puts one skill back as it was before a version change. Only this skill's entry and ref
+	* change, so edits made to the agent while the save ran stay.
+	*/
+	function restoreSkillVersion(skillId, previous) {
+		if (!agent.value || !localConfig.value) return;
+		const outdatedSkillIds = (agent.value.outdatedSkillIds ?? []).filter((id) => id !== skillId);
+		const { [skillId]: _hash, ...otherHashes } = agent.value.skillHashes ?? {};
+		agent.value = {
+			...agent.value,
+			...previous.skill ? { skills: {
+				...agent.value.skills,
+				[skillId]: previous.skill
+			} } : {},
+			skillHashes: previous.skillHash !== void 0 ? {
+				...otherHashes,
+				[skillId]: previous.skillHash
+			} : otherHashes,
+			outdatedSkillIds: previous.outdated ? [...outdatedSkillIds, skillId] : outdatedSkillIds,
+			...previous.versions ? { skillVersions: {
+				...agent.value.skillVersions,
+				[skillId]: previous.versions
+			} } : {}
+		};
+		const previousRef = previous.ref;
+		if (!previousRef) return;
+		scheduleConfigUpdate({ skills: (localConfig.value.skills ?? []).map((ref) => ref.id === skillId ? previousRef : ref) });
+	}
+	/**
+	* Points the draft ref at a version of the skill: pinned with `versionId`, else following
+	* the latest. Saves, then shows it in the open editor with the Versions panel shown.
+	*/
+	async function applySkillVersion(skillId, target) {
+		const targetAgentId = agentId.value;
+		if (agent.value?.id !== targetAgentId || !localConfig.value) return;
+		const pinned = target.versionId !== void 0;
+		const versions = agent.value.skillVersions?.[skillId];
+		const previous = {
+			skill: agent.value.skills?.[skillId],
+			skillHash: agent.value.skillHashes?.[skillId],
+			outdated: (agent.value.outdatedSkillIds ?? []).includes(skillId),
+			versions,
+			ref: localConfig.value.skills?.find((ref) => ref.id === skillId)
+		};
+		agent.value = {
+			...agent.value,
+			skills: {
+				...agent.value.skills ?? {},
+				[skillId]: target.skill
+			},
+			...target.skillHash ? { skillHashes: {
+				...agent.value.skillHashes ?? {},
+				[skillId]: target.skillHash
+			} } : {},
+			...pinned ? {} : { outdatedSkillIds: (agent.value.outdatedSkillIds ?? []).filter((id) => id !== skillId) },
+			...versions ? { skillVersions: {
+				...agent.value.skillVersions,
+				[skillId]: {
+					...versions,
+					draft: target.version,
+					pinned
+				}
+			} } : {}
+		};
+		scheduleConfigUpdate({ skills: (localConfig.value.skills ?? []).map((ref) => ref.id !== skillId ? ref : pinned ? {
+			type: "skill",
+			id: skillId,
+			versionId: target.versionId
+		} : {
+			type: "skill",
+			id: skillId
+		}) });
+		if (flushConfigSave) {
+			let persisted;
+			try {
+				persisted = await flushConfigSave() === void 0;
+			} catch {
+				persisted = false;
+			}
+			if (!persisted) {
+				if (agentId.value === targetAgentId) restoreSkillVersion(skillId, previous);
+				return;
+			}
+		}
+		try {
+			await beforeAgentMutation?.();
+		} catch {
+			return;
+		}
+		if (agentId.value !== targetAgentId || !uiStore.modalsById["agentSkillModal"]?.open) return;
+		onOpenSkillFromList(skillId, { showVersions: true });
+	}
+	function onConnectedTriggersUpdate(triggers) {
+		connectedTriggers.value = triggers;
+	}
+	function onTriggerAdded(payload) {
+		connectedTriggers.value = payload.triggers;
+		telemetry?.trackTriggerAdded?.(payload);
+	}
+	function onTriggerRemoved(payload) {
+		connectedTriggers.value = payload.triggers;
+		telemetry?.trackTriggerRemoved?.(payload);
+	}
+	return {
+		appliedSkills,
+		onOpenAddToolModal,
+		onOpenToolFromList,
+		onRemoveTool,
+		onOpenAddSkillModal,
+		onOpenSkillFromList,
+		onRemoveSkill,
+		onToggleTask,
+		onConnectedTriggersUpdate,
+		onTriggerAdded,
+		onTriggerRemoved
+	};
+}
+export { AgentSuggestedIcons_default as a, AgentInfoPanel_default as c, AgentCapabilitiesSection_default as i, agent_panel_module_default as l, isPersistedSave as n, AgentSkillsSection_default as o, useAgentConfigAutosave as r, AgentItemContextMenu_default as s, useAgentCapabilitiesActions as t, useAgentProjectId as u };

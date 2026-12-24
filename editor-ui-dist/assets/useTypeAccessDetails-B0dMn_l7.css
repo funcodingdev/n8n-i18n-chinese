@@ -1,0 +1,282 @@
+/* Focus State
+ -------------------------- */
+/**
+ * Danger focus ring for a control with aria-invalid="true".
+ * Descendants inherit the variables, so a focus ring inside the control also uses them.
+ */
+._trigger_1a7f3_7 {
+  /* The cell clips a wider button, and the focus ring with it, so a long name truncates instead. */
+  max-width: 100%;
+  padding: var(--spacing--5xs);
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color--text--shade-1);
+  font: inherit;
+  text-align: start;
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted;
+  text-overflow: ellipsis;
+  text-underline-offset: var(--spacing--5xs);
+  white-space: nowrap;
+  cursor: pointer;
+}
+._trigger_1a7f3_7:hover {
+  color: var(--color--primary);
+}
+._trigger_1a7f3_7:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  /* The table cell clips what lies outside the button, so the ring sits inside the padding. */
+  outline-offset: calc(-1 * var(--focus--border-width));
+}/* Focus State
+ -------------------------- */
+/**
+ * Danger focus ring for a control with aria-invalid="true".
+ * Descendants inherit the variables, so a focus ring inside the control also uses them.
+ */
+/**
+ * Danger border and focus ring for a control with aria-invalid="true".
+ * Redeclares the border shadows so that they use the danger colors on this element.
+ */
+._table_164c8_11 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._controls_164c8_17 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+}
+._search_164c8_23 {
+  /* No width token fits; this matches the search box of the design. */
+  width: 292px;
+  flex-shrink: 0;
+}
+._filter_164c8_29 {
+  margin-inline-start: auto;
+}
+._filterTrigger_164c8_33 {
+  --input--color--background: light-dark(var(--color--neutral-white), var(--color--neutral-950));
+  --input--color--background--disabled: var(--background--disabled);
+  --input--color--text: var(--color--text--shade-1);
+  --input--placeholder--color: var(--color--text--tint-1);
+  --input--color--disabled: var(--color--text--tint-1);
+  --input--placeholder--color--disabled: var(--input--color--disabled);
+  --input--shadow: 0 0 0 0 transparent;
+  --input--shadow--hover: 0 0 0 0 transparent;
+  --input--shadow--focus: 0 0 0 0 transparent;
+  --input--border-color: var(--border-color);
+  --input--border-color--hover: var(--border-color--strong);
+  --input--border-color--focus: var(--focus--border-color);
+  --input--border--shadow: 0 0 0 1px var(--input--border-color);
+  --input--border--shadow--hover: 0 0 0 1px var(--input--border-color--hover);
+  --input--border--shadow--focus: 0 0 0 1px var(--input--border-color--focus);
+  --input--height: var(--height--lg);
+  --input--radius: var(--radius--xs);
+  --input--font-size: var(--font-size--sm);
+  --input--padding: var(--spacing--xs);
+}
+._filterTrigger_164c8_33:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+}
+._filterTrigger_164c8_33 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  /* No width token fits; this matches the filter of the design. */
+  width: 232px;
+  height: var(--input--height);
+  padding: 0 var(--input--padding);
+  border: var(--border-width) var(--border-style) var(--input--border-color);
+  border-radius: var(--input--radius);
+  background-color: var(--input--color--background);
+  color: var(--input--color--text);
+  font-family: inherit;
+  font-size: var(--input--font-size);
+  cursor: pointer;
+}
+._filterTrigger_164c8_33:hover {
+  border-color: var(--input--border-color--hover);
+}
+._filterTrigger_164c8_33:focus-visible {
+  border-color: var(--input--border-color--focus);
+}
+
+/* Two classes win over the content width of the menu, whatever the order of the style sheets. */
+._filterMenu_164c8_81._filterMenu_164c8_81 {
+  width: var(--reka-dropdown-menu-trigger-width);
+  max-width: none;
+}
+._filterSummary_164c8_86 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._row_164c8_95 {
+  cursor: pointer;
+}
+._name_164c8_99,
+._readOnly_164c8_100 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}
+._accessOption_164c8_106 {
+  display: flex;
+  flex-direction: column;
+}
+._readOnly_164c8_100 {
+  /* The padding of the Access button, so that a read-only access lines up with an editable one. */
+  padding-inline: var(--spacing--xs);
+}
+._name_164c8_99 {
+  /* The cell clips a wider button, and the focus ring with it, so a long name truncates instead. */
+  max-width: 100%;
+  padding: var(--spacing--5xs);
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+._name_164c8_99:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  /* The table cell clips what lies outside the button, so the ring sits inside the padding. */
+  outline-offset: calc(-1 * var(--focus--border-width));
+}
+._nameIcon_164c8_133 {
+  flex-shrink: 0;
+}
+._nameIconMuted_164c8_137 {
+  opacity: 0.6;
+  filter: grayscale(1);
+}
+._nameLabel_164c8_142 {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+._nameText_164c8_148 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+._footer_164c8_154 {
+  display: flex;
+  justify-content: flex-end;
+}._select_1albs_1 {
+  width: 9.5rem;
+  flex-shrink: 0;
+}
+._disabled_1albs_6 .el-input__inner {
+  background-color: var(--background--disabled);
+  color: var(--text-color--disabled);
+  -webkit-text-fill-color: var(--text-color--disabled);
+}
+._option_1albs_12 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+}
+._text_1albs_18 {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--line-height--md);
+}
+._described_1albs_24.el-select-dropdown__item {
+  height: auto;
+  padding-block: var(--spacing--3xs);
+}._section_21yxh_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}
+._list_21yxh_7 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: var(--border);
+  border-radius: var(--radius--lg);
+}
+._item_21yxh_15 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+  padding: var(--spacing--xs) var(--spacing--sm);
+}
+._item_21yxh_15 + ._item_21yxh_15 {
+  border-top: var(--border);
+}
+._name_21yxh_25 {
+  flex: 1;
+  min-width: 0;
+}
+._setBy_21yxh_30 {
+  flex-shrink: 0;
+}
+._more_21yxh_34 {
+  align-self: flex-start;
+}._body_143uo_1 {
+  gap: var(--spacing--sm);
+}._groups_ze9rz_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._list_ze9rz_7 {
+  list-style: none;
+  margin: var(--spacing--2xs) 0 0;
+  padding: 0;
+  border: var(--border);
+  border-radius: var(--radius--lg);
+}
+._item_ze9rz_15 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+  padding: var(--spacing--xs) var(--spacing--sm);
+}
+._item_ze9rz_15 + ._item_ze9rz_15 {
+  border-top: var(--border);
+}
+._name_ze9rz_25 {
+  flex: 1;
+  min-width: 0;
+}._body_7ozb2_1 {
+  gap: var(--spacing--sm);
+}
+._tabs_7ozb2_5 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+  min-height: 0;
+}
+._tabs_7ozb2_5 > :last-child:not(:first-child) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+._tabs_7ozb2_5 > :first-child {
+  --n8n-tabs--tab--padding: var(--spacing--4xs) var(--spacing--sm) var(--spacing--xs);
+}._content_15oxc_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._usage_15oxc_7 {
+  margin: 0;
+  padding-inline-start: var(--spacing--md);
+  list-style: disc;
+}
+
+/* A large selection can list many types, so the list scrolls and the buttons stay in view. */
+._bulk_15oxc_14 {
+  max-height: var(--spacing--5xl);
+  overflow-y: auto;
+}

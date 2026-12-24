@@ -1,0 +1,137 @@
+/* Focus State
+ -------------------------- */
+/**
+ * Danger focus ring for a control with aria-invalid="true".
+ * Descendants inherit the variables, so a focus ring inside the control also uses them.
+ */
+._chip_uwikd_7 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  height: var(--height--md);
+  padding: var(--spacing--xs);
+  border: var(--border);
+  border-radius: var(--radius--full);
+  background: light-dark(var(--background--surface), var(--background--subtle));
+  box-shadow: var(--shadow--xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+._chip_uwikd_7:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  border-color: var(--focus--border-color);
+}
+a._chip_uwikd_7 {
+  color: inherit;
+  text-decoration: none;
+}
+._default_uwikd_30:not(:disabled):not(._deactivated_uwikd_30):hover {
+  background-color: var(--background--hover);
+}
+._chip_uwikd_7:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+._invalid_uwikd_39 {
+  border-color: var(--canvas-node--border-color--error, var(--color--danger));
+}
+._deactivated_uwikd_30 {
+  opacity: 0.5;
+}
+._lock_uwikd_47 {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+._lockIcon_uwikd_53 {
+  color: var(--color--text--tint-1);
+}
+._restricted_uwikd_57 ._iconWrapper_uwikd_57,
+._restricted_uwikd_57 ._text_uwikd_58 {
+  opacity: 0.45;
+}
+._warning_uwikd_62 {
+  border-color: var(--color--warning);
+}
+._alertIcon_uwikd_66 {
+  display: block;
+  flex-shrink: 0;
+}
+._warningIcon_uwikd_71 {
+  color: var(--color--warning);
+}
+._errorIcon_uwikd_75 {
+  color: var(--color--danger);
+}
+._nonClickable_uwikd_79 {
+  pointer-events: none;
+}
+._suggestion_uwikd_83 {
+  gap: var(--spacing--4xs);
+  height: auto;
+  padding: var(--spacing--3xs) var(--spacing--xs);
+  color: var(--text-color--subtle);
+  font-family: var(--font-family);
+  font-size: var(--font-size--2xs);
+  line-height: var(--line-height--sm);
+  animation: _suggestionSlideIn_uwikd_1 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+._suggestion_uwikd_83:not(:disabled):hover,
+._suggestion_uwikd_83:not(:disabled):focus-visible,
+._suggestion_uwikd_83._active_uwikd_97:not(:disabled) {
+  color: color-mix(in srgb, var(--background--brand) 68%, var(--text-color));
+  border-color: color-mix(in srgb, var(--background--brand) 28%, var(--border-color--subtle));
+  background: color-mix(in srgb, var(--background--brand) 12%, var(--background--hover));
+  box-shadow: var(--shadow--xs);
+  transform: translateY(-1px);
+  outline-color: var(--focus--border-color);
+}
+._suggestion_uwikd_83:not(:disabled):active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+._iconWrapper_uwikd_57 {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+._icon_uwikd_57 {
+  color: var(--text-color--subtler);
+}
+._suggestionIcon_uwikd_121 {
+  opacity: 0.7;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+._suggestion_uwikd_83:not(:disabled):hover ._suggestionIcon_uwikd_121,
+._suggestion_uwikd_83:not(:disabled):focus-visible ._suggestionIcon_uwikd_121,
+._suggestion_uwikd_83._active_uwikd_97:not(:disabled) ._suggestionIcon_uwikd_121 {
+  opacity: 1;
+}
+._text_uwikd_58 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--medium);
+  padding-right: var(--spacing--4xs);
+}
+._suggestion_uwikd_83 ._text_uwikd_58 {
+  color: inherit;
+  font-size: var(--font-size--2xs);
+  font-weight: var(--font-weight--normal);
+  line-height: var(--line-height--sm);
+  padding-right: 0;
+}
+@keyframes _suggestionSlideIn_uwikd_1 {
+from {
+    opacity: 0;
+    transform: translateY(6px);
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+}

@@ -1,0 +1,13 @@
+._insightsView_s2rc5_1 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+._insightsContainer_s2rc5_9 {
+  width: 100%;
+  max-width: var(--content-container--width);
+  padding: var(--spacing--lg) var(--spacing--2xl);
+  margin: 0 auto;
+}

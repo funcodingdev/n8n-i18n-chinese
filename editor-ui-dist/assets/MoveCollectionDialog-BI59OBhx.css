@@ -1,0 +1,50 @@
+/* Focus State
+ -------------------------- */
+/**
+ * Danger focus ring for a control with aria-invalid="true".
+ * Descendants inherit the variables, so a focus ring inside the control also uses them.
+ */
+._trigger_9pjeg_7 {
+  text-decoration: underline;
+}
+._trigger_9pjeg_7:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+}
+._tooltipLink_9pjeg_14 {
+  color: inherit;
+  text-decoration: underline;
+}
+._srOnly_9pjeg_19 {
+  position: absolute;
+  width: var(--spacing--5xs);
+  height: var(--spacing--5xs);
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+._list_9pjeg_29 {
+  max-height: 12rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style-type: none;
+}
+._list_9pjeg_29 li + li {
+  padding-top: var(--spacing--3xs);
+}._body_12rsh_1 {
+  gap: var(--spacing--sm);
+}
+._agentsWarning_12rsh_5 {
+  overflow-wrap: anywhere;
+}._body_1pvj3_1 {
+  gap: var(--spacing--sm);
+}
+._field_1pvj3_5 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}
+._agentsWarning_1pvj3_11 {
+  overflow-wrap: anywhere;
+}

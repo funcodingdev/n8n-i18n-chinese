@@ -1,0 +1,137 @@
+._blockers_1xthp_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--md);
+  padding: var(--spacing--sm) var(--spacing--lg);
+  overflow-y: auto;
+}
+._section_1xthp_9 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--xs);
+}
+._sectionHeader_1xthp_15 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-color);
+  cursor: pointer;
+}
+._sectionHeader_1xthp_15:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  outline-offset: var(--spacing--4xs);
+}
+._groups_1xthp_31 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--xs);
+}
+._group_1xthp_31 {
+  display: flex;
+  flex-direction: column;
+  border: var(--border);
+  border-radius: var(--radius--xs);
+  overflow: hidden;
+}
+._group_1xthp_31 ._table_1xthp_44 {
+  border: none;
+  border-top: var(--border);
+  border-radius: 0;
+}
+._callout_1xthp_50 {
+  border: none;
+  border-radius: 0;
+}
+._table_1xthp_44 {
+  width: 100%;
+  border: var(--border);
+  border-radius: var(--radius--xs);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+._table_1xthp_44 th,
+._table_1xthp_44 td {
+  padding: var(--spacing--xs) var(--spacing--sm);
+  text-align: left;
+  vertical-align: middle;
+}
+._table_1xthp_44 th {
+  background-color: var(--background--subtle);
+  color: var(--text-color--subtle);
+  font-size: var(--font-size--2xs);
+  font-weight: var(--font-weight--medium);
+}
+._table_1xthp_44 td {
+  border-top: var(--border);
+}
+._table_1xthp_44 {
+  /* The actions sit at the right edge. This rule needs the weight of the cell rule above. */
+}
+._table_1xthp_44 td._action_1xthp_81 {
+  text-align: right;
+}
+
+/* Fixed widths keep the columns in place when the last action button goes away. */
+._fixedColumns_1xthp_86 {
+  table-layout: fixed;
+}
+._nameColumn_1xthp_90 {
+  width: 36%;
+}
+._typeColumn_1xthp_94 {
+  width: 10%;
+}
+
+/* Wide enough for the longest status, so it never runs into the action. */
+._statusColumn_1xthp_99 {
+  width: 16%;
+}
+._actionColumn_1xthp_103 {
+  width: 16%;
+}
+._name_1xthp_90 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}
+._icon_1xthp_113 {
+  flex-shrink: 0;
+  color: var(--icon-color);
+}
+._detail_1xthp_118 {
+  margin-top: var(--spacing--4xs);
+}
+._status_1xthp_99 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  white-space: nowrap;
+}
+._description_1xthp_129 {
+  margin: 0 0 var(--spacing--2xs);
+}
+._neutral_1xthp_133 {
+  color: var(--text-color--subtler);
+}
+._warning_1xthp_137 {
+  color: var(--text-color--warning);
+}
+._success_1xthp_141 {
+  color: var(--text-color--success);
+}
+._action_1xthp_81 {
+  white-space: nowrap;
+}
+._disabledAction_1xthp_149 {
+  display: inline-block;
+}
+
+/* The button is block-level, so the text alignment of the cell does not move it. */
+._createAction_1xthp_154 {
+  margin-left: auto;
+}

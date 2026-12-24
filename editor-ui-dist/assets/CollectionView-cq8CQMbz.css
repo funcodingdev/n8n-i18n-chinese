@@ -1,0 +1,39 @@
+/* The settings shell insets the page, as on the Collections list. */
+._layout_37jd5_2 {
+  padding: 0;
+}
+._column_37jd5_6 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--md);
+}
+._heading_37jd5_12 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+  overflow-wrap: anywhere;
+}
+._titleRow_37jd5_19 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+}
+
+/* No grow, so the menu sits right after the name. */
+._title_37jd5_19 {
+  min-width: 0;
+}
+._projectBadge_37jd5_30 {
+  flex-shrink: 0;
+}
+._titleEdit_37jd5_34 {
+  --n8n-inline-text-edit--line-height: var(--line-height--xl);
+}
+._filePill_37jd5_38 {
+  max-width: 100%;
+}
+._pills_37jd5_42 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing--3xs);
+}

@@ -1,0 +1,10 @@
+._body_137fl_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--xs);
+}
+._option_137fl_7 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}

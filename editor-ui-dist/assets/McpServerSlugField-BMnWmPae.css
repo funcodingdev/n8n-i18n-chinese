@@ -1,0 +1,15 @@
+._root_jayzp_1 {
+  display: flex;
+  flex-direction: column;
+}
+._url_jayzp_6 {
+  margin-top: var(--spacing--4xs);
+  font-family: var(--font-family--monospace);
+  font-size: var(--font-size--2xs);
+  color: var(--text-color--subtle);
+  word-break: break-all;
+}
+._helper_jayzp_14 {
+  margin-top: var(--spacing--4xs);
+  word-break: break-all;
+}
