@@ -1,0 +1,38 @@
+._body_1ccqf_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+
+/* Rows sit flush in the dialog body, with a divider above the first row. */
+._body_1ccqf_1 ._rows_1ccqf_8 {
+  border: none;
+  border-top: var(--border-width) solid var(--border-color--subtle);
+  border-radius: 0;
+  background: transparent;
+  --n8n-item-group--shadow: none;
+  /* The group clips for its rounded corners. Without them, clipping only cuts the focus ring
+     of the buttons at the right edge. */
+  overflow: visible;
+}
+._rows_1ccqf_8 > ._row_1ccqf_8 {
+  padding-inline: 0;
+}
+
+/* Unpublished workflows stay neutral. Green would read as already published. */
+._status_1ccqf_24 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing--xl);
+  height: var(--spacing--xl);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius--xs);
+  background: var(--background--subtle);
+  color: var(--text-color--subtle);
+}
+._failed_1ccqf_36 {
+  border-color: var(--border-color--danger);
+  background: var(--background--danger);
+  color: var(--icon-color--danger);
+}

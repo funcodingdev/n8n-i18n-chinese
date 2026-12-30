@@ -1,0 +1,113 @@
+._counts_1vqc1_1 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+}
+._dot_1vqc1_7 {
+  margin-inline: var(--spacing--4xs);
+  color: var(--color--text--tint-1);
+}._cell_wf280_1 {
+  display: flex;
+  flex-direction: column;
+}
+._access_wf280_6 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+}/* Focus State
+ -------------------------- */
+/**
+ * Danger focus ring for a control with aria-invalid="true".
+ * Descendants inherit the variables, so a focus ring inside the control also uses them.
+ */
+._table_robid_7 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._controls_robid_13 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+}
+._search_robid_19 {
+  /* No width token fits; this matches the search box of the instance policy table. */
+  width: 292px;
+  flex-shrink: 0;
+}
+._end_robid_25 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+  margin-inline-start: auto;
+}
+._picker_robid_32 {
+  /* No width token fits; this matches the picker of the design. */
+  width: 320px;
+}
+._filter_robid_37 {
+  /* No width token fits; this matches the filter of the instance policy table. */
+  width: 232px;
+}
+._row_robid_42 {
+  cursor: pointer;
+}
+._select_robid_46 {
+  display: flex;
+  align-items: center;
+  cursor: default;
+}
+._name_robid_52 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  /* The cell clips a wider button, and the focus ring with it, so a long name truncates instead. */
+  max-width: 100%;
+  padding: var(--spacing--5xs);
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+._name_robid_52:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  /* The table cell clips what lies outside the button, so the ring sits inside the padding. */
+  outline-offset: calc(-1 * var(--focus--border-width));
+}
+._nameStack_robid_72 {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+._nameText_robid_78 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+._instanceIcon_robid_84 {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--height--xl);
+  height: var(--height--xl);
+  border-radius: var(--radius);
+  background: var(--color--background--light-1);
+}._header_1vucg_1 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing--lg);
+}
+._headerText_1vucg_8 {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The wrapper hides the <header> from the layout's `> header + *` rule, so the gap is set here. The
+   doubled class wins over the layout rule on specificity. */
+._layout_1vucg_15 ._header_1vucg_1 + * {
+  margin-block-start: var(--spacing--2xl);
+}

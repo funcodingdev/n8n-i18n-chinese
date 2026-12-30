@@ -1,0 +1,20 @@
+._layout_qed9e_1._layout_qed9e_1 {
+  /* The design aligns the header with the table, so the page menu sits at its right edge. Only
+     the description keeps the reading width. */
+}
+._layout_qed9e_1._layout_qed9e_1 header {
+  max-width: none;
+  margin-inline: 0;
+}
+._layout_qed9e_1._layout_qed9e_1 header > p {
+  max-width: var(--settings-content--max-width);
+}
+._layout_qed9e_1._layout_qed9e_1 {
+  /* The design keeps the tabs close to the header. */
+}
+._layout_qed9e_1._layout_qed9e_1 header + * {
+  margin-block-start: var(--spacing--lg);
+}
+._pageMenu_qed9e_19 {
+  margin-left: auto;
+}

@@ -1,0 +1,97 @@
+._fixedHeight_1siwe_1 {
+  /* Previous dialog height. No spacing token for 850px. */
+  height: min(80vh, 850px);
+  overflow: hidden;
+}
+._headerTitle_1siwe_7 {
+  flex-shrink: 0;
+  margin-bottom: 0;
+  padding: 10px 16px;
+}
+._scrollContent_1siwe_13 {
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-color: var(--color--foreground) transparent;
+}
+._listItem_1siwe_19 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  margin: 0;
+  border-bottom: var(--border);
+  gap: 30px;
+}
+._listItem_1siwe_19:last-child {
+  border-bottom: 0;
+}
+._itemContent_1siwe_32 {
+  flex: 1;
+  min-width: 0;
+}
+._listItemName_1siwe_37 {
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  word-wrap: break-word;
+}
+._listItemName_1siwe_37 a {
+  color: inherit;
+  text-decoration: none;
+}
+._listItemName_1siwe_37 a:hover {
+  text-decoration: underline;
+}
+._table_1siwe_54 {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: var(--border);
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+._tableHeader_1siwe_64 {
+  border-bottom: var(--border);
+  display: flex;
+  flex-direction: column;
+}
+._tableContent_1siwe_70 {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+._tabs_1siwe_77 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 165px;
+  padding: var(--spacing--2xs);
+  border: var(--border);
+  border-right: 0;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+._tab_1siwe_54 {
+  color: var(--color--text);
+  background-color: transparent;
+  border: 1px solid transparent;
+  padding: var(--spacing--2xs);
+  cursor: pointer;
+  border-radius: 4px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+._tab_1siwe_54:hover {
+  border-color: var(--color--background);
+}
+._tabActive_1siwe_105 {
+  background-color: var(--color--background);
+  color: var(--color--text--shade-1);
+}

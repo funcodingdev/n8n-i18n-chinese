@@ -1,0 +1,15 @@
+._emptyAddButton_gcado_1 {
+  --button--color: var(--text-color--subtler);
+}
+._emptyAddButton_gcado_1:hover {
+  --button--color: var(--text-color);
+  background-color: transparent;
+}
+._chipRowEmpty_gcado_9 {
+  margin-inline-start: calc(-1 * var(--spacing--xs));
+  margin-top: calc(-1 * var(--spacing--4xs));
+}
+._footer_gcado_14 {
+  border-top: var(--border);
+  padding: var(--spacing--4xs);
+}

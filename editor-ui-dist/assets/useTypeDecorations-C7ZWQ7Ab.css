@@ -1,0 +1,21 @@
+._root_xv7th_1 {
+  position: sticky;
+  bottom: var(--spacing--lg);
+  /* No z-index token exists. 2 matches the sticky table header and the design-system bar. */
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+._status_xv7th_10 {
+  position: absolute;
+  width: var(--spacing--5xs);
+  height: var(--spacing--5xs);
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+._root_xv7th_1 ._bar_xv7th_20 {
+  position: static;
+  transform: none;
+}

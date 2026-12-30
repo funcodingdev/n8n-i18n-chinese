@@ -1,0 +1,19 @@
+@charset "UTF-8";
+._logoCards_1bqc4_2 {
+  /* The tiles rotate ±8deg; the dialog content clips rotated corners when
+     padding is tight, so they need breathing room. */
+  padding: var(--spacing--xs) var(--spacing--md);
+  margin-bottom: var(--spacing--xs);
+}
+._footer_1bqc4_9 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--2xs);
+  width: 100%;
+}
+._actions_1bqc4_17 {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing--2xs);
+}

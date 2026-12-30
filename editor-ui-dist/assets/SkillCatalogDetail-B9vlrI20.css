@@ -1,0 +1,125 @@
+._detail_1xbtr_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--lg);
+  min-width: 0;
+}
+._header_1xbtr_8 {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing--2xs) var(--spacing--xs);
+  overflow-wrap: anywhere;
+}
+._title_1xbtr_17 {
+  flex: 1 1 8ch;
+}
+._description_1xbtr_21 {
+  flex-basis: 100%;
+  min-width: 0;
+  --n8n-markdown--font-size--base: var(--font-size--sm);
+}
+._metadata_1xbtr_27 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing--2xs) var(--spacing--sm);
+}
+._requirements_1xbtr_34 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+  padding: var(--spacing--sm);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--background--surface);
+}
+._contents_1xbtr_44 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--xs);
+  min-width: 0;
+  container: skill-files/inline-size;
+}
+._filesHeader_1xbtr_52 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing--2xs) var(--spacing--sm);
+}
+._fileBrowser_1xbtr_60 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--background--surface);
+}
+._tree_1xbtr_68 {
+  max-height: calc(var(--height--5xl) * 2);
+  overflow: auto;
+  padding: var(--spacing--2xs);
+  border-block-end: var(--border);
+}
+._reader_1xbtr_75 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  height: min(60dvh, var(--height--5xl) * 5);
+}
+._fileContent_1xbtr_83 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+  padding: var(--spacing--sm);
+}
+._fileContent_1xbtr_83 pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+._skeletonHeading_1xbtr_94 {
+  width: min(50%, 24ch);
+  margin-block-end: var(--spacing--xs);
+}
+._markdown_1xbtr_99 {
+  overflow-x: auto;
+}
+._markdown_1xbtr_99 table {
+  overflow-wrap: anywhere;
+}
+._markdown_1xbtr_99 table :is(th, td) {
+  padding-inline: var(--spacing--2xs);
+}
+._markdown_1xbtr_99 table :is(th, td) :is(code, a) {
+  white-space: normal;
+}
+._path_1xbtr_112 {
+  padding: var(--spacing--2xs) var(--spacing--sm);
+  border-block-end: var(--border);
+  font-family: var(--font-family--monospace);
+  overflow-wrap: anywhere;
+}
+
+/* Use the space available beside the Settings navigation. */
+@container skill-files (min-width: 40rem) {
+._fileBrowser_1xbtr_60 {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+}
+._tree_1xbtr_68 {
+    contain: size;
+    min-height: var(--height--5xl);
+    max-height: none;
+    border-block-end: 0;
+    border-inline-end: var(--border);
+}
+}
+._excerpt_1xbtr_132 {
+  margin: 0;
+  padding-inline-start: var(--spacing--sm);
+  border-inline-start: var(--border);
+}
+._retry_1xbtr_138 {
+  align-self: start;
+}

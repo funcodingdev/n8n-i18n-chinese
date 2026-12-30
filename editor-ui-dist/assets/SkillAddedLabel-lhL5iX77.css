@@ -1,0 +1,6 @@
+._label_moo01_1 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  overflow-wrap: anywhere;
+}
