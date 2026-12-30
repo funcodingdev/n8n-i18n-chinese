@@ -1,0 +1,334 @@
+._disabled_1o6wm_1 {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+._dataEntryLabel_1o6wm_6 {
+  color: var(--text-color);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--medium);
+}
+
+._dataEntrySubLabel_1o6wm_12 {
+  color: var(--text-color--subtler);
+  font-size: var(--font-size--2xs);
+  font-weight: var(--font-weight--regular);
+}
+
+._settingRow_1o6wm_18 {
+  --agent-setting-control-wide: calc(var(--spacing--5xl) + var(--spacing--lg));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing--sm);
+  min-height: var(--spacing--xl);
+  width: 100%;
+  container: agent-setting-row/inline-size;
+}
+
+._settingRow_1o6wm_18:has(._settingControlWide_1o6wm_30) {
+  flex-wrap: wrap;
+}
+
+._settingLabel_1o6wm_34 {
+  opacity: var(--agent-row-label-opacity, 1);
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing--5xs);
+  min-width: 0;
+}
+
+._settingRow_1o6wm_18:has(._settingControlWide_1o6wm_30) > ._settingLabel_1o6wm_34 {
+  min-width: min(100%, var(--spacing--5xl));
+}
+
+/* An `N8nItem` row dims as a whole while the AI builds the agent. */
+._agentItem_1o6wm_48 {
+  opacity: var(--agent-row-label-opacity, 1);
+}
+
+._settingControl_1o6wm_30 {
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
+._settingControlShort_1o6wm_58 {
+  flex: 0 1 auto;
+  width: calc(var(--spacing--4xl) + var(--spacing--xs));
+  max-width: 100%;
+  min-width: 0;
+}
+
+._settingControlWide_1o6wm_30 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing--2xs);
+  flex: 0 1 var(--agent-setting-control-wide);
+  width: var(--agent-setting-control-wide);
+  max-width: 100%;
+  min-width: min(100%, var(--agent-setting-control-wide));
+}
+
+._settingControlWide_1o6wm_30 > :first-child {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+._settingControlWide_1o6wm_30 > :only-child {
+  width: 100%;
+}
+
+._settingControlWide_1o6wm_30 > :first-child button {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+._settingControlWide_1o6wm_30 > :not(:first-child) {
+  flex-shrink: 0;
+}
+
+@container agent-setting-row (max-width: 34.5rem) {
+  ._settingLabel_1o6wm_34:has(~ ._settingControlWide_1o6wm_30) {
+    flex-basis: 100%;
+  }
+  ._settingControlWide_1o6wm_30 {
+    flex-basis: 100%;
+    width: 100%;
+    min-width: 0;
+  }
+}
+._panels_21ks1_2 {
+	display: flex;
+	align-items: stretch;
+	flex-direction: column;
+	gap: var(--spacing--lg);
+	width: 100%;
+}
+._panels_21ks1_2 > * {
+	flex: 1;
+	min-width: 0;
+}
+._instructionsDocument_21ks1_15 {
+	display: block;
+	width: 100%;
+}
+._instructionsDocument_21ks1_15:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+._field_21ks1_25 {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing--3xs);
+}
+._label_21ks1_31 {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing--4xs);
+	-webkit-user-select: none;
+	        user-select: none;
+}
+._defaultHint_21ks1_38 {
+	margin-top: var(--spacing--3xs);
+}
+._defaultHintBody_21ks1_42 {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--spacing--2xs);
+}
+._defaultHintText_21ks1_49 {
+	flex: 1;
+	min-width: 0;
+}
+._divider_21ks1_54 {
+	flex: initial;
+	height: 1px;
+	background-color: var(--border-color--subtle);
+	margin-inline: calc(var(--spacing--sm) * -1);
+}
+._chips_1mmo4_1 {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+._emptyActions_1mmo4_6 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--3xs);
+}
+@container n8n-item (width < 25rem) {
+._emptyActions_1mmo4_6 {
+    margin-inline-start: calc(-1 * var(--spacing--xs));
+}
+}
+._trigger_me8ub_2 {
+	-webkit-user-select: none;
+	        user-select: none;
+}
+._chipGroup_2zv1u_1 {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--spacing--3xs);
+  min-width: 0;
+  max-width: min(var(--spacing--5xl), 100%);
+}
+._chipGroup_2zv1u_1 > ._skillChip_2zv1u_9 {
+  width: 100%;
+}._list_3jqo3_1 {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+._item_3jqo3_9 {
+  display: flex;
+  /** Overlaps each circle with the one before it. The circle on the right
+   * paints on top, as later elements render above earlier ones. */
+}
+._item_3jqo3_9 + ._item_3jqo3_9 {
+  margin-inline-start: calc(-1 * var(--spacing--3xs));
+}
+._icon_3jqo3_18 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing--lg);
+  height: var(--spacing--lg);
+  border: var(--border-width) var(--border-style) var(--border-color--subtle);
+  border-radius: 50%;
+  background-color: light-dark(var(--color--neutral-50), var(--color--black-alpha-100));
+}
+._icon_3jqo3_18 > * {
+  opacity: 0.55;
+}._subSettings_94euq_1 {
+  --n8n-item-group--shadow: none;
+  --n8n-item--spacing-inline: var(--spacing--xs);
+  --n8n-item--spacing-block: var(--spacing--xs);
+}
+._wideRow_94euq_7 {
+  --n8n-item--actions-width: calc(var(--spacing--5xl) + var(--spacing--lg));
+}
+._wideControl_94euq_11 {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+._wideControl_94euq_11 > :first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+._wideControl_94euq_11 > :first-child button {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+._methodMenu_94euq_26 {
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
+}
+._methodTrigger_94euq_31 {
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
+}
+._dropdownTriggerLabel_94euq_36 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._switchControl_94euq_42:not([data-disabled]) {
+  cursor: pointer;
+}._deactivatedTool_15c8t_1 {
+  color: var(--text-color--subtle);
+}
+._section_15c8t_5 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+  width: 100%;
+}
+._section_15c8t_5 > [data-item] {
+  width: auto;
+  margin-inline: calc(-1 * var(--spacing--sm));
+  margin-block: calc(-1 * var(--n8n-item--spacing-block, var(--spacing--xs)));
+}
+._chipGroup_15c8t_17 {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--spacing--3xs);
+  min-width: 0;
+  /** Truncates chip to stop overly-long labels **/
+  max-width: min(var(--spacing--5xl), 100%);
+}
+._chipGroup_15c8t_17 > ._capabilityChip_15c8t_26 {
+  width: 100%;
+}
+._skillWorkflowChipGroup_15c8t_30 {
+  max-width: 100%;
+}
+._skillWorkflowLabel_15c8t_34 {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+  column-gap: var(--spacing--4xs);
+}
+._skillWorkflowName_15c8t_40,
+._skillNoteName_15c8t_41 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+._skillNote_15c8t_41 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--5xs);
+  min-width: 0;
+  padding: 0 var(--spacing--4xs);
+  border-radius: var(--radius--sm);
+  background: var(--background--subtle);
+  color: var(--text-color--subtle);
+  font-size: var(--font-size--2xs);
+}
+._skillNoteIcon_15c8t_58 {
+  flex-shrink: 0;
+}
+._skillNoteName_15c8t_41 {
+  white-space: nowrap;
+}
+._srOnly_15c8t_66 {
+  position: absolute;
+  width: var(--spacing--5xs);
+  height: var(--spacing--5xs);
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+._groupChipLabel_15c8t_76 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+}
+._divider_15c8t_82 {
+  flex: initial;
+  height: 1px;
+  margin-block: 0;
+  margin-inline: calc(var(--spacing--sm) * -1);
+  border: none;
+  background-color: var(--border-color--subtle);
+}
+._suggestionsDivider_15c8t_91 {
+  flex-shrink: 0;
+  align-self: center;
+  width: 1px;
+  height: var(--spacing--md);
+  background-color: var(--border-color--subtle);
+}

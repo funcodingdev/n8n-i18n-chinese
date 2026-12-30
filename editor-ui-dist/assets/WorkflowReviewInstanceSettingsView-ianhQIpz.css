@@ -1,0 +1,56 @@
+
+._project_tjdsy_2,
+._approval_tjdsy_3 {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing--2xs);
+	min-width: 0;
+}
+
+/* The select trigger is full width by default. Hug the label instead. */
+._inlineTrigger_tjdsy_11._inlineTrigger_tjdsy_11 {
+	width: -moz-fit-content;
+	width: fit-content;
+	max-width: 100%;
+}
+
+/* The cover cell has no padding or height. Match the height and inset of a row. */
+._empty_tjdsy_17 {
+	display: flex;
+	align-items: center;
+	min-height: var(--spacing--2xl);
+	padding: 0 var(--spacing--sm);
+}
+._lockedControl_tjdsy_24 {
+	display: inline-flex;
+> * {
+		pointer-events: none;
+}
+}
+
+._layout_w7zah_2 {
+	padding: 0;
+header {
+		margin-inline: 0 auto;
+}
+}
+._toolbar_w7zah_10 {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing--xs);
+	width: 100%;
+	min-width: 0;
+}
+
+/* Same width as the other settings search fields. No width token exists for it.
+   It shrinks on narrow pages, so the filter button stays inside the toolbar. */
+._search_w7zah_20 {
+	flex: 1 1 auto;
+	min-width: 0;
+	max-width: 20rem;
+}
+._filter_w7zah_26 {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing--3xs);
+}

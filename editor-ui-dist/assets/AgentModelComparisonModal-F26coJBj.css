@@ -1,0 +1,33 @@
+._content_1913l_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._section_1913l_7 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+}
+._cases_1913l_13 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--3xs);
+  max-height: 12rem;
+  overflow-y: auto;
+}
+._models_1913l_21 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing--2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+._model_1913l_21 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  padding: var(--spacing--5xs) var(--spacing--2xs);
+  border: var(--border);
+  border-radius: var(--radius--xl);
+}

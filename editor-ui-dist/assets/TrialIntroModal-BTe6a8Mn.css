@@ -1,0 +1,187 @@
+._content_n1cb7_1 {
+  display: flex;
+  flex-direction: column;
+}
+._modalHeader_n1cb7_6 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--height--sm);
+}
+._headerActions_n1cb7_14 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  margin-left: auto;
+}
+._headerIconButton_n1cb7_21 {
+  --button--color: var(--color--info);
+  --button--color--background-hover: transparent;
+  --button--color--background-active: transparent;
+}
+._headerIconButton_n1cb7_21:hover, ._headerIconButton_n1cb7_21:active {
+  --button--color: var(--color--primary);
+}
+._welcomeLabel_n1cb7_30 {
+  margin-bottom: var(--spacing--2xs);
+  font-weight: var(--font-weight--medium);
+}
+._countdownPill_n1cb7_35 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--4xs);
+  padding: var(--spacing--5xs) var(--spacing--2xs);
+  border: var(--border-width) var(--border-style) var(--color--orange-alpha-300);
+  border-radius: var(--radius--full);
+  background: var(--color--orange-alpha-100);
+  color: var(--color--primary);
+  font-size: var(--font-size--2xs);
+  font-weight: var(--font-weight--medium);
+  font-variant-numeric: tabular-nums;
+}
+._headerLogo_n1cb7_49 {
+  display: flex;
+  align-items: center;
+}
+._titleHighlight_n1cb7_54 {
+  color: var(--color--primary);
+}
+._statCards_n1cb7_58 {
+  display: flex;
+  gap: var(--spacing--2xs);
+  margin-bottom: var(--spacing--md);
+}
+._statCard_n1cb7_58 {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing--3xs);
+  padding: var(--spacing--md) var(--spacing--xs);
+  border-radius: var(--radius--sm);
+  background: var(--background--subtle);
+  text-align: center;
+}
+._statIconTile_n1cb7_76 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing--xl);
+  height: var(--spacing--xl);
+  margin: 0 auto var(--spacing--4xs);
+  border-radius: var(--radius--xs);
+  border: var(--border-width) var(--border-style) var(--border-color--subtle);
+  background: var(--background--surface);
+  color: var(--icon-color);
+}
+._calloutTitle_n1cb7_89 {
+  display: block;
+  font-weight: var(--font-weight--medium);
+}
+._calloutBody_n1cb7_94 {
+  display: block;
+}
+._comparisonRows_n1cb7_98 {
+  margin-bottom: var(--spacing--md);
+  border: var(--border);
+  border-radius: var(--radius--sm);
+  overflow: hidden;
+}
+._comparisonRow_n1cb7_98 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  padding: var(--spacing--xs) var(--spacing--sm);
+  font-size: var(--font-size--sm);
+  color: var(--text-color);
+}
+._comparisonRow_n1cb7_98 + ._comparisonRow_n1cb7_98 {
+  border-top: var(--border);
+}
+._rowIcon_n1cb7_117 {
+  color: var(--icon-color);
+}
+._rowLabel_n1cb7_121 {
+  flex: 1;
+}
+._rowOldValue_n1cb7_125 {
+  color: var(--text-color--subtler);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+._rowArrow_n1cb7_131 {
+  color: var(--icon-color--subtle);
+}
+._rowNewValue_n1cb7_135 {
+  font-weight: var(--font-weight--medium);
+  font-variant-numeric: tabular-nums;
+}
+._rowPerMonth_n1cb7_140 {
+  color: var(--text-color--subtler);
+  font-size: var(--font-size--2xs);
+  font-weight: var(--font-weight--regular);
+}
+._periodCards_n1cb7_146 {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--spacing--2xs);
+}
+._periodCard_n1cb7_146 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+  padding: var(--spacing--sm);
+  border: var(--border-width) var(--border-style) var(--border-color--subtle);
+  border-radius: var(--radius--sm);
+  background: var(--background--surface);
+  cursor: pointer;
+  transition: border-color var(--duration--snappy) var(--easing--ease-out), background-color var(--duration--snappy) var(--easing--ease-out);
+}
+._periodCard_n1cb7_146:hover {
+  border-color: var(--border-color--strong);
+}
+._periodCardSelected_n1cb7_167 {
+  border-color: var(--color--primary);
+  box-shadow: inset 0 0 0 var(--border-width, 1px) var(--color--primary);
+  background: var(--color--orange-alpha-100);
+}
+._periodCardSelected_n1cb7_167:hover {
+  border-color: var(--color--primary);
+}
+._periodCardSelected_n1cb7_167 ._radioDot_n1cb7_175 {
+  border-color: var(--color--primary);
+}
+._periodCardSelected_n1cb7_167 ._radioDot_n1cb7_175::after {
+  content: "";
+  position: absolute;
+  inset: var(--spacing--5xs);
+  border-radius: var(--radius--full);
+  background: var(--color--primary);
+}
+._radioDot_n1cb7_175 {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--spacing--sm);
+  height: var(--spacing--sm);
+  border: var(--border-width) var(--border-style) var(--border-color--strong);
+  border-radius: var(--radius--full);
+}
+._priceBlock_n1cb7_195 {
+  margin-left: auto;
+  text-align: right;
+}
+._savingsBadge_n1cb7_200 {
+  padding: var(--spacing--4xs) var(--spacing--2xs);
+  border-radius: var(--radius--full);
+}
+._footer_n1cb7_205 {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing--2xs);
+  width: 100%;
+}
+._ctaButton_n1cb7_212 {
+  width: 100%;
+  flex-grow: 1;
+}
