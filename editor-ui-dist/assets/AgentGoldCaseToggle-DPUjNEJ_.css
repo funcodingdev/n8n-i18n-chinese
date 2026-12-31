@@ -1,0 +1,64 @@
+._medal_1orou_1 {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}/* Focus State
+ -------------------------- */
+/**
+ * Danger focus ring for a control with aria-invalid="true".
+ * Descendants inherit the variables, so a focus ring inside the control also uses them.
+ */
+._toggle_lcmed_7 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing--2xs);
+  padding: 0;
+  border: var(--border-width) var(--border-style) transparent;
+  background: transparent;
+  color: var(--color--text--tint-1);
+  font: inherit;
+  cursor: pointer;
+}
+._toggle_lcmed_7:hover:not(:disabled) {
+  color: var(--color--warning);
+}
+._toggle_lcmed_7:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--border-color);
+  outline-offset: var(--spacing--5xs);
+}
+._toggle_lcmed_7:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+._gold_lcmed_31 {
+  color: var(--color--warning);
+}
+._icon_lcmed_35 {
+  width: var(--spacing--md);
+  height: var(--spacing--md);
+  border-radius: var(--radius--full);
+  font-size: var(--font-size--lg);
+}
+._pill_lcmed_42 {
+  height: var(--spacing--xl);
+  padding: 0 var(--spacing--sm);
+  border-radius: var(--radius--full);
+  font-size: var(--font-size--sm);
+}
+._pill_lcmed_42._gold_lcmed_31 {
+  border-color: var(--callout--border-color--warning);
+  background-color: var(--callout--color--background--warning);
+}
+._pill_lcmed_42:not(._gold_lcmed_31) {
+  border-color: var(--border-color);
+}
+._tooltip_lcmed_56 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+  max-width: 18rem;
+}
+._tooltipTitle_lcmed_63 {
+  font-weight: var(--font-weight--medium);
+}

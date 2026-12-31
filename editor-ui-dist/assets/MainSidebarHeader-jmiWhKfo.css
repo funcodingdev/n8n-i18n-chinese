@@ -1,0 +1,107 @@
+/* Focus State
+ -------------------------- */
+/**
+ * Danger focus ring for a control with aria-invalid="true".
+ * Descendants inherit the variables, so a focus ring inside the control also uses them.
+ */
+._bottomMenu_rukf6_7 {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+._bottomMenu_rukf6_7._collapsed_rukf6_12 {
+  border-top: var(--border);
+}
+._bottomMenuItems_rukf6_16 {
+  padding: var(--spacing--3xs);
+}
+._resourceCenterMenuItem_rukf6_20 .n8n-text {
+  color: var(--color--primary);
+}
+
+/* The dropdown lays its trigger out inline, which shrinks the row to its label. */
+._bottomMenuItems_rukf6_16 ._menuTrigger_rukf6_25 {
+  display: block;
+  border-radius: var(--radius);
+  /* Same ring as the menu item draws for itself, on the wrapper that holds focus here. */
+}
+._bottomMenuItems_rukf6_16 ._menuTrigger_rukf6_25:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+  outline-offset: -1px;
+}
+
+/*
+ * Doubled to outrank the menu's own scrolling. Grid rows are definite once sized, so the
+ * scroll area fills the row above the footer and scrolls inside it.
+ */
+._settingsMenu_rukf6_39._settingsMenu_rukf6_39 {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 260px;
+  overflow: hidden;
+}
+._settingsList_rukf6_46 {
+  min-height: 0;
+}
+
+/* Same inset and rhythm as the menu's own item list. */
+._settingsItems_rukf6_51 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--5xs);
+  padding: var(--spacing--4xs);
+}
+
+/* The border runs edge to edge because the footer sits outside the list inset. */
+._settingsFooter_rukf6_59 {
+  padding: var(--spacing--4xs);
+  border-top: var(--border);
+}/* Focus State
+ -------------------------- */
+/**
+ * Danger focus ring for a control with aria-invalid="true".
+ * Descendants inherit the variables, so a focus ring inside the control also uses them.
+ */
+._header_yhc2g_7 {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing--2xs) var(--spacing--3xs);
+  justify-content: space-between;
+  gap: var(--spacing--4xs);
+}
+._header_yhc2g_7 img {
+  position: relative;
+  left: 1px;
+  height: 20px;
+  margin-right: auto;
+}
+._header_yhc2g_7._collapsed_yhc2g_20 {
+  flex-direction: column;
+  border-bottom: var(--border);
+}
+._logo_yhc2g_25 {
+  margin-right: auto;
+  padding-inline-start: var(--spacing--3xs);
+}
+._logo_yhc2g_25:focus-visible {
+  outline: var(--focus--border-width) solid var(--focus--outline-color);
+}
+._readOnlyEnvironmentIcon_yhc2g_33 {
+  display: inline-block;
+  color: white;
+  background-color: var(--color--warning);
+  align-self: center;
+  padding: 2px;
+  border-radius: var(--radius--sm);
+  margin: 0 var(--spacing--xs) 0 var(--spacing--3xs);
+}
+._iconButton_yhc2g_43 {
+  margin-left: auto;
+  margin-right: 5px;
+}
+._creationLink_yhc2g_48 {
+  color: inherit;
+}
+._upgradeButton_yhc2g_52 {
+  margin-left: auto;
+}

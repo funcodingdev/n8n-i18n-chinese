@@ -1,0 +1,22 @@
+._card_143w1_1 {
+  --card--padding: var(--spacing--sm);
+  max-width: 90%;
+}
+._body_143w1_6 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--xs);
+}
+._title_143w1_12,
+._message_143w1_13 {
+  margin: 0;
+}
+._title_143w1_12 {
+  font-size: var(--font-size--sm);
+}
+._actions_143w1_21 {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing--2xs);
+  padding-top: var(--spacing--2xs);
+}

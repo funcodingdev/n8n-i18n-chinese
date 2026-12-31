@@ -1,0 +1,32 @@
+._state_zht4w_1,
+._content_zht4w_2 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--xs);
+}
+._state_zht4w_1 {
+  align-items: flex-start;
+}
+._skeleton_zht4w_12 {
+  width: 100%;
+}
+._text_zht4w_16 {
+  margin: 0;
+  color: var(--text-color);
+  font-family: var(--font-family--monospace);
+  font-size: var(--font-size--xs);
+  line-height: var(--line-height--xl);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+._deleteButton_zht4w_26 {
+  --button--color: var(--text-color--danger);
+}
+._deleteConfirm_zht4w_30 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+}
+._warningIcon_zht4w_36 {
+  flex-shrink: 0;
+}

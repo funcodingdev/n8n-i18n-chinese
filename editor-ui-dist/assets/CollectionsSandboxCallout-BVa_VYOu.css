@@ -1,0 +1,8 @@
+._callout_1v6a1_1 {
+  width: 100%;
+}
+._copy_1v6a1_5 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--4xs);
+}

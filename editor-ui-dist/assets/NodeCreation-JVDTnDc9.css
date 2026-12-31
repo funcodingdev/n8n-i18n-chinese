@@ -1,0 +1,105 @@
+.node-creator-shortcut-coachmark {
+  width: 250px;
+  padding: var(--spacing--xs);
+  background: var(--color--background--shade-2);
+  color: var(--color--foreground--tint-2);
+}
+.node-creator-shortcut-coachmark svg {
+  fill: var(--color--background--shade-2);
+  stroke: var(--color--background--shade-2);
+}
+.node-creator-shortcut-coachmark__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--spacing--4xs);
+}
+.node-creator-shortcut-coachmark__title {
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--medium);
+  line-height: 1.45;
+}
+.node-creator-shortcut-coachmark__body {
+  font-size: var(--font-size--sm);
+  line-height: var(--line-height--xl);
+  margin: 0;
+}
+.node-creator-shortcut-coachmark__footer {
+  padding-top: var(--spacing--2xs);
+}
+.node-creator-shortcut-coachmark__button {
+  background-color: var(--color--primary);
+}
+.node-creator-shortcut-coachmark__button:hover {
+  background-color: var(--color--primary--shade-1);
+}._wrapper_1dpuf_1 {
+  --highlight--color: var(--background--brand);
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--radius--full);
+}
+._highlighted_1dpuf_8 {
+  animation: _highlight_1dpuf_8 1900ms ease-out 260ms both;
+}
+._highlighted_1dpuf_8 svg {
+  animation: _tint_1dpuf_1 2200ms ease-in 260ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+._highlighted_1dpuf_8,
+  ._highlighted_1dpuf_8 svg {
+    animation: none;
+}
+}
+@keyframes _highlight_1dpuf_8 {
+0% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--highlight--color) 50%, transparent);
+}
+15% {
+    background-color: color-mix(in srgb, var(--highlight--color) 22%, transparent);
+}
+38% {
+    box-shadow: 0 0 0 var(--spacing--2xs) transparent;
+}
+39% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--highlight--color) 50%, transparent);
+}
+75% {
+    background-color: color-mix(in srgb, var(--highlight--color) 18%, transparent);
+    box-shadow: 0 0 0 var(--spacing--2xs) transparent;
+}
+100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+}
+}
+@keyframes _tint_1dpuf_1 {
+0%, 45% {
+    color: var(--highlight--color);
+}
+}._toolbarColumn_fucnh_1 {
+  position: absolute;
+  top: var(--spacing--sm);
+  right: var(--spacing--sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing--2xs);
+}
+._nodeButtonsWrapper_fucnh_11 {
+  background: var(--background--surface);
+  border: var(--border);
+  box-shadow: var(--shadow--xs);
+  border-radius: var(--radius--full);
+  padding: var(--spacing--5xs);
+  gap: var(--spacing--5xs);
+  pointer-events: all !important;
+}
+._icon_fucnh_21 {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+._icon_fucnh_21 svg {
+  display: block;
+}

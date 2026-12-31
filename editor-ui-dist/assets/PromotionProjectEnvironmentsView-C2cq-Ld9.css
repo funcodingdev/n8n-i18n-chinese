@@ -1,0 +1,82 @@
+._direction_b36o8_1 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}
+._repository_b36o8_7 {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+._ellipsis_b36o8_13 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The cells truncate by default. All linked project names must show. */
+._wrap_b36o8_20 {
+  display: block;
+  padding-block: var(--spacing--2xs);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The cover cell has no padding or height. Match the height and inset of a row. */
+._empty_b36o8_28 {
+  display: flex;
+  align-items: center;
+  min-height: var(--spacing--2xl);
+  padding: 0 var(--spacing--sm);
+}._form_h0zp6_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--md);
+}
+._hint_h0zp6_7 {
+  display: block;
+  margin-block-start: var(--spacing--4xs);
+}._layout_q0tol_1._layout_q0tol_1 {
+  /* Align the header with the table. Only the description keeps the reading width. */
+}
+._layout_q0tol_1._layout_q0tol_1 header {
+  max-width: none;
+  margin-inline: 0;
+}
+._layout_q0tol_1._layout_q0tol_1 header > p {
+  max-width: var(--settings-content--max-width);
+}
+._toolbar_q0tol_12 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+  width: 100%;
+  min-width: 0;
+}
+
+/* Same width as the other settings search fields. No width token exists for it. */
+._search_q0tol_21 {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 20rem;
+}
+._spacer_q0tol_27 {
+  flex: 1;
+}
+._filters_q0tol_31 {
+  padding: var(--spacing--sm);
+}
+._trigger_q0tol_35[data-state=open] {
+  background-color: var(--button--color--background-active);
+}
+
+/* flex: 1 fills the table's cover row, so the block centers. */
+._empty_q0tol_40 {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing--xs);
+  padding: var(--spacing--2xl) var(--spacing--md);
+  text-align: center;
+}

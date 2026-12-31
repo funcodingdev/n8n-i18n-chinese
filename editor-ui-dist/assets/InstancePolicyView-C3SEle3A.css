@@ -1,0 +1,78 @@
+._body_1j0he_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+}
+._failed_1j0he_7 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+}
+._loading_1j0he_13 {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing--lg);
+}
+._toolbar_1j0he_19 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--xs);
+}
+._segment_1j0he_25 {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--spacing--3xs);
+}
+._segmentCount_1j0he_31 {
+  color: var(--color--text--tint-1);
+  font-size: var(--font-size--2xs);
+  font-variant-numeric: tabular-nums;
+}
+._search_1j0he_37 {
+  flex: 1;
+  min-width: 0;
+}
+._accessColumn_1j0he_42 {
+  /* As narrow as its widest label, which stays on one line. */
+  width: 1%;
+  white-space: nowrap;
+}
+._project_1j0he_48,
+._access_1j0he_42 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  min-width: 0;
+}
+._projectName_1j0he_56 {
+  overflow: hidden;
+  font-size: var(--font-size--sm);
+  color: var(--color--text--shade-1);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._projectName_1j0he_56:hover {
+  color: var(--color--primary);
+  text-decoration: underline;
+}
+._empty_1j0he_68 {
+  padding: var(--spacing--sm);
+  border: var(--border);
+  border-radius: var(--radius);
+}._layout_9s9gf_1._layout_9s9gf_1 {
+  /* The design aligns the header with the table, so the page menu sits at its right edge. Only
+     the description keeps the reading width. */
+}
+._layout_9s9gf_1._layout_9s9gf_1 header {
+  max-width: none;
+  margin-inline: 0;
+}
+._layout_9s9gf_1._layout_9s9gf_1 header > p {
+  max-width: var(--settings-content--max-width);
+}
+._layout_9s9gf_1._layout_9s9gf_1 {
+  /* The design keeps the tabs close to the header. */
+}
+._layout_9s9gf_1._layout_9s9gf_1 header + * {
+  margin-block-start: var(--spacing--lg);
+}

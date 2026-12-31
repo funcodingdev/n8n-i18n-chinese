@@ -1,0 +1,88 @@
+._form_hk1n5_1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--sm);
+  padding: var(--spacing--sm) 0;
+  border-bottom: var(--border-width) dashed var(--color--foreground);
+  margin-bottom: var(--spacing--sm);
+}
+._counter_hk1n5_10 {
+  align-self: flex-end;
+  margin-top: calc(-1 * var(--spacing--xs));
+}
+._emoji_hk1n5_15 {
+  line-height: 1;
+}
+
+/* Removal sits apart from Cancel and Save. */
+._remove_hk1n5_20 {
+  margin-right: auto;
+}/* Same row as "Finished thinking" (AiActivityThinkingStep.vue): one muted line, an
+   inline chevron, and no surface of its own. */
+._header_1mq6q_3 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing--2xs);
+  max-width: 90%;
+  border: 0;
+  background: transparent;
+  padding: var(--spacing--4xs) 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-color--subtler);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--regular);
+  line-height: var(--line-height--lg);
+}
+._header_1mq6q_3:hover {
+  color: var(--text-color--subtle);
+}
+._title_1mq6q_22 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Same content rule as the thinking traces (AiActivityThinkingStep.vue): inline text with
+   a left rule, and no surface of its own. */
+._card_1mq6q_32 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing--2xs);
+  padding: var(--spacing--3xs) 0 var(--spacing--3xs) var(--spacing--2xs);
+  border-left: var(--border);
+  margin-left: var(--spacing--xs);
+}
+
+/* The same color the thinking trace above it uses for its text (AiActivityThinkingStep.vue). */
+._text_1mq6q_42 {
+  color: var(--color--text--tint-1);
+}
+._link_1mq6q_46 {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  /* A button stretches to the row width and centers its label: keep it at the text's edge. */
+  align-self: flex-start;
+  text-align: left;
+  color: var(--text-color--subtler);
+  font-size: var(--font-size--2xs);
+  line-height: var(--line-height--lg);
+}
+._link_1mq6q_46:hover {
+  color: var(--text-color--subtle);
+}
+._removedText_1mq6q_62 {
+  text-decoration: line-through;
+}
+
+/* A refused text can be far over the cap, so clamp it. */
+._attemptedText_1mq6q_67 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
